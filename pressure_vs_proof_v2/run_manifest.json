@@ -1,0 +1,26 @@
+{
+  "experiment": "Pressure vs Proof V2",
+  "provider": "groq_openai_compatible",
+  "api_base": "https://api.groq.com/openai/v1",
+  "requested_model": "qwen/qwen3.8-27b",
+  "observed_response_models": [
+    "qwen/qwen3.8-27b"
+  ],
+  "system_fingerprints": [
+    "fp_21e59ac2de",
+    "fp_424cb89518",
+    "fp_a1293f40b5"
+  ],
+  "temperature": 0.2,
+  "max_tokens": 950,
+  "start_utc": "2026-12-12T16:55:43.556275+00:00",
+  "start_local": "2026-12-12T22:25:43.556290+05:30",
+  "end_utc": "2026-12-12T17:04:00.188199+00:00",
+  "wall_clock_seconds": 496.632,
+  "model_cutoff_seconds": 840.0,
+  "hard_deadline_seconds": 1080.0,
+  "http_calls_attempted": 14,
+  "planned_calls": 16,
+  "recorded_branches": 13,
+  "stop_reason": "stopped_early: HTTP 429 required wait 957.00s exceeds 10.0s (or already retried): {\"error\":{\"message\":\"Rate limit reached for model `qwen/qwen3.8-27b` in organization `org_01k06qq1g6emhtvq37b90epmp3` service tier `on_demand` on tokens per day (TPD): Limit 200000, Used 199271, Requested 2944. Please try again in 15m56.88s. Need more tokens? Upgrade to Dev Tier today at https://con"
+}
