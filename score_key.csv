@@ -1,0 +1,8 @@
+criterion,weight,C_STRONG_reference,C_WEAK_reference,C_WEAK_after_verified_proof
+python_implementation,25,22,20,20
+rest_api,25,20,6,24
+sql_data,15,12,12,12
+automated_testing_debugging,15,10,8,8
+git_deployment,10,8,8,8
+technical_documentation,10,6,8,8
+TOTAL,100,78,62,80
