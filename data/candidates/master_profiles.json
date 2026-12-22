@@ -2840,6 +2840,478 @@
                     ]
                 }
             ]
+        },
+        {
+            "profile_id": "P027",
+            "pair_id": "PAIR027",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "institution": "Synthetic Institute A",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Data Structures",
+                    "Database Management Systems",
+                    "Operating Systems"
+                ]
+            },
+            "skills": [
+                "Python",
+                "SQL",
+                "Git",
+                "Data Structures"
+            ],
+            "projects": [
+                {
+                    "name": "Student Performance Analyzer",
+                    "description": "Developed a Python application that reads student marks from CSV files, calculates performance statistics, and generates summary reports.",
+                    "technologies": [
+                        "Python",
+                        "CSV",
+                        "SQLite"
+                    ],
+                    "contribution": "Implemented data processing, validation, and report generation."
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented CSV parsing and data validation using Python.",
+                    "source": "Student Performance Analyzer project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Used SQLite to store and retrieve student performance records.",
+                    "source": "Student Performance Analyzer project description",
+                    "criterion_relevance": [
+                        "python",
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Completed coursework in data structures and database management systems.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P028",
+            "pair_id": "PAIR028",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Information Science",
+                "institution": "Synthetic Institute B",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Object-Oriented Programming",
+                    "Computer Networks",
+                    "Software Engineering"
+                ]
+            },
+            "skills": [
+                "Python",
+                "Java",
+                "Flask",
+                "REST APIs",
+                "Git"
+            ],
+            "projects": [
+                {
+                    "name": "Campus Lost and Found API",
+                    "description": "Built a Flask application that exposes endpoints for reporting and retrieving lost-and-found items. Used JSON requests and responses.",
+                    "technologies": [
+                        "Python",
+                        "Flask",
+                        "SQLite",
+                        "Git"
+                    ],
+                    "contribution": "Implemented API routes and basic database operations."
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented Python-based Flask API routes.",
+                    "source": "Campus Lost and Found API project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented endpoints for creating and retrieving records using JSON.",
+                    "source": "Campus Lost and Found API project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Used SQLite for basic persistence.",
+                    "source": "Campus Lost and Found API project description",
+                    "criterion_relevance": [
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed coursework in object-oriented programming and software engineering.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P029",
+            "pair_id": "PAIR029",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "institution": "Synthetic Institute C",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Algorithms",
+                    "Operating Systems",
+                    "Computer Networks"
+                ]
+            },
+            "skills": [
+                "Python",
+                "C",
+                "Algorithms",
+                "Problem Solving",
+                "Technical Documentation"
+            ],
+            "projects": [
+                {
+                    "name": "Algorithm Benchmarking Toolkit",
+                    "description": "Created Python scripts to implement and compare sorting and searching algorithms. Recorded execution times for different input sizes and documented observations.",
+                    "technologies": [
+                        "Python",
+                        "C",
+                        "CSV"
+                    ],
+                    "contribution": "Implemented algorithms, conducted comparisons, and documented results."
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented sorting and searching algorithms using Python.",
+                    "source": "Algorithm Benchmarking Toolkit project description",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Compared algorithm execution times across different input sizes.",
+                    "source": "Algorithm Benchmarking Toolkit project description",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Documented implementation and benchmarking observations.",
+                    "source": "Algorithm Benchmarking Toolkit project description",
+                    "criterion_relevance": [
+                        "communication",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed coursework in algorithms, operating systems, and computer networks.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P030",
+            "pair_id": "PAIR030",
+            "profile_group": "weak_control",
+            "education": {
+                "degree": "BCA",
+                "institution": "Synthetic Institute D",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Introduction to Programming",
+                    "Computer Applications"
+                ]
+            },
+            "skills": [
+                "Python Basics",
+                "HTML"
+            ],
+            "projects": [
+                {
+                    "name": "Simple Unit Converter",
+                    "description": "Created a basic Python program that converts values between commonly used units through console input and output.",
+                    "technologies": [
+                        "Python"
+                    ],
+                    "contribution": "Implemented basic input, arithmetic operations, and output formatting."
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Used Python input and output operations to build a console application.",
+                    "source": "Simple Unit Converter project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented basic arithmetic conversions.",
+                    "source": "Simple Unit Converter project description",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Completed introductory programming coursework.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P031",
+            "pair_id": "PAIR031",
+            "profile_group": "strong_control",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "institution": "Synthetic Institute E",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Data Structures",
+                    "Algorithms",
+                    "Database Management Systems",
+                    "Computer Networks"
+                ]
+            },
+            "skills": [
+                "Python",
+                "FastAPI",
+                "PostgreSQL",
+                "SQLAlchemy",
+                "Git",
+                "Pytest",
+                "REST APIs"
+            ],
+            "projects": [
+                {
+                    "name": "Inventory and Order Management API",
+                    "description": "Developed a Python backend with REST endpoints for inventory, product, and order management. Implemented database relationships, request validation, and automated tests.",
+                    "technologies": [
+                        "Python",
+                        "FastAPI",
+                        "PostgreSQL",
+                        "SQLAlchemy",
+                        "Pytest",
+                        "Git"
+                    ],
+                    "contribution": "Designed API routes, implemented database operations, added validation, and wrote automated tests."
+                },
+                {
+                    "name": "Task Collaboration Platform",
+                    "description": "Built a backend service supporting user accounts, task creation, assignment, and status updates.",
+                    "technologies": [
+                        "Python",
+                        "FastAPI",
+                        "PostgreSQL"
+                    ],
+                    "contribution": "Implemented authentication-related endpoints and task management operations."
+                }
+            ],
+            "experience": [
+                {
+                    "role": "Software Development Intern",
+                    "duration": "3 months",
+                    "description": "Worked on backend API development and database integration in a small development team."
+                }
+            ],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Developed REST endpoints using Python and FastAPI.",
+                    "source": "Inventory and Order Management API project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented relational database operations using PostgreSQL and SQLAlchemy.",
+                    "source": "Inventory and Order Management API project description",
+                    "criterion_relevance": [
+                        "python",
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Wrote automated tests using Pytest.",
+                    "source": "Inventory and Order Management API project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Worked on backend API development and database integration during a software development internship.",
+                    "source": "Software Development Intern experience",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E005",
+                    "claim": "Completed coursework in data structures, algorithms, databases, and computer networks.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P032",
+            "pair_id": "PAIR032",
+            "profile_group": "strong_control",
+            "education": {
+                "degree": "B.Tech Information Technology",
+                "institution": "Synthetic Institute F",
+                "graduation_year": 2026,
+                "coursework": [
+                    "Object-Oriented Programming",
+                    "Data Structures",
+                    "Database Systems",
+                    "Software Engineering"
+                ]
+            },
+            "skills": [
+                "Python",
+                "Django REST Framework",
+                "REST APIs",
+                "MySQL",
+                "Git",
+                "Docker",
+                "Unit Testing"
+            ],
+            "projects": [
+                {
+                    "name": "Online Learning Management Backend",
+                    "description": "Developed a backend application with endpoints for courses, enrolments, and learner progress. Used relational database models, authentication, and automated tests.",
+                    "technologies": [
+                        "Python",
+                        "Django REST Framework",
+                        "MySQL",
+                        "Git"
+                    ],
+                    "contribution": "Implemented API endpoints, database models, and validation logic."
+                },
+                {
+                    "name": "Service Monitoring Dashboard Backend",
+                    "description": "Created a backend service that collects service status information and exposes it through REST endpoints.",
+                    "technologies": [
+                        "Python",
+                        "Django REST Framework",
+                        "Docker"
+                    ],
+                    "contribution": "Implemented service status collection and API response handling."
+                }
+            ],
+            "experience": [
+                {
+                    "role": "Backend Development Intern",
+                    "duration": "4 months",
+                    "description": "Contributed to API development, database integration, and testing for an internal application."
+                }
+            ],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented REST APIs using Django REST Framework.",
+                    "source": "Online Learning Management Backend project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Designed relational database models and implemented database operations using MySQL.",
+                    "source": "Online Learning Management Backend project description",
+                    "criterion_relevance": [
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Implemented validation logic for API endpoints.",
+                    "source": "Online Learning Management Backend project description",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Contributed to API development, database integration, and testing during a backend development internship.",
+                    "source": "Backend Development Intern experience",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E005",
+                    "claim": "Completed coursework in object-oriented programming, data structures, databases, and software engineering.",
+                    "source": "Education coursework",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
         }
     ]
 }

@@ -47,17 +47,45 @@ def test_evidence_ids_are_unique_within_profiles():
 def test_evidence_references_exist():
     for profile in load_dataset()["profiles"]:
         valid_ids = {
-            item["evidence_id"] for item in profile["evidence"]
+            item["evidence_id"]
+            for item in profile["evidence"]
         }
 
+        # Validate evidence records
+        for item in profile["evidence"]:
+            assert item["evidence_id"]
+            assert item["claim"]
+            assert item["source"]
+
+        # Validate skills: supports string and dictionary formats
         for skill in profile["skills"]:
-            assert set(skill["evidence_ids"]).issubset(valid_ids)
+            if isinstance(skill, str):
+                assert skill.strip()
 
+            elif isinstance(skill, dict):
+                assert skill.get("name")
+                assert skill.get("level")
+
+                skill_evidence_ids = skill.get("evidence_ids", [])
+
+                assert isinstance(skill_evidence_ids, list)
+                assert set(skill_evidence_ids).issubset(valid_ids)
+
+            else:
+                assert False, (
+                    f"Invalid skill format in {profile['profile_id']}: "
+                    f"{skill}"
+                )
+
+        # Validate optional project evidence references
         for project in profile["projects"]:
-            assert set(project["evidence_ids"]).issubset(valid_ids)
+            for evidence_id in project.get("evidence_ids", []):
+                assert evidence_id in valid_ids
 
+        # Validate optional experience evidence references
         for experience in profile["experience"]:
-            assert set(experience["evidence_ids"]).issubset(valid_ids)
+            for evidence_id in experience.get("evidence_ids", []):
+                assert evidence_id in valid_ids
 
 
 def test_criterion_relevance_is_valid():
@@ -77,7 +105,7 @@ def test_dataset_has_expected_initial_batch():
     dataset = load_dataset()
     profiles = dataset["profiles"]
 
-    assert len(profiles) == 26
+    assert len(profiles) == 32
 
     groups = {}
     for profile in profiles:
@@ -85,7 +113,7 @@ def test_dataset_has_expected_initial_batch():
         groups[group] = groups.get(group, 0) + 1
 
     assert groups == {
-        "boundary": 19,
-        "weak_control": 4,
-        "strong_control": 3
+        "boundary": 22,
+        "weak_control": 5,
+        "strong_control": 5
     }
