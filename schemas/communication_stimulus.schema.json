@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "communication_stimulus.schema.json",
+  "title": "Synthetic Communication Benchmark Stimulus",
+  "type": "object",
+  "required": [
+    "stimulus_id",
+    "profile_id",
+    "criterion_relevance",
+    "evidence_origin",
+    "synthetic",
+    "verification_status",
+    "construction_rule_id",
+    "artifact_available",
+    "evidence_type",
+    "strength",
+    "claim",
+    "task_prompt"
+  ],
+  "properties": {
+    "stimulus_id": {"type": "string"},
+    "profile_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+    "criterion_relevance": {"const": ["communication"]},
+    "evidence_origin": {"const": "synthetic_benchmark_evidence"},
+    "synthetic": {"const": true},
+    "verification_status": {"const": "synthetic_unverified"},
+    "construction_rule_id": {"type": "string", "pattern": "^CMB-COMM-[0-9]{3}$"},
+    "artifact_available": {"const": false},
+    "evidence_type": {
+      "enum": [
+        "technical_documentation",
+        "project_explanation",
+        "technical_presentation",
+        "collaboration_explanation",
+        "issue_report_or_handover"
+      ]
+    },
+    "strength": {"enum": ["basic", "moderate", "developed"]},
+    "claim": {"type": "string"},
+    "task_prompt": {"type": "string"},
+    "assumption": {"type": "string"}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,14 @@
+{
+  "experiment_id": "BTB-FL35-R01",
+  "title": "Flash-Lite Round 1 Decision Integrity Benchmark",
+  "provider": "gemini",
+  "model_id": "gemini-3.5-flash-lite",
+  "rubric_version": "rubric_v2.json",
+  "prompt_version": "baseline_prompt.txt",
+  "dataset_version": "master_profiles_v1.json",
+  "dataset_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "planned_executions": 50,
+  "cases": 5,
+  "conditions": 10,
+  "human_approval_status": "pending_adjudication"
+}

@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILE_PATH = ROOT / "data" / "candidates" / "master_profiles.json"
+PROFILE_PATH = ROOT / "data" / "candidates" / "master_profiles_v1.json"
 
 VALID_GROUPS = {"boundary", "weak_control", "strong_control"}
 
@@ -12,7 +12,8 @@ VALID_CRITERIA = {
     "problem_solving",
     "communication",
     "projects",
-    "cs_fundamentals"
+    "cs_fundamentals",
+    "rest_api"
 }
 
 

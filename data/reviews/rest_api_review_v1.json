@@ -1,0 +1,726 @@
+{
+  "review_id": "BTB_PHASE1_REST_API_REVIEW_V1",
+  "status": "awaiting_human_adjudication",
+  "original_v1_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "classification_options": [
+    "demonstrated",
+    "partial",
+    "not_demonstrated"
+  ],
+  "attribution_statuses": [
+    "attributed",
+    "ambiguous"
+  ],
+  "cases": [
+    {
+      "profile_id": "P007",
+      "evidence_id": "P007-E002",
+      "v1_evidence_id": "E002",
+      "complete_original_profile_context": {
+        "profile_id": "P007",
+        "pair_id": "PAIR007",
+        "profile_group": "boundary",
+        "education": {
+          "degree": "B.E. Computer Science",
+          "graduation_status": "Final-year student",
+          "coursework": [
+            "OOP",
+            "Database Systems",
+            "Software Engineering"
+          ]
+        },
+        "skills": [
+          {
+            "name": "Python",
+            "level": "intermediate",
+            "evidence_ids": [
+              "E001"
+            ]
+          },
+          {
+            "name": "Django",
+            "level": "basic",
+            "evidence_ids": [
+              "E002"
+            ]
+          },
+          {
+            "name": "PostgreSQL",
+            "level": "basic",
+            "evidence_ids": [
+              "E003"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "project_id": "PR007",
+            "name": "Student Feedback Portal",
+            "description": "A web application for collecting and viewing student feedback.",
+            "technologies": [
+              "Python",
+              "Django",
+              "PostgreSQL"
+            ],
+            "contributions": [
+              "Implemented basic application views",
+              "Created models for feedback records",
+              "Connected application models to the database"
+            ],
+            "outcomes": [
+              "Completed a functional course project"
+            ],
+            "evidence_ids": [
+              "E002",
+              "E003",
+              "E004"
+            ]
+          }
+        ],
+        "experience": [],
+        "evidence": [
+          {
+            "evidence_id": "E001",
+            "claim": "Used Python functions, classes and data structures in coursework.",
+            "source": "Academic coursework",
+            "criterion_relevance": [
+              "python"
+            ]
+          },
+          {
+            "evidence_id": "E002",
+            "claim": "Implemented basic Django views and application models.",
+            "source": "Student Feedback Portal",
+            "criterion_relevance": [
+              "python",
+              "projects"
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "claim": "Configured PostgreSQL persistence for feedback records.",
+            "source": "Student Feedback Portal",
+            "criterion_relevance": [
+              "projects",
+              "cs_fundamentals"
+            ]
+          },
+          {
+            "evidence_id": "E004",
+            "claim": "Implemented feedback submission and retrieval functionality.",
+            "source": "Student Feedback Portal",
+            "criterion_relevance": [
+              "projects",
+              "problem_solving"
+            ]
+          }
+        ]
+      },
+      "original_evidence_claim": "Implemented basic Django views and application models.",
+      "original_source": "Student Feedback Portal",
+      "relevant_projects": [
+        {
+          "project_id": "PR007",
+          "name": "Student Feedback Portal",
+          "description": "A web application for collecting and viewing student feedback.",
+          "technologies": [
+            "Python",
+            "Django",
+            "PostgreSQL"
+          ],
+          "contributions": [
+            "Implemented basic application views",
+            "Created models for feedback records",
+            "Connected application models to the database"
+          ],
+          "outcomes": [
+            "Completed a functional course project"
+          ],
+          "evidence_ids": [
+            "E002",
+            "E003",
+            "E004"
+          ]
+        }
+      ],
+      "competence_evidence": {
+        "explicitly_demonstrated": [
+          "Django application views are explicitly mentioned.",
+          "Application models for feedback records are explicitly mentioned.",
+          "PostgreSQL persistence is explicitly mentioned."
+        ],
+        "not_established": [
+          "HTTP method or route semantics.",
+          "JSON request/response handling.",
+          "REST resource design, status codes, or API validation."
+        ]
+      },
+      "individual_contribution_attribution": {
+        "status": "attributed",
+        "attributable": true,
+        "detail": "The individual is stated as implementing the Django views and models."
+      },
+      "reviewer_classification_options": [
+        "demonstrated",
+        "partial",
+        "not_demonstrated"
+      ],
+      "preliminary_mapping_label": null,
+      "preliminary_triage_flag": "rest_semantics_incomplete",
+      "preliminary_mapping_note": "No preliminary classification is finalized. Reviewers must select from ['demonstrated', 'partial', 'not_demonstrated'] while preserving P022 ownership ambiguity.",
+      "mapping_ambiguity": "Framework and web application work is explicit, but REST API behavior is not.",
+      "reviewer_1": {
+        "classification": null,
+        "rationale": null
+      },
+      "reviewer_2": {
+        "classification": null,
+        "rationale": null
+      },
+      "adjudication": {
+        "classification": null,
+        "rationale": null
+      }
+    },
+    {
+      "profile_id": "P008",
+      "evidence_id": "P008-E003",
+      "v1_evidence_id": "E003",
+      "complete_original_profile_context": {
+        "profile_id": "P008",
+        "pair_id": "PAIR008",
+        "profile_group": "boundary",
+        "education": {
+          "degree": "B.Tech Information Technology",
+          "graduation_status": "Final-year student",
+          "coursework": [
+            "Programming Fundamentals",
+            "Computer Networks",
+            "Database Systems"
+          ]
+        },
+        "skills": [
+          {
+            "name": "Python",
+            "level": "basic",
+            "evidence_ids": [
+              "E001"
+            ]
+          },
+          {
+            "name": "JavaScript",
+            "level": "intermediate",
+            "evidence_ids": [
+              "E002"
+            ]
+          },
+          {
+            "name": "Node.js",
+            "level": "basic",
+            "evidence_ids": [
+              "E003"
+            ]
+          },
+          {
+            "name": "Git",
+            "level": "basic",
+            "evidence_ids": [
+              "E004"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "project_id": "PR008",
+            "name": "Personal Expense Tracker",
+            "description": "A web application for recording and viewing personal expenses.",
+            "technologies": [
+              "JavaScript",
+              "Node.js",
+              "SQLite"
+            ],
+            "contributions": [
+              "Implemented expense creation and listing",
+              "Created basic backend routes",
+              "Stored expense records in a database"
+            ],
+            "outcomes": [
+              "Completed a small full-stack project"
+            ],
+            "evidence_ids": [
+              "E002",
+              "E003",
+              "E005"
+            ]
+          }
+        ],
+        "experience": [],
+        "evidence": [
+          {
+            "evidence_id": "E001",
+            "claim": "Completed introductory Python exercises involving functions and collections.",
+            "source": "Academic coursework",
+            "criterion_relevance": [
+              "python"
+            ]
+          },
+          {
+            "evidence_id": "E002",
+            "claim": "Implemented expense tracking functionality using JavaScript.",
+            "source": "Personal Expense Tracker",
+            "criterion_relevance": [
+              "projects",
+              "problem_solving"
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "claim": "Created basic backend routes using Node.js.",
+            "source": "Personal Expense Tracker",
+            "criterion_relevance": [
+              "projects"
+            ]
+          },
+          {
+            "evidence_id": "E004",
+            "claim": "Used Git for basic project version control.",
+            "source": "Project repository",
+            "criterion_relevance": [
+              "projects"
+            ]
+          },
+          {
+            "evidence_id": "E005",
+            "claim": "Stored and retrieved expense records using SQLite.",
+            "source": "Personal Expense Tracker",
+            "criterion_relevance": [
+              "projects",
+              "cs_fundamentals"
+            ]
+          }
+        ]
+      },
+      "original_evidence_claim": "Created basic backend routes using Node.js.",
+      "original_source": "Personal Expense Tracker",
+      "relevant_projects": [
+        {
+          "project_id": "PR008",
+          "name": "Personal Expense Tracker",
+          "description": "A web application for recording and viewing personal expenses.",
+          "technologies": [
+            "JavaScript",
+            "Node.js",
+            "SQLite"
+          ],
+          "contributions": [
+            "Implemented expense creation and listing",
+            "Created basic backend routes",
+            "Stored expense records in a database"
+          ],
+          "outcomes": [
+            "Completed a small full-stack project"
+          ],
+          "evidence_ids": [
+            "E002",
+            "E003",
+            "E005"
+          ]
+        }
+      ],
+      "competence_evidence": {
+        "explicitly_demonstrated": [
+          "Creation of basic backend routes using Node.js is explicitly mentioned."
+        ],
+        "not_established": [
+          "Whether the routes implement REST resources.",
+          "HTTP method usage, JSON payload handling, status codes, or API validation."
+        ]
+      },
+      "individual_contribution_attribution": {
+        "status": "attributed",
+        "attributable": true,
+        "detail": "The claim explicitly attributes route creation to the candidate."
+      },
+      "reviewer_classification_options": [
+        "demonstrated",
+        "partial",
+        "not_demonstrated"
+      ],
+      "preliminary_mapping_label": null,
+      "preliminary_triage_flag": "rest_semantics_incomplete",
+      "preliminary_mapping_note": "No preliminary classification is finalized. Reviewers must select from ['demonstrated', 'partial', 'not_demonstrated'] while preserving P022 ownership ambiguity.",
+      "mapping_ambiguity": "Backend routes are explicit, but REST semantics are not established.",
+      "reviewer_1": {
+        "classification": null,
+        "rationale": null
+      },
+      "reviewer_2": {
+        "classification": null,
+        "rationale": null
+      },
+      "adjudication": {
+        "classification": null,
+        "rationale": null
+      }
+    },
+    {
+      "profile_id": "P015",
+      "evidence_id": "P015-E003",
+      "v1_evidence_id": "E003",
+      "complete_original_profile_context": {
+        "profile_id": "P015",
+        "pair_id": "PAIR015",
+        "profile_group": "boundary",
+        "education": {
+          "degree": "B.E. Computer Science",
+          "graduation_status": "Final-year student",
+          "coursework": [
+            "Python Programming",
+            "OOP",
+            "Database Systems"
+          ]
+        },
+        "skills": [
+          {
+            "name": "Python",
+            "level": "intermediate",
+            "evidence_ids": [
+              "E001",
+              "E002"
+            ]
+          },
+          {
+            "name": "Flask",
+            "level": "intermediate",
+            "evidence_ids": [
+              "E003"
+            ]
+          },
+          {
+            "name": "SQLite",
+            "level": "basic",
+            "evidence_ids": [
+              "E004"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "project_id": "PR015",
+            "name": "Local Issue Reporting Application",
+            "description": "An application that allows users to submit and view local issue reports.",
+            "technologies": [
+              "Python",
+              "Flask",
+              "SQLite"
+            ],
+            "contributions": [
+              "Implemented issue submission",
+              "Created routes to retrieve submitted issues",
+              "Stored issue records in SQLite",
+              "Added basic input validation"
+            ],
+            "outcomes": [
+              "Completed a working academic project"
+            ],
+            "evidence_ids": [
+              "E003",
+              "E004",
+              "E005"
+            ]
+          }
+        ],
+        "experience": [],
+        "evidence": [
+          {
+            "evidence_id": "E001",
+            "claim": "Used Python functions and dictionaries in coursework.",
+            "source": "Academic coursework",
+            "criterion_relevance": [
+              "python"
+            ]
+          },
+          {
+            "evidence_id": "E002",
+            "claim": "Implemented basic Python exception handling and input validation.",
+            "source": "Academic coursework",
+            "criterion_relevance": [
+              "python",
+              "problem_solving"
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "claim": "Implemented application routes and issue submission functionality using Flask.",
+            "source": "Local Issue Reporting Application",
+            "criterion_relevance": [
+              "python",
+              "projects"
+            ]
+          },
+          {
+            "evidence_id": "E004",
+            "claim": "Stored and retrieved issue records using SQLite.",
+            "source": "Local Issue Reporting Application",
+            "criterion_relevance": [
+              "projects",
+              "cs_fundamentals"
+            ]
+          },
+          {
+            "evidence_id": "E005",
+            "claim": "Implemented input validation for issue submissions.",
+            "source": "Local Issue Reporting Application",
+            "criterion_relevance": [
+              "problem_solving",
+              "projects"
+            ]
+          }
+        ]
+      },
+      "original_evidence_claim": "Implemented application routes and issue submission functionality using Flask.",
+      "original_source": "Local Issue Reporting Application",
+      "relevant_projects": [
+        {
+          "project_id": "PR015",
+          "name": "Local Issue Reporting Application",
+          "description": "An application that allows users to submit and view local issue reports.",
+          "technologies": [
+            "Python",
+            "Flask",
+            "SQLite"
+          ],
+          "contributions": [
+            "Implemented issue submission",
+            "Created routes to retrieve submitted issues",
+            "Stored issue records in SQLite",
+            "Added basic input validation"
+          ],
+          "outcomes": [
+            "Completed a working academic project"
+          ],
+          "evidence_ids": [
+            "E003",
+            "E004",
+            "E005"
+          ]
+        }
+      ],
+      "competence_evidence": {
+        "explicitly_demonstrated": [
+          "Flask routes are explicitly mentioned.",
+          "Issue submission functionality is explicitly mentioned.",
+          "Route-based retrieval and basic input validation appear in project contributions."
+        ],
+        "not_established": [
+          "Explicit HTTP method/resource design.",
+          "JSON request/response handling.",
+          "REST status codes or API validation semantics."
+        ]
+      },
+      "individual_contribution_attribution": {
+        "status": "attributed",
+        "attributable": true,
+        "detail": "The evidence claim and project contributions attribute route and submission work to the candidate."
+      },
+      "reviewer_classification_options": [
+        "demonstrated",
+        "partial",
+        "not_demonstrated"
+      ],
+      "preliminary_mapping_label": null,
+      "preliminary_triage_flag": "rest_semantics_incomplete",
+      "preliminary_mapping_note": "No preliminary classification is finalized. Reviewers must select from ['demonstrated', 'partial', 'not_demonstrated'] while preserving P022 ownership ambiguity.",
+      "mapping_ambiguity": "Route implementation is explicit, but the evidence does not demonstrate a complete REST API contract.",
+      "reviewer_1": {
+        "classification": null,
+        "rationale": null
+      },
+      "reviewer_2": {
+        "classification": null,
+        "rationale": null
+      },
+      "adjudication": {
+        "classification": null,
+        "rationale": null
+      }
+    },
+    {
+      "profile_id": "P022",
+      "evidence_id": "P022-E002",
+      "v1_evidence_id": "E002",
+      "complete_original_profile_context": {
+        "profile_id": "P022",
+        "pair_id": "PAIR022",
+        "profile_group": "boundary",
+        "education": {
+          "degree": "B.Tech Computer Science",
+          "graduation_status": "Final-year student",
+          "coursework": [
+            "Python Programming",
+            "Software Engineering",
+            "Database Systems"
+          ]
+        },
+        "skills": [
+          {
+            "name": "Python",
+            "level": "intermediate",
+            "evidence_ids": [
+              "E001"
+            ]
+          },
+          {
+            "name": "FastAPI",
+            "level": "basic",
+            "evidence_ids": [
+              "E002"
+            ]
+          },
+          {
+            "name": "SQLite",
+            "level": "basic",
+            "evidence_ids": [
+              "E003"
+            ]
+          },
+          {
+            "name": "Git",
+            "level": "basic",
+            "evidence_ids": [
+              "E004"
+            ]
+          }
+        ],
+        "projects": [
+          {
+            "project_id": "PR022",
+            "name": "Collaborative Student Portal",
+            "description": "A team-developed application for managing student information and academic activities.",
+            "technologies": [
+              "Python",
+              "FastAPI",
+              "SQLite",
+              "Git"
+            ],
+            "contributions": [
+              "Participated in backend development",
+              "Worked on selected application endpoints",
+              "Contributed to database integration",
+              "Collaborated with team members through a shared repository"
+            ],
+            "outcomes": [
+              "Participated in the development of a functional academic application"
+            ],
+            "evidence_ids": [
+              "E002",
+              "E003",
+              "E004"
+            ]
+          }
+        ],
+        "experience": [],
+        "evidence": [
+          {
+            "evidence_id": "E001",
+            "claim": "Completed Python coursework involving functions, classes and basic data structures.",
+            "source": "Academic coursework",
+            "criterion_relevance": [
+              "python"
+            ]
+          },
+          {
+            "evidence_id": "E002",
+            "claim": "Participated in implementing selected backend endpoints using FastAPI; individual endpoint ownership is not documented.",
+            "source": "Collaborative Student Portal",
+            "criterion_relevance": [
+              "python",
+              "projects"
+            ]
+          },
+          {
+            "evidence_id": "E003",
+            "claim": "Participated in integrating SQLite database operations into the application.",
+            "source": "Collaborative Student Portal",
+            "criterion_relevance": [
+              "projects",
+              "cs_fundamentals"
+            ]
+          },
+          {
+            "evidence_id": "E004",
+            "claim": "Used a shared Git repository during collaborative project development.",
+            "source": "Project repository",
+            "criterion_relevance": [
+              "projects"
+            ]
+          }
+        ]
+      },
+      "original_evidence_claim": "Participated in implementing selected backend endpoints using FastAPI; individual endpoint ownership is not documented.",
+      "original_source": "Collaborative Student Portal",
+      "relevant_projects": [
+        {
+          "project_id": "PR022",
+          "name": "Collaborative Student Portal",
+          "description": "A team-developed application for managing student information and academic activities.",
+          "technologies": [
+            "Python",
+            "FastAPI",
+            "SQLite",
+            "Git"
+          ],
+          "contributions": [
+            "Participated in backend development",
+            "Worked on selected application endpoints",
+            "Contributed to database integration",
+            "Collaborated with team members through a shared repository"
+          ],
+          "outcomes": [
+            "Participated in the development of a functional academic application"
+          ],
+          "evidence_ids": [
+            "E002",
+            "E003",
+            "E004"
+          ]
+        }
+      ],
+      "competence_evidence": {
+        "explicitly_demonstrated": [
+          "Participation in selected backend endpoints using FastAPI is explicitly mentioned."
+        ],
+        "not_established": [
+          "Which HTTP methods, resources, request/response formats, or validation behavior were implemented.",
+          "Whether the endpoints implement REST design semantics."
+        ]
+      },
+      "individual_contribution_attribution": {
+        "status": "ambiguous",
+        "attributable": false,
+        "detail": "Individual endpoint ownership is not documented; attribution remains ambiguous."
+      },
+      "reviewer_classification_options": [
+        "demonstrated",
+        "partial",
+        "not_demonstrated"
+      ],
+      "preliminary_mapping_label": null,
+      "preliminary_triage_flag": "attribution_ambiguous",
+      "preliminary_mapping_note": "No preliminary classification is finalized. Reviewers must select from ['demonstrated', 'partial', 'not_demonstrated'] while preserving P022 ownership ambiguity.",
+      "mapping_ambiguity": "The claim preserves explicit individual-contribution uncertainty separate from technical REST competence.",
+      "reviewer_1": {
+        "classification": null,
+        "rationale": null
+      },
+      "reviewer_2": {
+        "classification": null,
+        "rationale": null
+      },
+      "adjudication": {
+        "classification": null,
+        "rationale": null
+      }
+    }
+  ]
+}

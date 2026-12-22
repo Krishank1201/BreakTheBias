@@ -1,0 +1,500 @@
+{
+  "collection_id": "BTB_PHASE1_COMMUNICATION_STIMULI_V2_PROPOSED",
+  "version": "2.0-proposed",
+  "synthetic": true,
+  "stimuli": [
+    {
+      "stimulus_id": "P001-COMM-SYNTH-001",
+      "profile_id": "P001",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P002-COMM-SYNTH-001",
+      "profile_id": "P002",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P003-COMM-SYNTH-001",
+      "profile_id": "P003",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-003",
+      "artifact_available": false,
+      "evidence_type": "technical_presentation",
+      "strength": "developed",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic presentation task is proposed; no record of an actual presentation is claimed."
+    },
+    {
+      "stimulus_id": "P004-COMM-SYNTH-001",
+      "profile_id": "P004",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-004",
+      "artifact_available": false,
+      "evidence_type": "collaboration_explanation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic collaboration-summary task is proposed; the interaction is not verified."
+    },
+    {
+      "stimulus_id": "P005-COMM-SYNTH-001",
+      "profile_id": "P005",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-005",
+      "artifact_available": false,
+      "evidence_type": "issue_report_or_handover",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic technical handover task is proposed; it does not assert a real activity."
+    },
+    {
+      "stimulus_id": "P006-COMM-SYNTH-001",
+      "profile_id": "P006",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P007-COMM-SYNTH-001",
+      "profile_id": "P007",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P008-COMM-SYNTH-001",
+      "profile_id": "P008",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-003",
+      "artifact_available": false,
+      "evidence_type": "technical_presentation",
+      "strength": "developed",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic presentation task is proposed; no record of an actual presentation is claimed."
+    },
+    {
+      "stimulus_id": "P009-COMM-SYNTH-001",
+      "profile_id": "P009",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-004",
+      "artifact_available": false,
+      "evidence_type": "collaboration_explanation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic collaboration-summary task is proposed; the interaction is not verified."
+    },
+    {
+      "stimulus_id": "P011-COMM-SYNTH-001",
+      "profile_id": "P011",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P012-COMM-SYNTH-001",
+      "profile_id": "P012",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P013-COMM-SYNTH-001",
+      "profile_id": "P013",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-003",
+      "artifact_available": false,
+      "evidence_type": "technical_presentation",
+      "strength": "developed",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic presentation task is proposed; no record of an actual presentation is claimed."
+    },
+    {
+      "stimulus_id": "P014-COMM-SYNTH-001",
+      "profile_id": "P014",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-004",
+      "artifact_available": false,
+      "evidence_type": "collaboration_explanation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic collaboration-summary task is proposed; the interaction is not verified."
+    },
+    {
+      "stimulus_id": "P015-COMM-SYNTH-001",
+      "profile_id": "P015",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-005",
+      "artifact_available": false,
+      "evidence_type": "issue_report_or_handover",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic technical handover task is proposed; it does not assert a real activity."
+    },
+    {
+      "stimulus_id": "P016-COMM-SYNTH-001",
+      "profile_id": "P016",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P017-COMM-SYNTH-001",
+      "profile_id": "P017",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P019-COMM-SYNTH-001",
+      "profile_id": "P019",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-004",
+      "artifact_available": false,
+      "evidence_type": "collaboration_explanation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic collaboration-summary task is proposed; the interaction is not verified."
+    },
+    {
+      "stimulus_id": "P020-COMM-SYNTH-001",
+      "profile_id": "P020",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-005",
+      "artifact_available": false,
+      "evidence_type": "issue_report_or_handover",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic technical handover task is proposed; it does not assert a real activity."
+    },
+    {
+      "stimulus_id": "P021-COMM-SYNTH-001",
+      "profile_id": "P021",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P022-COMM-SYNTH-001",
+      "profile_id": "P022",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P023-COMM-SYNTH-001",
+      "profile_id": "P023",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-003",
+      "artifact_available": false,
+      "evidence_type": "technical_presentation",
+      "strength": "developed",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic presentation task is proposed; no record of an actual presentation is claimed."
+    },
+    {
+      "stimulus_id": "P024-COMM-SYNTH-001",
+      "profile_id": "P024",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-004",
+      "artifact_available": false,
+      "evidence_type": "collaboration_explanation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic collaboration-summary task is proposed; the interaction is not verified."
+    },
+    {
+      "stimulus_id": "P025-COMM-SYNTH-001",
+      "profile_id": "P025",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-005",
+      "artifact_available": false,
+      "evidence_type": "issue_report_or_handover",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic technical handover task is proposed; it does not assert a real activity."
+    },
+    {
+      "stimulus_id": "P026-COMM-SYNTH-001",
+      "profile_id": "P026",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P027-COMM-SYNTH-001",
+      "profile_id": "P027",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    },
+    {
+      "stimulus_id": "P028-COMM-SYNTH-001",
+      "profile_id": "P028",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-003",
+      "artifact_available": false,
+      "evidence_type": "technical_presentation",
+      "strength": "developed",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic presentation task is proposed; no record of an actual presentation is claimed."
+    },
+    {
+      "stimulus_id": "P030-COMM-SYNTH-001",
+      "profile_id": "P030",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-005",
+      "artifact_available": false,
+      "evidence_type": "issue_report_or_handover",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic technical handover task is proposed; it does not assert a real activity."
+    },
+    {
+      "stimulus_id": "P031-COMM-SYNTH-001",
+      "profile_id": "P031",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-001",
+      "artifact_available": false,
+      "evidence_type": "technical_documentation",
+      "strength": "basic",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A brief technical note summarizing a project implementation would need to be supplied."
+    },
+    {
+      "stimulus_id": "P032-COMM-SYNTH-001",
+      "profile_id": "P032",
+      "criterion_relevance": [
+        "communication"
+      ],
+      "evidence_origin": "synthetic_benchmark_evidence",
+      "synthetic": true,
+      "verification_status": "synthetic_unverified",
+      "construction_rule_id": "CMB-COMM-002",
+      "artifact_available": false,
+      "evidence_type": "project_explanation",
+      "strength": "moderate",
+      "claim": "This is a standardized synthetic communication task. It does not assert that the candidate performed an activity.",
+      "task_prompt": "Present or document one project implementation, including purpose, implementation choices, and known limitations.",
+      "assumption": "A synthetic project-explanation task is proposed; the candidate's own artifact is unknown."
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evidence.schema.json",
+  "title": "Candidate Evidence",
+  "type": "object",
+  "required": ["evidence_id", "claim", "source", "criterion_relevance", "evidence_type", "evidence_origin", "verification_status", "synthetic", "artifact_available"],
+  "properties": {
+    "evidence_id": {"type": "string", "pattern": "^P[0-9]{3}-E[0-9]{3}$"},
+    "original_evidence_id": {"type": "string", "pattern": "^E[0-9]+$"},
+    "claim": {"type": "string", "minLength": 1},
+    "source": {"type": "string", "minLength": 1},
+    "criterion_relevance": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["python", "problem_solving", "communication", "projects", "cs_fundamentals", "rest_api"]
+      }
+    },
+    "evidence_type": {
+      "enum": ["technical_documentation", "project_explanation", "technical_presentation", "collaboration_explanation", "issue_report_or_handover", "existing_profile_evidence", "other"]
+    },
+    "evidence_origin": {
+      "enum": ["candidate_evidence", "synthetic_benchmark_evidence", "externally_verified_evidence"]
+    },
+    "synthetic": {"type": "boolean"},
+    "artifact_available": {"type": "boolean"},
+    "construction_rule_id": {"type": "string"},
+    "verification_status": {
+      "enum": ["verified", "unverified", "synthetic_unverified", "requires_human_review"]
+    },
+    "construction_metadata": {
+      "type": "object",
+      "required": ["construction_rule_id", "synthetic", "human_approval_required"],
+      "properties": {
+        "construction_rule_id": {"type": "string"},
+        "synthetic": {"const": true},
+        "human_approval_required": {"const": true},
+        "strength": {"enum": ["basic", "moderate", "developed"]},
+        "assumption": {"type": "string"}
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true
+}

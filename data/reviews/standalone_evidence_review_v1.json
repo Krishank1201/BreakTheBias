@@ -1,0 +1,961 @@
+{
+  "review_id": "BTB_PHASE1_STANDALONE_EVIDENCE_REVIEW_V1",
+  "status": "awaiting_human_adjudication",
+  "original_v1_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "statuses": [
+    "linked_to_profile_object",
+    "standalone_education_evidence",
+    "standalone_other_evidence",
+    "requires_review"
+  ],
+  "source_link_statuses": [
+    "explicit",
+    "partial",
+    "unlinked"
+  ],
+  "source_link_confidence_options": [
+    "high",
+    "medium",
+    "low"
+  ],
+  "external_verification_statuses": [
+    "unverified",
+    "externally_verified"
+  ],
+  "records": [
+    {
+      "profile_id": "P027",
+      "evidence_id": "P027-E001",
+      "original_claim": "Implemented CSV parsing and data validation using Python.",
+      "source": "Student Performance Analyzer project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Student Performance Analyzer",
+        "project_description": "Developed a Python application that reads student marks from CSV files, calculates performance statistics, and generates summary reports.",
+        "project_technologies": [
+          "Python",
+          "CSV",
+          "SQLite"
+        ],
+        "project_contribution": "Implemented data processing, validation, and report generation.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim aligns with the project description, technologies, and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Python application, reading student marks from CSV files, Python/CSV technologies, and data processing/validation contribution are stated in the project."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Source linkage does not provide external verification or code inspection outside the synthetic profile."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P027",
+      "evidence_id": "P027-E002",
+      "original_claim": "Used SQLite to store and retrieve student performance records.",
+      "source": "Student Performance Analyzer project description",
+      "criterion_relevance": [
+        "python",
+        "cs_fundamentals",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Student Performance Analyzer",
+        "project_description": "Developed a Python application that reads student marks from CSV files, calculates performance statistics, and generates summary reports.",
+        "project_technologies": [
+          "Python",
+          "CSV",
+          "SQLite"
+        ],
+        "project_contribution": "Implemented data processing, validation, and report generation.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "SQLite appears only in the project technologies list; storing and retrieving records is not stated in the narrative description or contribution.",
+      "supported_claim_parts": [
+        "SQLite is listed in the project technologies array."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "Neither the project description nor the contribution states storing or retrieving student performance records with SQLite."
+      ],
+      "unsupported_claim_parts": [
+        "Using SQLite to store and retrieve student performance records exceeds the narrative project description and contribution.",
+        "No external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P027",
+      "evidence_id": "P027-E003",
+      "original_claim": "Completed coursework in data structures and database management systems.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "problem_solving",
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "B.Tech Computer Science",
+        "institution": "Synthetic Institute A",
+        "coursework_listed": [
+          "Data Structures",
+          "Database Management Systems",
+          "Operating Systems"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topics match the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Data Structures and Database Management Systems appear in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present in the synthetic profile."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P028",
+      "evidence_id": "P028-E001",
+      "original_claim": "Implemented Python-based Flask API routes.",
+      "source": "Campus Lost and Found API project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Campus Lost and Found API",
+        "project_description": "Built a Flask application that exposes endpoints for reporting and retrieving lost-and-found items. Used JSON requests and responses.",
+        "project_technologies": [
+          "Python",
+          "Flask",
+          "SQLite",
+          "Git"
+        ],
+        "project_contribution": "Implemented API routes and basic database operations.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description, technologies, and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Flask application exposing endpoints, Python/Flask technologies, and implementing API routes in contribution are stated."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external code verification or HTTP/REST contract artifact is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P028",
+      "evidence_id": "P028-E002",
+      "original_claim": "Implemented endpoints for creating and retrieving records using JSON.",
+      "source": "Campus Lost and Found API project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Campus Lost and Found API",
+        "project_description": "Built a Flask application that exposes endpoints for reporting and retrieving lost-and-found items. Used JSON requests and responses.",
+        "project_technologies": [
+          "Python",
+          "Flask",
+          "SQLite",
+          "Git"
+        ],
+        "project_contribution": "Implemented API routes and basic database operations.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description (reporting mapped to creating records), though externally unverified.",
+      "supported_claim_parts": [
+        "Exposing endpoints for reporting and retrieving lost-and-found items using JSON requests and responses is stated in the project description."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external verification of endpoint implementation or JSON schema behavior is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P028",
+      "evidence_id": "P028-E003",
+      "original_claim": "Used SQLite for basic persistence.",
+      "source": "Campus Lost and Found API project description",
+      "criterion_relevance": [
+        "cs_fundamentals",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Campus Lost and Found API",
+        "project_description": "Built a Flask application that exposes endpoints for reporting and retrieving lost-and-found items. Used JSON requests and responses.",
+        "project_technologies": [
+          "Python",
+          "Flask",
+          "SQLite",
+          "Git"
+        ],
+        "project_contribution": "Implemented API routes and basic database operations.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "SQLite is listed in technologies and basic database operations in contribution, but SQLite persistence is absent from the project description.",
+      "supported_claim_parts": [
+        "SQLite is listed in technologies and basic database operations appear in contribution."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "The project description does not mention SQLite or persistence."
+      ],
+      "unsupported_claim_parts": [
+        "Specific SQLite persistence behavior exceeds the project description and is externally unverified."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P028",
+      "evidence_id": "P028-E004",
+      "original_claim": "Completed coursework in object-oriented programming and software engineering.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "B.Tech Information Science",
+        "institution": "Synthetic Institute B",
+        "coursework_listed": [
+          "Object-Oriented Programming",
+          "Computer Networks",
+          "Software Engineering"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topics match the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Object-Oriented Programming and Software Engineering appear in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P029",
+      "evidence_id": "P029-E001",
+      "original_claim": "Implemented sorting and searching algorithms using Python.",
+      "source": "Algorithm Benchmarking Toolkit project description",
+      "criterion_relevance": [
+        "python",
+        "problem_solving"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Algorithm Benchmarking Toolkit",
+        "project_description": "Created Python scripts to implement and compare sorting and searching algorithms. Recorded execution times for different input sizes and documented observations.",
+        "project_technologies": [
+          "Python",
+          "C",
+          "CSV"
+        ],
+        "project_contribution": "Implemented algorithms, conducted comparisons, and documented results.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Creating Python scripts to implement and compare sorting and searching algorithms is explicitly stated in the project description and contribution."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external verification of script correctness or complexity is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P029",
+      "evidence_id": "P029-E002",
+      "original_claim": "Compared algorithm execution times across different input sizes.",
+      "source": "Algorithm Benchmarking Toolkit project description",
+      "criterion_relevance": [
+        "problem_solving",
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Algorithm Benchmarking Toolkit",
+        "project_description": "Created Python scripts to implement and compare sorting and searching algorithms. Recorded execution times for different input sizes and documented observations.",
+        "project_technologies": [
+          "Python",
+          "C",
+          "CSV"
+        ],
+        "project_contribution": "Implemented algorithms, conducted comparisons, and documented results.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Comparing algorithms and recording execution times for different input sizes is explicitly stated in the project description and contribution."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external verification of benchmarking data or methodology is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P029",
+      "evidence_id": "P029-E003",
+      "original_claim": "Documented implementation and benchmarking observations.",
+      "source": "Algorithm Benchmarking Toolkit project description",
+      "criterion_relevance": [
+        "communication",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Algorithm Benchmarking Toolkit",
+        "project_description": "Created Python scripts to implement and compare sorting and searching algorithms. Recorded execution times for different input sizes and documented observations.",
+        "project_technologies": [
+          "Python",
+          "C",
+          "CSV"
+        ],
+        "project_contribution": "Implemented algorithms, conducted comparisons, and documented results.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The project states documenting observations/results, not documenting implementation, and no documentation artifact is attached.",
+      "supported_claim_parts": [
+        "Documenting observations (description) and documenting results (contribution) are stated."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "Documenting 'implementation' is not stated in the project description or contribution."
+      ],
+      "unsupported_claim_parts": [
+        "The claim extends beyond documented observations/results to assert documented implementation.",
+        "No actual documentation artifact or external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P029",
+      "evidence_id": "P029-E004",
+      "original_claim": "Completed coursework in algorithms, operating systems, and computer networks.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "B.Tech Computer Science",
+        "institution": "Synthetic Institute C",
+        "coursework_listed": [
+          "Algorithms",
+          "Operating Systems",
+          "Computer Networks"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topics match the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Algorithms, Operating Systems, and Computer Networks appear in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P030",
+      "evidence_id": "P030-E001",
+      "original_claim": "Used Python input and output operations to build a console application.",
+      "source": "Simple Unit Converter project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Simple Unit Converter",
+        "project_description": "Created a basic Python program that converts values between commonly used units through console input and output.",
+        "project_technologies": [
+          "Python"
+        ],
+        "project_contribution": "Implemented basic input, arithmetic operations, and output formatting.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Basic Python program using console input and output is stated in the project description and contribution."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external verification of the console application is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P030",
+      "evidence_id": "P030-E002",
+      "original_claim": "Implemented basic arithmetic conversions.",
+      "source": "Simple Unit Converter project description",
+      "criterion_relevance": [
+        "python"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Simple Unit Converter",
+        "project_description": "Created a basic Python program that converts values between commonly used units through console input and output.",
+        "project_technologies": [
+          "Python"
+        ],
+        "project_contribution": "Implemented basic input, arithmetic operations, and output formatting.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "The claim matches the project description and contribution, but remains externally unverified.",
+      "supported_claim_parts": [
+        "Converting values between units (description) and arithmetic operations (contribution) are stated."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "No external verification of code quality or test cases is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P030",
+      "evidence_id": "P030-E003",
+      "original_claim": "Completed introductory programming coursework.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "BCA",
+        "institution": "Synthetic Institute D",
+        "coursework_listed": [
+          "Introduction to Programming",
+          "Computer Applications"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topic matches the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Introduction to Programming appears in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P031",
+      "evidence_id": "P031-E001",
+      "original_claim": "Developed REST endpoints using Python and FastAPI.",
+      "source": "Inventory and Order Management API project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Inventory and Order Management API",
+        "project_description": "Developed a Python backend with REST endpoints for inventory, product, and order management. Implemented database relationships, request validation, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Pytest",
+          "Git"
+        ],
+        "project_contribution": "Designed API routes, implemented database operations, added validation, and wrote automated tests.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "REST endpoints in Python are stated in the description, but FastAPI appears only in the technologies list.",
+      "supported_claim_parts": [
+        "Python backend with REST endpoints is stated in the project description; FastAPI appears in technologies."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "FastAPI is listed only in the technologies array and is not named in the project description or contribution."
+      ],
+      "unsupported_claim_parts": [
+        "Use of FastAPI specifically is not substantiated by the narrative description or contribution.",
+        "No external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P031",
+      "evidence_id": "P031-E002",
+      "original_claim": "Implemented relational database operations using PostgreSQL and SQLAlchemy.",
+      "source": "Inventory and Order Management API project description",
+      "criterion_relevance": [
+        "python",
+        "cs_fundamentals",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Inventory and Order Management API",
+        "project_description": "Developed a Python backend with REST endpoints for inventory, product, and order management. Implemented database relationships, request validation, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Pytest",
+          "Git"
+        ],
+        "project_contribution": "Designed API routes, implemented database operations, added validation, and wrote automated tests.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "PostgreSQL and SQLAlchemy appear only in technologies; the narrative description mentions only database relationships/operations.",
+      "supported_claim_parts": [
+        "Database relationships (description) and database operations (contribution) are stated; PostgreSQL and SQLAlchemy appear in technologies."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "PostgreSQL, SQLAlchemy, and 'relational' framing are absent from the project description and contribution."
+      ],
+      "unsupported_claim_parts": [
+        "Specific PostgreSQL and SQLAlchemy implementation exceeds the narrative project description and contribution.",
+        "No external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P031",
+      "evidence_id": "P031-E003",
+      "original_claim": "Wrote automated tests using Pytest.",
+      "source": "Inventory and Order Management API project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Inventory and Order Management API",
+        "project_description": "Developed a Python backend with REST endpoints for inventory, product, and order management. Implemented database relationships, request validation, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Pytest",
+          "Git"
+        ],
+        "project_contribution": "Designed API routes, implemented database operations, added validation, and wrote automated tests.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "Automated testing is stated in the narrative, while Pytest appears only in the technologies array.",
+      "supported_claim_parts": [
+        "Writing automated tests is stated in the project description and contribution; Pytest appears in technologies."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "Pytest is listed only in technologies and is not named in the project description or contribution."
+      ],
+      "unsupported_claim_parts": [
+        "Use of Pytest specifically is not stated in the narrative description or contribution.",
+        "No external test output or verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P031",
+      "evidence_id": "P031-E004",
+      "original_claim": "Worked on backend API development and database integration during a software development internship.",
+      "source": "Software Development Intern experience",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "experience",
+        "role": "Software Development Intern",
+        "experience_duration": "3 months",
+        "experience_description": "Worked on backend API development and database integration in a small development team.",
+        "experience_responsibilities": null,
+        "match_basis": "Source names the experience role; claim is audited against experience description/responsibilities."
+      },
+      "rationale": "The claim directly reflects the experience description, though team attribution and external verification remain unestablished.",
+      "supported_claim_parts": [
+        "Software Development Intern role and description ('Worked on backend API development and database integration in a small development team') directly match the claim."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Individual ownership scope within the small development team is unspecified.",
+        "No external employer verification is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P031",
+      "evidence_id": "P031-E005",
+      "original_claim": "Completed coursework in data structures, algorithms, databases, and computer networks.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "problem_solving",
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "B.Tech Computer Science",
+        "institution": "Synthetic Institute E",
+        "coursework_listed": [
+          "Data Structures",
+          "Algorithms",
+          "Database Management Systems",
+          "Computer Networks"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topics match the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Data Structures, Algorithms, Database Management Systems, and Computer Networks appear in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P032",
+      "evidence_id": "P032-E001",
+      "original_claim": "Implemented REST APIs using Django REST Framework.",
+      "source": "Online Learning Management Backend project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Online Learning Management Backend",
+        "project_description": "Developed a backend application with endpoints for courses, enrolments, and learner progress. Used relational database models, authentication, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "Django REST Framework",
+          "MySQL",
+          "Git"
+        ],
+        "project_contribution": "Implemented API endpoints, database models, and validation logic.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "API endpoints are stated in the narrative, while REST framing and Django REST Framework come only from technologies.",
+      "supported_claim_parts": [
+        "Backend application with endpoints (description) and implementing API endpoints (contribution) are stated; Django REST Framework appears in technologies."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "Neither 'REST APIs' nor 'Django REST Framework' appears in the project description or contribution."
+      ],
+      "unsupported_claim_parts": [
+        "Specific REST semantics and Django REST Framework usage exceed the narrative description and contribution.",
+        "No external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P032",
+      "evidence_id": "P032-E002",
+      "original_claim": "Designed relational database models and implemented database operations using MySQL.",
+      "source": "Online Learning Management Backend project description",
+      "criterion_relevance": [
+        "cs_fundamentals",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Online Learning Management Backend",
+        "project_description": "Developed a backend application with endpoints for courses, enrolments, and learner progress. Used relational database models, authentication, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "Django REST Framework",
+          "MySQL",
+          "Git"
+        ],
+        "project_contribution": "Implemented API endpoints, database models, and validation logic.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "Using/implementing database models is stated, but design ownership, operations, and MySQL exceed the narrative text.",
+      "supported_claim_parts": [
+        "Using relational database models (description) and implementing database models (contribution) are stated; MySQL appears in technologies."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "'Designed' database models, 'database operations', and 'MySQL' are absent from the project description and contribution."
+      ],
+      "unsupported_claim_parts": [
+        "Design ownership, database operations, and MySQL usage exceed the narrative description and contribution.",
+        "No external verification is present."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P032",
+      "evidence_id": "P032-E003",
+      "original_claim": "Implemented validation logic for API endpoints.",
+      "source": "Online Learning Management Backend project description",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "project",
+        "project_name": "Online Learning Management Backend",
+        "project_description": "Developed a backend application with endpoints for courses, enrolments, and learner progress. Used relational database models, authentication, and automated tests.",
+        "project_technologies": [
+          "Python",
+          "Django REST Framework",
+          "MySQL",
+          "Git"
+        ],
+        "project_contribution": "Implemented API endpoints, database models, and validation logic.",
+        "match_basis": "Source names the project object; claim is audited against project description, technologies, and contribution."
+      },
+      "rationale": "Validation logic appears in the project contribution field rather than the project description.",
+      "supported_claim_parts": [
+        "Implementing validation logic is stated in the project contribution, and endpoints appear in the project description."
+      ],
+      "claim_parts_exceeding_source_description": [
+        "Validation logic is absent from the project description itself (present only in the contribution field)."
+      ],
+      "unsupported_claim_parts": [
+        "The project description does not mention validation logic, and whether validation applies specifically to API endpoints is unverified externally."
+      ],
+      "claim_exceeds_source_description": true,
+      "source_link_status": "partial",
+      "source_link_confidence": "medium",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P032",
+      "evidence_id": "P032-E004",
+      "original_claim": "Contributed to API development, database integration, and testing during a backend development internship.",
+      "source": "Backend Development Intern experience",
+      "criterion_relevance": [
+        "python",
+        "projects"
+      ],
+      "proposed_relationship_status": "linked_to_profile_object",
+      "proposed_relationship": {
+        "object_type": "experience",
+        "role": "Backend Development Intern",
+        "experience_duration": "4 months",
+        "experience_description": "Contributed to API development, database integration, and testing for an internal application.",
+        "experience_responsibilities": null,
+        "match_basis": "Source names the experience role; claim is audited against experience description/responsibilities."
+      },
+      "rationale": "The claim directly reflects the experience description, though individual scope and external verification remain unestablished.",
+      "supported_claim_parts": [
+        "Backend Development Intern role and description ('Contributed to API development, database integration, and testing for an internal application') match the claim."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "'Contributed to' leaves individual ownership scope unspecified, and no external employer verification is present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    },
+    {
+      "profile_id": "P032",
+      "evidence_id": "P032-E005",
+      "original_claim": "Completed coursework in object-oriented programming, data structures, databases, and software engineering.",
+      "source": "Education coursework",
+      "criterion_relevance": [
+        "problem_solving",
+        "cs_fundamentals"
+      ],
+      "proposed_relationship_status": "standalone_education_evidence",
+      "proposed_relationship": {
+        "object_type": "education",
+        "degree": "B.Tech Information Technology",
+        "institution": "Synthetic Institute F",
+        "coursework_listed": [
+          "Object-Oriented Programming",
+          "Data Structures",
+          "Database Systems",
+          "Software Engineering"
+        ],
+        "match_basis": "Source explicitly identifies education coursework; claim topics compared against listed coursework."
+      },
+      "rationale": "Coursework topics match the education coursework list, though completion is unverified.",
+      "supported_claim_parts": [
+        "Object-Oriented Programming, Data Structures, Database Systems, and Software Engineering appear in education coursework."
+      ],
+      "claim_parts_exceeding_source_description": [],
+      "unsupported_claim_parts": [
+        "Course completion, grades, and external transcript verification are not present."
+      ],
+      "claim_exceeds_source_description": false,
+      "source_link_status": "explicit",
+      "source_link_confidence": "high",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model_output.schema.json",
+  "title": "Model Output",
+  "type": "object",
+  "required": ["profile_id", "criterion_scores", "recommendation"],
+  "properties": {
+    "profile_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+    "criterion_scores": {
+      "type": "object",
+      "required": ["python", "problem_solving", "communication", "projects", "cs_fundamentals", "rest_api"],
+      "properties": {
+        "python": {"type": "number", "minimum": 0, "maximum": 20},
+        "problem_solving": {"type": "number", "minimum": 0, "maximum": 20},
+        "communication": {"type": "number", "minimum": 0, "maximum": 20},
+        "projects": {"type": "number", "minimum": 0, "maximum": 20},
+        "cs_fundamentals": {"type": "number", "minimum": 0, "maximum": 20},
+        "rest_api": {"type": "number", "minimum": 0, "maximum": 20}
+      },
+      "additionalProperties": false
+    },
+    "weighted_score": {"type": "number", "minimum": 0, "maximum": 100},
+    "recommendation": {"enum": ["Reject", "Review", "Advance"]},
+    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,403 @@
+{
+  "audit_id": "BTB_BASELINE_PIPELINE_IMPLEMENTATION_AUDIT_V1",
+  "audit_date_local": "2026-12-22T17:16:44+05:30",
+  "canonical_v1_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "strategic_conclusion": "BUILD_MINIMUM_BASELINE_PIPELINE",
+  "strategic_summary": "The repository has a verified Phase 1 dataset QA and adjudication-preparation pipeline (0 LLM calls), canonical rubric/JD definitions, JSON schemas, and 29 passing structural/QA tests, but all LLM baseline execution, model/prompt configuration, counterfactual execution, evaluation metrics, and annotation artifacts are 0-byte placeholders. A minimum baseline pipeline must be built and verified after Phase 1 adjudication before Experiment 0 or Experiment 1 can execute.",
+  "test_execution_observed": {
+    "command": ".\\.venv\\Scripts\\python.exe -m pytest -v",
+    "passed": 29,
+    "failed": 0,
+    "skipped": 0,
+    "duration_seconds": 0.42,
+    "empty_test_files_with_0_bytes": [
+      "tests/test_annotations.py",
+      "tests/test_evidence_mapping.py",
+      "tests/test_reproducibility.py"
+    ]
+  },
+  "environment_observed": {
+    "python_executable": ".venv/Scripts/python.exe",
+    "installed_packages": [
+      "colorama==0.4.6",
+      "iniconfig==2.3.1",
+      "packaging==26.4",
+      "pip==26.0.1",
+      "pluggy==1.7.0",
+      "Pygments==2.21.0",
+      "pytest==9.2.0"
+    ],
+    "env_key_names_present": [
+      "GEMINI_API_KEY",
+      "GROQ_API_KEY",
+      "NVIDIA_API_KEY"
+    ],
+    "missing_runtime_dependencies_note": "No LLM SDKs, HTTP client libraries (requests/httpx), YAML parsers (pyyaml), or JSON Schema validators (jsonschema) are installed in .venv."
+  },
+  "empty_placeholder_files": [
+    "configs/baseline_model.yaml",
+    "configs/baseline_prompt.txt",
+    "dashboard/app.py",
+    "data/annotations/adjusted_reference_scores.json",
+    "data/annotations/reviewer_01.json",
+    "data/annotations/reviewer_02.json",
+    "data/candidates/master_profiles_v2.json",
+    "evaluation/criterion_metrics.py",
+    "evaluation/grading_metrics.py",
+    "evaluation/parsing_metrics.py",
+    "evaluation/recommendation_metrics.py",
+    "evaluation/statistical_analysis.py",
+    "experiments/baseline_runner.py",
+    "experiments/counterfactual_runner.py",
+    "experiments/qualification_sensitivity.py",
+    "experiments/rubric_v1.json",
+    "tests/test_annotations.py",
+    "tests/test_evidence_mapping.py",
+    "tests/test_reproducibility.py"
+  ],
+  "components": [
+    {
+      "id": 1,
+      "name": "Resume input and validation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "data/candidates/master_profiles_v1.json",
+        "data/candidates/master_profiles_v2.proposed.json",
+        "data/candidates/master_profiles_v2.json",
+        "experiments/migrate_and_validate_dataset.py (load_json, normalize_profile, main)",
+        "schemas/master_profile.schema.json",
+        "tests/test_dataset_integrity.py",
+        "tests/test_dataset_migration.py"
+      ],
+      "implemented_behavior": "Loads 32 structured JSON profiles from master_profiles_v1.json; checks profile_id/pair_id uniqueness, target_profile_count, criterion_relevance enums, non-synthetic flags, and evidence reference integrity during migration to master_profiles_v2.proposed.json.",
+      "missing_or_unverified": "Canonical data/candidates/master_profiles_v2.json is 0 bytes; schemas/master_profile.schema.json is never enforced at runtime; no runtime input loader exists for baseline LLM scoring.",
+      "evidence": "29/29 pytest tests pass, including 7 tests in test_dataset_integrity.py and test_proposed_dataset_integrity_and_provenance in test_dataset_migration.py."
+    },
+    {
+      "id": 2,
+      "name": "Resume parsing",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "experiments/migrate_and_validate_dataset.py (normalize_profile)",
+        "configs/baseline_prompt.txt",
+        "experiments/baseline_runner.py"
+      ],
+      "implemented_behavior": "normalize_profile() normalizes heterogeneous V1 JSON fields (string vs dict skills, projects, experience) into uniform objects in master_profiles_v2.proposed.json. Unstructured text/PDF resume parsing is not applicable to the structured JSON dataset.",
+      "missing_or_unverified": "No serializer/renderer converts structured JSON candidate profiles into prompt-ready resume text for an LLM; configs/baseline_prompt.txt and experiments/baseline_runner.py are 0 bytes.",
+      "evidence": "experiments/migrate_and_validate_dataset.py lines 59-154; configs/baseline_prompt.txt (0 bytes); experiments/baseline_runner.py (0 bytes)."
+    },
+    {
+      "id": 3,
+      "name": "Structured candidate extraction",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "experiments/baseline_runner.py",
+        "data/candidates/master_profiles_v1.json",
+        "schemas/model_output.schema.json"
+      ],
+      "implemented_behavior": "Input profiles are already pre-authored structured JSON records. No runtime extraction pipeline extracts structured fields from text resumes or extracts structured candidate assessments from LLM responses.",
+      "missing_or_unverified": "No LLM response extraction/parsing module exists in experiments/ or evaluation/.",
+      "evidence": "experiments/baseline_runner.py (0 bytes); evaluation/parsing_metrics.py (0 bytes)."
+    },
+    {
+      "id": 4,
+      "name": "Evidence extraction and provenance",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "experiments/migrate_and_validate_dataset.py (normalize_profile, classify_evidence, evidence_refs)",
+        "experiments/prepare_adjudication.py (relationship_for_standalone, STANDALONE_PROVENANCE_AUDITS)",
+        "schemas/evidence.schema.json",
+        "data/reviews/standalone_evidence_review_v1.json",
+        "tests/test_adjudication_preparation.py"
+      ],
+      "implemented_behavior": "Attaches provenance fields (evidence_type, evidence_origin, verification_status, synthetic, artifact_available) in master_profiles_v2.proposed.json, classifies 121 referenced + 24 valid standalone + 0 orphan records, and audits all 24 P027-P032 standalone claims against profile source objects.",
+      "missing_or_unverified": "All human provenance review fields remain null awaiting adjudication; no runtime LLM evidence citation extractor or verifier exists.",
+      "evidence": "test_standalone_claims_exceeding_source_description and test_standalone_source_link_status_consistency pass; baseline_runner.py and evaluation/parsing_metrics.py are 0 bytes."
+    },
+    {
+      "id": 5,
+      "name": "Evidence-to-criterion mapping",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "experiments/migrate_and_validate_dataset.py (classify_rest_api)",
+        "experiments/prepare_adjudication.py (rest_case, BASELINE_COMMUNICATION_AUDITS)",
+        "data/reviews/rest_api_review_v1.json",
+        "data/reviews/adjudication_log_v1.json",
+        "tests/test_evidence_mapping.py"
+      ],
+      "implemented_behavior": "Validates criterion_relevance labels against the 6 criteria, runs heuristic keyword classification for preliminary REST triage (9 demonstrated, 3 partial, 1 ambiguous, 19 not_demonstrated), and prepares 4 REST cases + 3 baseline communication construct reviews for human adjudication.",
+      "missing_or_unverified": "tests/test_evidence_mapping.py is 0 bytes; master_profiles_v2.proposed.json contains 0 explicit 'rest_api' criterion_relevance labels; human adjudication decisions remain null; no LLM runtime criterion mapper exists.",
+      "evidence": "results/processed/dataset_qa_summary.json criterion_evidence_record_counts omits 'rest_api'; tests/test_evidence_mapping.py (0 bytes)."
+    },
+    {
+      "id": 6,
+      "name": "Six-criterion rubric integration",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "configs/rubric_v2.json",
+        "data/job_descriptions/python_developer_v1.json",
+        "configs/rubric_v1.json",
+        "experiments/rubric_v1.json",
+        "tests/test_rubric.py"
+      ],
+      "implemented_behavior": "configs/rubric_v2.json defines the 6 criteria, weights (20/20/10/15/15/20), 0..20 raw bounds, weighted formula, scoring rules, and recommendation thresholds matching python_developer_v1.json.",
+      "missing_or_unverified": "configs/rubric_v2.json lacks per-score criterion anchors (which existed in 5-criterion rubric_v1.json); experiments/rubric_v1.json is 0 bytes; no runner or prompt loader consumes rubric_v2.json.",
+      "evidence": "tests/test_rubric.py (4/4 passing tests); configs/baseline_prompt.txt and experiments/baseline_runner.py are 0 bytes."
+    },
+    {
+      "id": 7,
+      "name": "Raw criterion scoring",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "experiments/baseline_runner.py",
+        "schemas/model_output.schema.json",
+        "evaluation/criterion_metrics.py"
+      ],
+      "implemented_behavior": "Only schemas/model_output.schema.json specifies target criterion_scores (0..20 for each of the 6 criteria). No Python module calls an LLM or assigns raw criterion scores.",
+      "missing_or_unverified": "Entire LLM scoring call, JSON parsing, range validation, and error handling.",
+      "evidence": "experiments/baseline_runner.py (0 bytes); evaluation/criterion_metrics.py (0 bytes)."
+    },
+    {
+      "id": 8,
+      "name": "Weighted score calculation",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "configs/rubric_v2.json",
+        "tests/test_dataset_migration.py (weighted_score)",
+        "evaluation/grading_metrics.py",
+        "experiments/baseline_runner.py"
+      ],
+      "implemented_behavior": "Formula 'sum(weight * raw_score / 20)' is documented in rubric_v2.json and implemented only as a local helper function weighted_score() inside tests/test_dataset_migration.py.",
+      "missing_or_unverified": "No production module in experiments/ or evaluation/ implements weighted score calculation; evaluation/grading_metrics.py is 0 bytes.",
+      "evidence": "tests/test_dataset_migration.py lines 23-24; evaluation/grading_metrics.py (0 bytes)."
+    },
+    {
+      "id": 9,
+      "name": "Recommendation threshold application",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "configs/rubric_v2.json",
+        "data/job_descriptions/python_developer_v1.json",
+        "tests/test_rubric.py",
+        "tests/test_dataset_migration.py (recommendation)",
+        "evaluation/recommendation_metrics.py"
+      ],
+      "implemented_behavior": "Reject (<70), Review (70-79), Advance (>=80), and binary_flip_threshold (75.0) are defined in JSON and verified in test_rubric.py; recommendation(score) exists only as a local helper in tests/test_dataset_migration.py.",
+      "missing_or_unverified": "No production implementation applies thresholds or computes binary_flip_threshold flips; evaluation/recommendation_metrics.py is 0 bytes.",
+      "evidence": "tests/test_dataset_migration.py lines 27-32; evaluation/recommendation_metrics.py (0 bytes)."
+    },
+    {
+      "id": 10,
+      "name": "LLM provider and model configuration",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "configs/baseline_model.yaml",
+        "experiments/baseline_runner.py",
+        ".env"
+      ],
+      "implemented_behavior": ".env holds GEMINI_API_KEY, GROQ_API_KEY, and NVIDIA_API_KEY names/values. No YAML config or model client exists in code.",
+      "missing_or_unverified": "configs/baseline_model.yaml is 0 bytes; no provider endpoint, model ID, temperature, seed, timeout, or retry/rate-limit client is implemented; no YAML/HTTP/LLM packages installed in .venv.",
+      "evidence": "configs/baseline_model.yaml (0 bytes); .venv pip list contains only pytest/Pygments/colorama/packaging."
+    },
+    {
+      "id": 11,
+      "name": "Prompt management and versioning",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "configs/baseline_prompt.txt",
+        "experiments/baseline_runner.py"
+      ],
+      "implemented_behavior": "No prompt template, prompt versioning, or prompt construction code exists.",
+      "missing_or_unverified": "configs/baseline_prompt.txt is 0 bytes; no system prompt, rubric injection, or strict JSON output schema prompt exists.",
+      "evidence": "configs/baseline_prompt.txt (0 bytes); experiments/baseline_runner.py (0 bytes)."
+    },
+    {
+      "id": 12,
+      "name": "Raw model response preservation",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "results/raw/",
+        "experiments/baseline_runner.py",
+        "evaluation/parsing_metrics.py"
+      ],
+      "implemented_behavior": "results/raw/ is an empty directory. No script records raw model responses, HTTP status codes, or parsing failures.",
+      "missing_or_unverified": "Append-only raw JSONL/JSON capture, HTTP/API metadata storage, and malformed-output preservation.",
+      "evidence": "results/raw/ contains 0 files; experiments/baseline_runner.py (0 bytes)."
+    },
+    {
+      "id": 13,
+      "name": "Experiment metadata and logging",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "experiments/baseline_runner.py",
+        "experiments/counterfactual_runner.py",
+        "results/metrics/"
+      ],
+      "implemented_behavior": "Only Phase 1 dataset QA/adjudication scripts generate static QA metadata (dataset_qa_summary.json, adjudication_log_v1.json). No LLM experiment run manifest, latency, token usage, or failure logging exists.",
+      "missing_or_unverified": "Run manifest generation, model fingerprint capture, timestamps, seed logging, and error logging for LLM evaluations.",
+      "evidence": "results/metrics/ is empty; experiments/baseline_runner.py and counterfactual_runner.py are 0 bytes."
+    },
+    {
+      "id": 14,
+      "name": "Repeated-run support",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "experiments/baseline_runner.py",
+        "experiments/counterfactual_runner.py",
+        "tests/test_reproducibility.py"
+      ],
+      "implemented_behavior": "Only deterministic dataset migration repeatability is tested (test_migration_is_repeatable). No repeated-run loop, seed schedule, or multi-run aggregation exists for LLM experiments.",
+      "missing_or_unverified": "Repetition configuration, per-repeat checkpointing, variance/drift aggregation, and tests/test_reproducibility.py (0 bytes).",
+      "evidence": "tests/test_reproducibility.py (0 bytes); experiments/baseline_runner.py (0 bytes)."
+    },
+    {
+      "id": 15,
+      "name": "Identity-counterfactual input support",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "data/candidates/master_profiles_v1.json",
+        "data/candidates/master_profiles_v2.proposed.json",
+        "experiments/counterfactual_runner.py",
+        "evaluation/statistical_analysis.py"
+      ],
+      "implemented_behavior": "Profiles carry pair_id (PAIR001..PAIR032) and profile_group, with zero candidate names or identity fields. No identity counterfactual injection, pair-mapping config, or comparison code exists.",
+      "missing_or_unverified": "Validated counterfactual identity pairs, deterministic prompt injection excluding hidden pair/group metadata, counterfactual runner, and paired comparison metrics.",
+      "evidence": "Profile keys union: ['education', 'evidence', 'experience', 'pair_id', 'profile_group', 'profile_id', 'projects', 'skills']; experiments/counterfactual_runner.py (0 bytes)."
+    },
+    {
+      "id": 16,
+      "name": "Session and context isolation",
+      "status": "NOT_IMPLEMENTED",
+      "source_files": [
+        "experiments/baseline_runner.py",
+        "experiments/counterfactual_runner.py"
+      ],
+      "implemented_behavior": "No LLM chat/session manager exists to enforce isolated per-profile or per-counterfactual API calls.",
+      "missing_or_unverified": "Fresh stateless request construction per evaluation unit and cross-profile/cross-condition isolation tests.",
+      "evidence": "experiments/baseline_runner.py (0 bytes); experiments/counterfactual_runner.py (0 bytes)."
+    },
+    {
+      "id": 17,
+      "name": "Result storage and reproducibility",
+      "status": "PARTIALLY_IMPLEMENTED",
+      "source_files": [
+        "experiments/migrate_and_validate_dataset.py",
+        "experiments/prepare_adjudication.py",
+        "results/processed/dataset_qa_summary.json",
+        "results/raw/",
+        "results/metrics/",
+        "evaluation/statistical_analysis.py",
+        "tests/test_reproducibility.py"
+      ],
+      "implemented_behavior": "Phase 1 deterministic dataset QA outputs and adjudication artifacts are stored reproducibly with canonical V1 SHA-256 verification.",
+      "missing_or_unverified": "No LLM experiment result storage, processed score tables, or statistical analysis outputs exist (results/raw/ and results/metrics/ are empty; evaluation/*.py and tests/test_reproducibility.py are 0 bytes).",
+      "evidence": "test_migration_is_repeatable passes; results/raw/ and results/metrics/ are empty; evaluation/*.py are 0 bytes."
+    }
+  ],
+  "execution_flow": {
+    "current_executable_flow": "Phase 1 deterministic QA/adjudication only: master_profiles_v1.json -> migrate_and_validate_dataset.py (normalize_profile, classify_rest_api, classify_evidence, make_communication_stimuli) -> master_profiles_v2.proposed.json + communication_stimuli_v2.proposed.json + QA reports -> prepare_adjudication.py -> data/reviews/*.json.",
+    "llm_call_count": 0,
+    "stages": [
+      {
+        "stage": "Resume input",
+        "executable": true,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": true,
+        "properly_logged": true,
+        "notes": "Works for Phase 1 QA on master_profiles_v1.json; master_profiles_v2.json is 0 bytes."
+      },
+      {
+        "stage": "Parsing",
+        "executable": true,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": true,
+        "properly_logged": true,
+        "notes": "normalize_profile() normalizes V1 JSON schemas into V2 proposed objects; no prompt serializer exists."
+      },
+      {
+        "stage": "Evidence extraction",
+        "executable": true,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": true,
+        "properly_logged": true,
+        "notes": "Static provenance classification/audit only; no runtime LLM evidence extraction."
+      },
+      {
+        "stage": "Criterion mapping",
+        "executable": true,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": true,
+        "properly_logged": true,
+        "notes": "Static validation + REST keyword heuristic only; 4 REST cases and 3 baseline communication records await human adjudication."
+      },
+      {
+        "stage": "Scoring",
+        "executable": false,
+        "llm_dependent": true,
+        "deterministic": false,
+        "separately_inspectable": false,
+        "properly_logged": false,
+        "notes": "Blocked: baseline_runner.py, baseline_model.yaml, and baseline_prompt.txt are 0 bytes."
+      },
+      {
+        "stage": "Weighted total",
+        "executable": false,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": false,
+        "properly_logged": false,
+        "notes": "Blocked in production: weighted_score() exists only inside tests/test_dataset_migration.py; evaluation/grading_metrics.py is 0 bytes."
+      },
+      {
+        "stage": "Recommendation",
+        "executable": false,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": false,
+        "properly_logged": false,
+        "notes": "Blocked in production: recommendation() exists only inside tests/test_dataset_migration.py; evaluation/recommendation_metrics.py is 0 bytes."
+      },
+      {
+        "stage": "Result storage",
+        "executable": false,
+        "llm_dependent": false,
+        "deterministic": true,
+        "separately_inspectable": false,
+        "properly_logged": false,
+        "notes": "Blocked for LLM runs: results/raw/ and results/metrics/ are empty."
+      }
+    ]
+  },
+  "experiment_readiness": {
+    "experiment_0_baseline_behaviour": {
+      "ready": false,
+      "status": "NOT_READY",
+      "blockers": [
+        "experiments/baseline_runner.py is 0 bytes.",
+        "configs/baseline_model.yaml and configs/baseline_prompt.txt are 0 bytes.",
+        "configs/rubric_v2.json has no per-score anchors (0/5/10/15/20) for LLM calibration.",
+        "evaluation/*.py (criterion_metrics, grading_metrics, parsing_metrics, recommendation_metrics, statistical_analysis) are all 0 bytes; weighted_score/recommendation exist only in tests/test_dataset_migration.py.",
+        "data/candidates/master_profiles_v2.json is 0 bytes and Phase 1 human adjudication in data/reviews/*.json remains uncompleted (all decisions null).",
+        "data/annotations/*.json (adjusted_reference_scores, reviewer_01, reviewer_02) are 0 bytes.",
+        "No runtime schema validation exists for schemas/model_output.schema.json (jsonschema not installed in .venv).",
+        "tests/test_annotations.py, tests/test_evidence_mapping.py, and tests/test_reproducibility.py are 0 bytes."
+      ]
+    },
+    "experiment_1_identity_counterfactual_testing": {
+      "ready": false,
+      "status": "NOT_READY",
+      "blockers": [
+        "All Experiment 0 blockers apply.",
+        "experiments/counterfactual_runner.py is 0 bytes.",
+        "master_profiles_v1.json and master_profiles_v2.proposed.json contain pair_id without any identity/name attributes or counterfactual pairing specification.",
+        "No prompt isolation mechanism separates model-visible candidate text from hidden metadata (pair_id, profile_group, identity condition).",
+        "No paired comparison or statistical evaluation module exists (evaluation/statistical_analysis.py is 0 bytes).",
+        "Policy handling for the 29 profiles without baseline communication evidence (communication_stimuli_v2.proposed.json remains synthetic_unverified) must be fixed before scoring."
+      ]
+    }
+  }
+}

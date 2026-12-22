@@ -1,0 +1,785 @@
+{
+  "log_id": "BTB_PHASE1_ADJUDICATION_LOG_V1",
+  "status": "awaiting_human_adjudication",
+  "original_v1_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "entries": [
+    {
+      "adjudication_type": "rest_api",
+      "profile_id": "P007",
+      "evidence_id": "P007-E002",
+      "competence_not_established_count": 3,
+      "attribution_status": "attributed",
+      "reviewer_1_decision": null,
+      "reviewer_1_rationale": null,
+      "reviewer_2_decision": null,
+      "reviewer_2_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "rest_api",
+      "profile_id": "P008",
+      "evidence_id": "P008-E003",
+      "competence_not_established_count": 2,
+      "attribution_status": "attributed",
+      "reviewer_1_decision": null,
+      "reviewer_1_rationale": null,
+      "reviewer_2_decision": null,
+      "reviewer_2_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "rest_api",
+      "profile_id": "P015",
+      "evidence_id": "P015-E003",
+      "competence_not_established_count": 3,
+      "attribution_status": "attributed",
+      "reviewer_1_decision": null,
+      "reviewer_1_rationale": null,
+      "reviewer_2_decision": null,
+      "reviewer_2_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "rest_api",
+      "profile_id": "P022",
+      "evidence_id": "P022-E002",
+      "competence_not_established_count": 2,
+      "attribution_status": "ambiguous",
+      "reviewer_1_decision": null,
+      "reviewer_1_rationale": null,
+      "reviewer_2_decision": null,
+      "reviewer_2_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P027",
+      "evidence_id": "P027-E001",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P027",
+      "evidence_id": "P027-E002",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P027",
+      "evidence_id": "P027-E003",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P028",
+      "evidence_id": "P028-E001",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P028",
+      "evidence_id": "P028-E002",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P028",
+      "evidence_id": "P028-E003",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P028",
+      "evidence_id": "P028-E004",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P029",
+      "evidence_id": "P029-E001",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P029",
+      "evidence_id": "P029-E002",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P029",
+      "evidence_id": "P029-E003",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P029",
+      "evidence_id": "P029-E004",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P030",
+      "evidence_id": "P030-E001",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P030",
+      "evidence_id": "P030-E002",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P030",
+      "evidence_id": "P030-E003",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P031",
+      "evidence_id": "P031-E001",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P031",
+      "evidence_id": "P031-E002",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P031",
+      "evidence_id": "P031-E003",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P031",
+      "evidence_id": "P031-E004",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P031",
+      "evidence_id": "P031-E005",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P032",
+      "evidence_id": "P032-E001",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P032",
+      "evidence_id": "P032-E002",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P032",
+      "evidence_id": "P032-E003",
+      "source_link_status": "partial",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P032",
+      "evidence_id": "P032-E004",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "standalone_evidence",
+      "profile_id": "P032",
+      "evidence_id": "P032-E005",
+      "source_link_status": "explicit",
+      "external_verification_status": "unverified",
+      "reviewer_source_link_confidence": null,
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    },
+    {
+      "adjudication_type": "communication",
+      "baseline_record_reviews": [
+        {
+          "profile_id": "P010",
+          "evidence_id": "P010-E007",
+          "v1_evidence_id": "E007",
+          "original_claim": "Documented API endpoints and example requests.",
+          "source": "Project API documentation",
+          "criterion_tag_present": true,
+          "tag_equates_to_demonstrated_competence": false,
+          "construct_relevance": "narrow_written_api_documentation_only",
+          "construct_relevance_supports": [
+            "Narrowly indicates written documentation of API endpoints and example requests in the project outcome."
+          ],
+          "construct_relevance_gaps": [
+            "Does not provide actual documentation text or artifact quality.",
+            "Does not demonstrate explanation of technical tradeoffs/decisions or collaborative/verbal communication competence."
+          ],
+          "external_verification_status": "unverified",
+          "reviewer_decision": null,
+          "reviewer_rationale": null,
+          "adjudication_decision": null,
+          "adjudication_rationale": null
+        },
+        {
+          "profile_id": "P018",
+          "evidence_id": "P018-E007",
+          "v1_evidence_id": "E007",
+          "original_claim": "Created API documentation with endpoint descriptions and request examples.",
+          "source": "Project API documentation",
+          "criterion_tag_present": true,
+          "tag_equates_to_demonstrated_competence": false,
+          "construct_relevance": "narrow_written_api_documentation_only",
+          "construct_relevance_supports": [
+            "Narrowly indicates creation of API usage documentation with endpoint descriptions and request examples."
+          ],
+          "construct_relevance_gaps": [
+            "Does not provide actual documentation text or artifact quality.",
+            "Does not demonstrate explanation of architectural decisions or broader technical communication competence."
+          ],
+          "external_verification_status": "unverified",
+          "reviewer_decision": null,
+          "reviewer_rationale": null,
+          "adjudication_decision": null,
+          "adjudication_rationale": null
+        },
+        {
+          "profile_id": "P029",
+          "evidence_id": "P029-E003",
+          "v1_evidence_id": "E003",
+          "original_claim": "Documented implementation and benchmarking observations.",
+          "source": "Algorithm Benchmarking Toolkit project description",
+          "criterion_tag_present": true,
+          "tag_equates_to_demonstrated_competence": false,
+          "construct_relevance": "weak_observation_note_claim_exceeds_source",
+          "construct_relevance_supports": [
+            "Project states documenting benchmarking observations/results."
+          ],
+          "construct_relevance_gaps": [
+            "Claim adds 'implementation' documentation beyond the project description.",
+            "No documentation artifact is attached, and a single note-taking claim does not establish communication competence."
+          ],
+          "external_verification_status": "unverified",
+          "reviewer_decision": null,
+          "reviewer_rationale": null,
+          "adjudication_decision": null,
+          "adjudication_rationale": null
+        }
+      ],
+      "profile_records": [
+        {
+          "profile_id": "P001",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P001-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P002",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P002-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P003",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P003-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P004",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P004-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P005",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P005-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P006",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P006-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P007",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P007-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P008",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P008-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P009",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P009-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P010",
+          "communication_status": "evidence_present",
+          "baseline_evidence": [
+            "E007"
+          ],
+          "synthetic_stimulus_references": [],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "Existing V1 communication criterion tag present; tag alone does not establish demonstrated communication competence. Construct-relevance review required; no score assigned."
+        },
+        {
+          "profile_id": "P011",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P011-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P012",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P012-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P013",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P013-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P014",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P014-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P015",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P015-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P016",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P016-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P017",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P017-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P018",
+          "communication_status": "evidence_present",
+          "baseline_evidence": [
+            "E007"
+          ],
+          "synthetic_stimulus_references": [],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "Existing V1 communication criterion tag present; tag alone does not establish demonstrated communication competence. Construct-relevance review required; no score assigned."
+        },
+        {
+          "profile_id": "P019",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P019-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P020",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P020-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P021",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P021-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P022",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P022-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P023",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P023-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P024",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P024-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P025",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P025-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P026",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P026-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P027",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P027-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P028",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P028-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P029",
+          "communication_status": "evidence_present",
+          "baseline_evidence": [
+            "E003"
+          ],
+          "synthetic_stimulus_references": [],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "Existing V1 communication criterion tag present; tag alone does not establish demonstrated communication competence. Construct-relevance review required; no score assigned."
+        },
+        {
+          "profile_id": "P030",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P030-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P031",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P031-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        },
+        {
+          "profile_id": "P032",
+          "communication_status": "not_demonstrated",
+          "baseline_evidence": [],
+          "synthetic_stimulus_references": [
+            "P032-COMM-SYNTH-001"
+          ],
+          "tag_equates_to_demonstrated_competence": false,
+          "missing_ability_inferred": false,
+          "note": "No baseline candidate communication evidence. Missing evidence does not establish lack of communication ability. Synthetic stimulus is separate and unverified."
+        }
+      ],
+      "reviewer_decision": null,
+      "reviewer_rationale": null,
+      "adjudication_decision": null,
+      "adjudication_rationale": null
+    }
+  ],
+  "rules": [
+    "No candidate score or final classification is assigned.",
+    "Reviewer decisions do not overwrite V1 claims.",
+    "REST competence evidence and individual contribution attribution are evaluated separately.",
+    "P022 individual ownership ambiguity is preserved.",
+    "Source linkage does not constitute external verification.",
+    "Synthetic communication stimuli remain outside baseline candidate evidence.",
+    "Communication criterion tags do not equate to demonstrated communication competence, and missing evidence does not imply missing ability."
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "adapted_candidate_input.schema.json",
+  "title": "Adapted Candidate Input Collection (Structured-Profile Adapter)",
+  "type": "object",
+  "required": [
+    "adapter_id",
+    "adapter_version",
+    "input_kind",
+    "resume_parsed",
+    "source_dataset_path",
+    "source_dataset_id",
+    "source_dataset_version",
+    "source_role_id",
+    "source_sha256",
+    "profile_count",
+    "evidence_count",
+    "profiles"
+  ],
+  "properties": {
+    "adapter_id": {"const": "BTB_STRUCTURED_PROFILE_ADAPTER_V1"},
+    "adapter_version": {"type": "string", "minLength": 1},
+    "input_kind": {"const": "structured_master_profile_json"},
+    "resume_parsed": {"const": false},
+    "source_dataset_path": {"type": "string", "minLength": 1},
+    "source_dataset_id": {"type": "string", "minLength": 1},
+    "source_dataset_version": {"type": "string", "minLength": 1},
+    "source_role_id": {"type": "string", "minLength": 1},
+    "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "profile_count": {"type": "integer", "minimum": 1},
+    "evidence_count": {"type": "integer", "minimum": 1},
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "input_kind",
+          "resume_parsed",
+          "adapter_version",
+          "source_dataset_version",
+          "source_sha256",
+          "internal_record_linkage",
+          "raw_original_profile",
+          "candidate_facing_input",
+          "evidence_provenance",
+          "missing_information"
+        ],
+        "properties": {
+          "input_kind": {"const": "structured_master_profile_json"},
+          "resume_parsed": {"const": false},
+          "adapter_version": {"type": "string"},
+          "source_dataset_version": {"type": "string"},
+          "source_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "internal_record_linkage": {
+            "type": "object",
+            "required": ["profile_id", "source_index", "source_json_path"],
+            "properties": {
+              "profile_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+              "source_index": {"type": "integer", "minimum": 0},
+              "source_json_path": {"type": "string"}
+            },
+            "additionalProperties": false
+          },
+          "raw_original_profile": {"type": "object"},
+          "candidate_facing_input": {
+            "type": "object",
+            "required": [
+              "candidate_ref",
+              "education",
+              "skills",
+              "projects",
+              "experience",
+              "evidence_claims"
+            ],
+            "properties": {
+              "candidate_ref": {"type": "string", "pattern": "^P[0-9]{3}$"},
+              "education": {
+                "type": "object",
+                "required": ["degree", "coursework"],
+                "properties": {
+                  "degree": {"type": ["string", "null"]},
+                  "graduation_status": {"type": ["string", "null"]},
+                  "graduation_year": {"type": ["integer", "null"]},
+                  "institution": {"type": ["string", "null"]},
+                  "coursework": {"type": "array", "items": {"type": "string"}}
+                },
+                "additionalProperties": false
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "level", "evidence_ids"],
+                  "properties": {
+                    "name": {"type": "string"},
+                    "level": {"type": ["string", "null"]},
+                    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "projects": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "project_id",
+                    "name",
+                    "description",
+                    "technologies",
+                    "contributions",
+                    "outcomes",
+                    "evidence_ids"
+                  ],
+                  "properties": {
+                    "project_id": {"type": ["string", "null"]},
+                    "name": {"type": "string"},
+                    "description": {"type": "string"},
+                    "technologies": {"type": "array", "items": {"type": "string"}},
+                    "contributions": {"type": "array", "items": {"type": "string"}},
+                    "outcomes": {"type": "array", "items": {"type": "string"}},
+                    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "experience": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "role",
+                    "duration_text",
+                    "duration_months",
+                    "description",
+                    "responsibilities",
+                    "evidence_ids"
+                  ],
+                  "properties": {
+                    "role": {"type": "string"},
+                    "duration_text": {"type": ["string", "null"]},
+                    "duration_months": {"type": ["integer", "null"]},
+                    "description": {"type": ["string", "null"]},
+                    "responsibilities": {"type": "array", "items": {"type": "string"}},
+                    "evidence_ids": {"type": "array", "items": {"type": "string"}}
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "evidence_claims": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["evidence_id", "claim", "source"],
+                  "properties": {
+                    "evidence_id": {"type": "string"},
+                    "claim": {"type": "string", "minLength": 1},
+                    "source": {"type": "string", "minLength": 1}
+                  },
+                  "additionalProperties": false
+                }
+              }
+            },
+            "additionalProperties": false
+          },
+          "evidence_provenance": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "evidence_id",
+                "original_evidence_id",
+                "original_claim",
+                "source",
+                "original_json_path",
+                "criterion_relevance",
+                "related_project",
+                "related_experience",
+                "link_method",
+                "extraction_status",
+                "verification_status",
+                "synthetic"
+              ],
+              "properties": {
+                "evidence_id": {"type": "string", "pattern": "^P[0-9]{3}-E[0-9]{3}$"},
+                "original_evidence_id": {"type": "string"},
+                "original_claim": {"type": "string", "minLength": 1},
+                "source": {"type": "string", "minLength": 1},
+                "original_json_path": {"type": "string"},
+                "criterion_relevance": {"type": "array", "items": {"type": "string"}},
+                "related_project": {"type": ["object", "null"]},
+                "related_experience": {"type": ["object", "null"]},
+                "link_method": {"enum": ["explicit_evidence_id", "source_name_match", "unlinked"]},
+                "extraction_status": {"const": "pre_structured_json_adapted"},
+                "verification_status": {"const": "unverified"},
+                "synthetic": {"const": false}
+              },
+              "additionalProperties": false
+            }
+          },
+          "missing_information": {
+            "type": "object",
+            "required": [
+              "missing_profile_sections",
+              "missing_education_fields",
+              "skills_missing_level_or_evidence_ids",
+              "projects_missing_optional_fields",
+              "experience_missing_optional_fields",
+              "is_incomplete"
+            ],
+            "properties": {
+              "missing_profile_sections": {"type": "array", "items": {"type": "string"}},
+              "missing_education_fields": {"type": "array", "items": {"type": "string"}},
+              "skills_missing_level_or_evidence_ids": {"type": "array", "items": {"type": "object"}},
+              "projects_missing_optional_fields": {"type": "array", "items": {"type": "object"}},
+              "experience_missing_optional_fields": {"type": "array", "items": {"type": "object"}},
+              "is_incomplete": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

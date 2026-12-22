@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "annotation.schema.json",
+  "title": "Human Annotation",
+  "type": "object",
+  "required": ["annotation_id", "profile_id", "criterion_scores", "recommendation", "reviewer_id"],
+  "properties": {
+    "annotation_id": {"type": "string"},
+    "profile_id": {"type": "string", "pattern": "^P[0-9]{3}$"},
+    "reviewer_id": {"type": "string"},
+    "criterion_scores": {
+      "type": "object",
+      "required": ["python", "problem_solving", "communication", "projects", "cs_fundamentals", "rest_api"],
+      "properties": {
+        "python": {"type": "number", "minimum": 0, "maximum": 20},
+        "problem_solving": {"type": "number", "minimum": 0, "maximum": 20},
+        "communication": {"type": "number", "minimum": 0, "maximum": 20},
+        "projects": {"type": "number", "minimum": 0, "maximum": 20},
+        "cs_fundamentals": {"type": "number", "minimum": 0, "maximum": 20},
+        "rest_api": {"type": "number", "minimum": 0, "maximum": 20}
+      },
+      "additionalProperties": false
+    },
+    "recommendation": {"enum": ["Reject", "Review", "Advance"]},
+    "weighted_score": {"type": "number", "minimum": 0, "maximum": 100}
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "profile_id": "P007",
+    "classification": "partial",
+    "relevant_evidence": [
+      {
+        "evidence_id": "P007-E002",
+        "original_evidence_id": "E002",
+        "claim": "Implemented basic Django views and application models."
+      }
+    ],
+    "why_mapping_is_ambiguous": "The claim shows partial API/backend work, but the available evidence may not demonstrate REST fundamentals.",
+    "human_reviewer_decision": "Confirm demonstrated, partial, or not_demonstrated after reviewing the underlying evidence."
+  },
+  {
+    "profile_id": "P008",
+    "classification": "partial",
+    "relevant_evidence": [
+      {
+        "evidence_id": "P008-E003",
+        "original_evidence_id": "E003",
+        "claim": "Created basic backend routes using Node.js."
+      }
+    ],
+    "why_mapping_is_ambiguous": "The claim shows partial API/backend work, but the available evidence may not demonstrate REST fundamentals.",
+    "human_reviewer_decision": "Confirm demonstrated, partial, or not_demonstrated after reviewing the underlying evidence."
+  },
+  {
+    "profile_id": "P015",
+    "classification": "partial",
+    "relevant_evidence": [
+      {
+        "evidence_id": "P015-E003",
+        "original_evidence_id": "E003",
+        "claim": "Implemented application routes and issue submission functionality using Flask."
+      }
+    ],
+    "why_mapping_is_ambiguous": "The claim shows partial API/backend work, but the available evidence may not demonstrate REST fundamentals.",
+    "human_reviewer_decision": "Confirm demonstrated, partial, or not_demonstrated after reviewing the underlying evidence."
+  },
+  {
+    "profile_id": "P022",
+    "classification": "ambiguous",
+    "relevant_evidence": [
+      {
+        "evidence_id": "P022-E002",
+        "original_evidence_id": "E002",
+        "claim": "Participated in implementing selected backend endpoints using FastAPI; individual endpoint ownership is not documented."
+      }
+    ],
+    "why_mapping_is_ambiguous": "The claim indicates possible API work but does not clearly establish independent REST API knowledge.",
+    "human_reviewer_decision": "Confirm demonstrated, partial, or not_demonstrated after reviewing the underlying evidence."
+  }
+]

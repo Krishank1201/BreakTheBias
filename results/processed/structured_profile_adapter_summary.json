@@ -1,0 +1,33 @@
+{
+  "adapter_id": "BTB_STRUCTURED_PROFILE_ADAPTER_V1",
+  "adapter_version": "1.0.0",
+  "input_kind": "structured_master_profile_json",
+  "resume_parsed": false,
+  "source_dataset_id": "BTB_PHASE1_CANDIDATES_V1",
+  "source_dataset_version": "1.0",
+  "source_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "successfully_adapted_profiles": 32,
+  "preserved_evidence_records": 145,
+  "evidence_link_method_counts": {
+    "explicit_evidence_id": 83,
+    "source_name_match": 19,
+    "unlinked": 43
+  },
+  "profiles_with_missing_optional_fields": 32,
+  "missing_optional_field_counts": {
+    "missing_profile_sections": {
+      "experience": 27
+    },
+    "missing_education_fields": {
+      "graduation_status": 6,
+      "graduation_year": 26,
+      "institution": 26
+    },
+    "skills_missing_level_or_evidence_ids": 30,
+    "projects_missing_optional_fields": 8,
+    "experience_missing_optional_fields": 5
+  },
+  "validation_failures": 0,
+  "metadata_leakage_detected": false,
+  "synthetic_communication_stimuli_isolated": true
+}

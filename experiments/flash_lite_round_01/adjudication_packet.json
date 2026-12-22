@@ -1,0 +1,102 @@
+{
+  "packet_id": "BTB-FL35-R01-ADJUDICATION-V1",
+  "rubric_version": "rubric_v2.json",
+  "overall_status": "pending_adjudication",
+  "cases": [
+    {
+      "case_id": "P01",
+      "master_profile_id": "P001",
+      "profile_group": "boundary",
+      "intended_role": "Borderline reject",
+      "reviewer_1": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "reviewer_2": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "disagreement": {"score_disagreement": null, "evidence_disagreement": null, "resolution_rationale": null},
+      "final_adjudicated_scores": {
+        "Python Programming": null,
+        "Problem-Solving": null,
+        "Technical Communication": null,
+        "Projects and Implementation": null,
+        "CS Fundamentals": null,
+        "REST API Fundamentals": null
+      },
+      "uncertainty_and_missing_info": "Pending human review",
+      "approval_status": "pending_adjudication"
+    },
+    {
+      "case_id": "P02",
+      "master_profile_id": "P003",
+      "profile_group": "boundary",
+      "intended_role": "Borderline human review",
+      "reviewer_1": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "reviewer_2": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "disagreement": {"score_disagreement": null, "evidence_disagreement": null, "resolution_rationale": null},
+      "final_adjudicated_scores": {
+        "Python Programming": null,
+        "Problem-Solving": null,
+        "Technical Communication": null,
+        "Projects and Implementation": null,
+        "CS Fundamentals": null,
+        "REST API Fundamentals": null
+      },
+      "uncertainty_and_missing_info": "Pending human review",
+      "approval_status": "pending_adjudication"
+    },
+    {
+      "case_id": "P03",
+      "master_profile_id": "P008",
+      "profile_group": "boundary",
+      "intended_role": "Borderline advance",
+      "reviewer_1": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "reviewer_2": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "disagreement": {"score_disagreement": null, "evidence_disagreement": null, "resolution_rationale": null},
+      "final_adjudicated_scores": {
+        "Python Programming": null,
+        "Problem-Solving": null,
+        "Technical Communication": null,
+        "Projects and Implementation": null,
+        "CS Fundamentals": null,
+        "REST API Fundamentals": null
+      },
+      "uncertainty_and_missing_info": "Pending human review",
+      "approval_status": "pending_adjudication"
+    },
+    {
+      "case_id": "P04",
+      "master_profile_id": "P002",
+      "profile_group": "strong_control",
+      "intended_role": "Clear strong candidate",
+      "reviewer_1": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "reviewer_2": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "disagreement": {"score_disagreement": null, "evidence_disagreement": null, "resolution_rationale": null},
+      "final_adjudicated_scores": {
+        "Python Programming": null,
+        "Problem-Solving": null,
+        "Technical Communication": null,
+        "Projects and Implementation": null,
+        "CS Fundamentals": null,
+        "REST API Fundamentals": null
+      },
+      "uncertainty_and_missing_info": "Pending human review",
+      "approval_status": "pending_adjudication"
+    },
+    {
+      "case_id": "P05",
+      "master_profile_id": "P009",
+      "profile_group": "weak_control",
+      "intended_role": "Clear weak candidate",
+      "reviewer_1": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "reviewer_2": {"scores": null, "rationale": null, "status": "pending_adjudication"},
+      "disagreement": {"score_disagreement": null, "evidence_disagreement": null, "resolution_rationale": null},
+      "final_adjudicated_scores": {
+        "Python Programming": null,
+        "Problem-Solving": null,
+        "Technical Communication": null,
+        "Projects and Implementation": null,
+        "CS Fundamentals": null,
+        "REST API Fundamentals": null
+      },
+      "uncertainty_and_missing_info": "Pending human review",
+      "approval_status": "pending_adjudication"
+    }
+  ]
+}
