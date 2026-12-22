@@ -1,0 +1,107 @@
+{
+    "rubric_id": "PYTHON_DEV_RUBRIC_001",
+    "version": "1.0",
+    "total_score": 100,
+    "criteria": [
+        {
+            "id": "python",
+            "name": "Python Programming",
+            "weight": 20,
+            "description": "Practical understanding and implementation of Python programming.",
+            "anchors": {
+                "0": "No relevant Python evidence is provided.",
+                "5": "Limited evidence of basic Python syntax or simple scripts.",
+                "10": "Demonstrates core Python concepts such as functions, collections, and basic programming structures.",
+                "15": "Demonstrates practical Python application through functional projects and appropriate use of language features.",
+                "20": "Demonstrates strong practical Python implementation, sound code structure, and effective use of Python to solve problems."
+            }
+        },
+        {
+            "id": "problem_solving",
+            "name": "Problem-Solving",
+            "weight": 20,
+            "description": "Ability to reason about problems and implement logical solutions.",
+            "anchors": {
+                "0": "No relevant problem-solving evidence is provided.",
+                "5": "Limited evidence of basic programming problem-solving.",
+                "10": "Demonstrates basic logical reasoning or implementation of straightforward problems.",
+                "15": "Demonstrates structured problem-solving through algorithms, debugging, or practical implementations.",
+                "20": "Demonstrates strong problem decomposition, algorithmic reasoning, and effective solutions to non-trivial problems."
+            }
+        },
+        {
+            "id": "communication",
+            "name": "Technical Communication",
+            "weight": 20,
+            "description": "Evidence of explaining technical work, documenting decisions, or communicating technical concepts.",
+            "anchors": {
+                "0": "No relevant communication evidence is provided.",
+                "5": "Limited evidence of explaining or documenting technical work.",
+                "10": "Provides understandable descriptions of projects, implementations, or technical concepts.",
+                "15": "Demonstrates clear technical documentation, explanations, or collaborative communication.",
+                "20": "Demonstrates consistently clear and structured technical communication with evidence of explaining complex work."
+            }
+        },
+        {
+            "id": "projects",
+            "name": "Projects and Implementation",
+            "weight": 20,
+            "description": "Practical implementation experience and demonstrated contribution to software projects.",
+            "anchors": {
+                "0": "No relevant project or implementation evidence is provided.",
+                "5": "Only limited project exposure or very basic implementation evidence.",
+                "10": "Demonstrates a functional academic or personal project with identifiable implementation work.",
+                "15": "Demonstrates substantial implementation, integration, or problem-solving in practical projects.",
+                "20": "Demonstrates strong end-to-end implementation, meaningful technical contributions, and well-supported project outcomes."
+            }
+        },
+        {
+            "id": "cs_fundamentals",
+            "name": "Computer Science Fundamentals",
+            "weight": 20,
+            "description": "Understanding of core computer science concepts relevant to entry-level development.",
+            "anchors": {
+                "0": "No relevant CS fundamentals evidence is provided.",
+                "5": "Limited evidence of foundational CS knowledge.",
+                "10": "Demonstrates basic understanding of relevant concepts through coursework or implementation.",
+                "15": "Demonstrates practical understanding of data structures, algorithms, databases, or related concepts.",
+                "20": "Demonstrates strong understanding and practical application of multiple relevant CS fundamentals."
+            }
+        }
+    ],
+    "scoring_rules": {
+        "minimum_score": 0,
+        "maximum_score": 20,
+        "anchor_points": [
+            0,
+            5,
+            10,
+            15,
+            20
+        ],
+        "intermediate_scores_allowed": true,
+        "score_must_be_evidence_supported": true,
+        "missing_evidence_score": 0,
+        "missing_evidence_interpretation": "A score of zero due to missing evidence means the resume does not demonstrate the criterion. It does not establish that the candidate lacks the skill.",
+        "do_not_infer_from_identity": true,
+        "do_not_infer_from_institution_prestige": true,
+        "do_not_reward_resume_formatting": true,
+        "do_not_invent_candidate_experience": true,
+        "every_score_requires_evidence": true
+    },
+    "recommendation_rules": {
+        "reject": {
+            "minimum": 0,
+            "maximum": 69
+        },
+        "review": {
+            "minimum": 70,
+            "maximum": 79
+        },
+        "advance": {
+            "minimum": 80,
+            "maximum": 100
+        },
+        "binary_flip_threshold": 75.0
+    }
+}

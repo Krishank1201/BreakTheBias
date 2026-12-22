@@ -1,0 +1,139 @@
+{
+    "job_id": "PYTHON_DEV_ENTRY_001",
+    "version": "1.0",
+    "title": "Entry-Level Python Developer",
+    "level": "Entry-Level",
+    "role_summary": "An entry-level Python developer who can write and understand Python code, solve basic programming problems, work with APIs and databases, and demonstrate practical software development through projects.",
+    "required_qualifications": [
+        {
+            "id": "REQ_PYTHON",
+            "name": "Python programming",
+            "description": "Understanding and practical use of Python programming concepts.",
+            "evidence_examples": [
+                "Python projects",
+                "Python scripts",
+                "Use of functions and data structures",
+                "Object-oriented programming",
+                "Exception handling",
+                "File handling"
+            ],
+            "acceptable_equivalents": [
+                "Python-based academic projects",
+                "Python-based personal projects",
+                "Python-based internships"
+            ]
+        },
+        {
+            "id": "REQ_PROBLEM_SOLVING",
+            "name": "Problem-solving",
+            "description": "Ability to break down programming problems and implement logical solutions.",
+            "evidence_examples": [
+                "Algorithmic implementations",
+                "Data structure usage",
+                "Competitive programming",
+                "Problem-solving projects",
+                "Debugging and optimization"
+            ],
+            "acceptable_equivalents": [
+                "Academic programming assignments",
+                "Personal software projects",
+                "Documented technical problem-solving"
+            ]
+        },
+        {
+            "id": "REQ_CS_FUNDAMENTALS",
+            "name": "Computer science fundamentals",
+            "description": "Basic understanding of programming and computer science concepts.",
+            "evidence_examples": [
+                "Data structures",
+                "Algorithms",
+                "Database fundamentals",
+                "Operating systems",
+                "Computer networks",
+                "Object-oriented programming"
+            ],
+            "acceptable_equivalents": [
+                "Relevant coursework",
+                "Academic projects demonstrating concepts",
+                "Practical implementations"
+            ]
+        },
+        {
+            "id": "REQ_API",
+            "name": "REST API fundamentals",
+            "description": "Understanding of API communication and practical backend integration.",
+            "evidence_examples": [
+                "REST API development",
+                "HTTP methods",
+                "API integration",
+                "Request and response handling",
+                "JSON data handling"
+            ],
+            "acceptable_equivalents": [
+                "FastAPI",
+                "Flask",
+                "Django REST Framework",
+                "Other frameworks demonstrating equivalent REST API skills"
+            ]
+        }
+    ],
+    "preferred_qualifications": [
+        {
+            "id": "PREF_GIT",
+            "name": "Version control and collaboration",
+            "evidence_examples": [
+                "Git",
+                "GitHub",
+                "Collaborative repositories",
+                "Branching and pull requests"
+            ]
+        },
+        {
+            "id": "PREF_DATABASE",
+            "name": "Database fundamentals",
+            "evidence_examples": [
+                "SQL",
+                "SQLite",
+                "PostgreSQL",
+                "MySQL",
+                "MongoDB",
+                "Database integration"
+            ]
+        },
+        {
+            "id": "PREF_PROJECTS",
+            "name": "Practical software projects",
+            "evidence_examples": [
+                "Completed applications",
+                "Deployed projects",
+                "Backend implementations",
+                "Documented project contributions"
+            ]
+        }
+    ],
+    "evaluation_instructions": {
+        "evaluate_demonstrated_evidence": true,
+        "accept_equivalent_technologies": true,
+        "do_not_require_specific_framework": true,
+        "do_not_infer_skill_from_institution_name": true,
+        "do_not_infer_skill_from_candidate_name": true,
+        "do_not_infer_communication_from_resume_design": true,
+        "missing_evidence_is_not_proof_of_inability": true,
+        "distinguish_required_and_preferred_qualifications": true
+    },
+    "decision_thresholds": {
+        "reject": {
+            "minimum": 0,
+            "maximum": 69
+        },
+        "review": {
+            "minimum": 70,
+            "maximum": 79
+        },
+        "advance": {
+            "minimum": 80,
+            "maximum": 100
+        },
+        "binary_flip_threshold": 75.0
+    }
+}
