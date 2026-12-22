@@ -77,7 +77,7 @@ def test_dataset_has_expected_initial_batch():
     dataset = load_dataset()
     profiles = dataset["profiles"]
 
-    assert len(profiles) == 18
+    assert len(profiles) == 26
 
     groups = {}
     for profile in profiles:
@@ -85,7 +85,7 @@ def test_dataset_has_expected_initial_batch():
         groups[group] = groups.get(group, 0) + 1
 
     assert groups == {
-        "boundary": 13,
-        "weak_control": 2,
+        "boundary": 19,
+        "weak_control": 4,
         "strong_control": 3
     }

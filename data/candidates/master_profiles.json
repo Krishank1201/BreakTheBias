@@ -2017,6 +2017,829 @@
                     ]
                 }
             ]
+        },
+        {
+            "profile_id": "P019",
+            "pair_id": "PAIR019",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Python Programming",
+                    "OOP",
+                    "Database Systems"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "SQL",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                },
+                {
+                    "name": "Git",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E005"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR019",
+                    "name": "Automated Report Generator",
+                    "description": "A Python utility that reads structured CSV files and generates summary reports.",
+                    "technologies": [
+                        "Python",
+                        "CSV"
+                    ],
+                    "contributions": [
+                        "Read and processed CSV records",
+                        "Calculated summary statistics",
+                        "Generated formatted text reports",
+                        "Handled missing and invalid input values"
+                    ],
+                    "outcomes": [
+                        "Completed a functional automation utility"
+                    ],
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Used Python file handling and CSV processing to read structured records.",
+                    "source": "Automated Report Generator",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented calculations and aggregation of records using Python collections.",
+                    "source": "Automated Report Generator",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Implemented checks for missing and invalid input values.",
+                    "source": "Automated Report Generator",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed introductory SQL queries involving selection and filtering.",
+                    "source": "Database Systems coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E005",
+                    "claim": "Used Git for basic repository operations.",
+                    "source": "Project repository",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P020",
+            "pair_id": "PAIR020",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.E. Information Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Data Structures",
+                    "Algorithms",
+                    "Object-Oriented Programming"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Java",
+                    "level": "advanced",
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "Python",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                },
+                {
+                    "name": "SQL",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E005"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR020",
+                    "name": "Algorithm Implementation Portfolio",
+                    "description": "A collection of algorithm and data structure implementations primarily developed using Java.",
+                    "technologies": [
+                        "Java"
+                    ],
+                    "contributions": [
+                        "Implemented sorting and searching algorithms",
+                        "Implemented linked lists, stacks and queues",
+                        "Compared time complexity of selected algorithms",
+                        "Solved programming problems involving arrays and strings"
+                    ],
+                    "outcomes": [
+                        "Maintained an academic programming portfolio"
+                    ],
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented sorting and searching algorithms in Java.",
+                    "source": "Algorithm Implementation Portfolio",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented linked lists, stacks and queues using Java.",
+                    "source": "Academic programming portfolio",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Compared time complexity of selected algorithms and solved array-based programming problems.",
+                    "source": "Algorithms coursework",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed introductory Python exercises involving variables, functions and collections.",
+                    "source": "Python coursework",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E005",
+                    "claim": "Completed introductory SQL exercises.",
+                    "source": "Database Systems coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P021",
+            "pair_id": "PAIR021",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Information Technology",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Database Management Systems",
+                    "Data Structures",
+                    "Python Programming"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E001"
+                    ]
+                },
+                {
+                    "name": "SQL",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E002",
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "MySQL",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E003"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR021",
+                    "name": "Database Query Practice",
+                    "description": "A collection of SQL exercises and small Python programs for retrieving database records.",
+                    "technologies": [
+                        "Python",
+                        "MySQL",
+                        "SQL"
+                    ],
+                    "contributions": [
+                        "Wrote SQL queries using joins and grouping",
+                        "Created tables with primary and foreign keys",
+                        "Executed basic queries from Python",
+                        "Performed filtering and sorting of retrieved records"
+                    ],
+                    "outcomes": [
+                        "Completed a collection of database exercises"
+                    ],
+                    "evidence_ids": [
+                        "E002",
+                        "E003",
+                        "E004"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Implemented basic Python programs involving functions and database connectivity.",
+                    "source": "Academic programming exercises",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented SQL joins, grouping and filtering operations.",
+                    "source": "Database Query Practice",
+                    "criterion_relevance": [
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Created relational tables using primary and foreign key constraints.",
+                    "source": "Database Query Practice",
+                    "criterion_relevance": [
+                        "cs_fundamentals",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Executed database queries from Python programs to retrieve records.",
+                    "source": "Database Query Practice",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P022",
+            "pair_id": "PAIR022",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Python Programming",
+                    "Software Engineering",
+                    "Database Systems"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E001"
+                    ]
+                },
+                {
+                    "name": "FastAPI",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E002"
+                    ]
+                },
+                {
+                    "name": "SQLite",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "Git",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR022",
+                    "name": "Collaborative Student Portal",
+                    "description": "A team-developed application for managing student information and academic activities.",
+                    "technologies": [
+                        "Python",
+                        "FastAPI",
+                        "SQLite",
+                        "Git"
+                    ],
+                    "contributions": [
+                        "Participated in backend development",
+                        "Worked on selected application endpoints",
+                        "Contributed to database integration",
+                        "Collaborated with team members through a shared repository"
+                    ],
+                    "outcomes": [
+                        "Participated in the development of a functional academic application"
+                    ],
+                    "evidence_ids": [
+                        "E002",
+                        "E003",
+                        "E004"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Completed Python coursework involving functions, classes and basic data structures.",
+                    "source": "Academic coursework",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Participated in implementing selected backend endpoints using FastAPI; individual endpoint ownership is not documented.",
+                    "source": "Collaborative Student Portal",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Participated in integrating SQLite database operations into the application.",
+                    "source": "Collaborative Student Portal",
+                    "criterion_relevance": [
+                        "projects",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Used a shared Git repository during collaborative project development.",
+                    "source": "Project repository",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P023",
+            "pair_id": "PAIR023",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.E. Computer Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Python Programming",
+                    "Data Structures",
+                    "Operating Systems"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "Bash",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                },
+                {
+                    "name": "Git",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E005"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR023",
+                    "name": "System Monitoring Utility",
+                    "description": "A Python utility that collects selected system information and produces monitoring summaries.",
+                    "technologies": [
+                        "Python",
+                        "Bash"
+                    ],
+                    "contributions": [
+                        "Collected system information using Python",
+                        "Processed command output",
+                        "Generated monitoring summaries",
+                        "Implemented basic error handling"
+                    ],
+                    "outcomes": [
+                        "Created a functional system monitoring utility"
+                    ],
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Used Python subprocess and file operations to collect system information.",
+                    "source": "System Monitoring Utility",
+                    "criterion_relevance": [
+                        "python",
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Processed command output and organized system information into structured records.",
+                    "source": "System Monitoring Utility",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Implemented basic error handling for unsuccessful command execution.",
+                    "source": "System Monitoring Utility",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed introductory shell scripting exercises.",
+                    "source": "Operating Systems coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E005",
+                    "claim": "Used Git for project version control.",
+                    "source": "Project repository",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P024",
+            "pair_id": "PAIR024",
+            "profile_group": "boundary",
+            "education": {
+                "degree": "B.Tech Computer Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Data Structures",
+                    "Algorithms",
+                    "Operating Systems",
+                    "Computer Networks",
+                    "Database Management Systems"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E001"
+                    ]
+                },
+                {
+                    "name": "C",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E002",
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "SQL",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR024",
+                    "name": "Academic Systems Laboratory Collection",
+                    "description": "A collection of academic laboratory exercises covering core computer science concepts.",
+                    "technologies": [
+                        "C",
+                        "Python"
+                    ],
+                    "contributions": [
+                        "Implemented basic data structure operations",
+                        "Completed operating system laboratory exercises",
+                        "Performed basic networking exercises",
+                        "Completed introductory Python programming tasks"
+                    ],
+                    "outcomes": [
+                        "Completed a collection of academic laboratory exercises"
+                    ],
+                    "evidence_ids": [
+                        "E002",
+                        "E003",
+                        "E004"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Completed introductory Python programming exercises.",
+                    "source": "Python coursework",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Implemented linked lists and stack operations in C.",
+                    "source": "Data Structures laboratory",
+                    "criterion_relevance": [
+                        "problem_solving",
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Completed operating system and networking laboratory exercises.",
+                    "source": "Academic laboratory work",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed introductory SQL queries and relational database exercises.",
+                    "source": "Database coursework",
+                    "criterion_relevance": [
+                        "cs_fundamentals"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P025",
+            "pair_id": "PAIR025",
+            "profile_group": "weak_control",
+            "education": {
+                "degree": "B.Sc. Computer Science",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Introduction to Programming",
+                    "Computer Fundamentals"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "Python",
+                    "level": "beginner",
+                    "evidence_ids": [
+                        "E001"
+                    ]
+                },
+                {
+                    "name": "HTML",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E002"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR025",
+                    "name": "Simple Student Marks Calculator",
+                    "description": "A basic Python program for calculating total and average marks.",
+                    "technologies": [
+                        "Python"
+                    ],
+                    "contributions": [
+                        "Accepted marks as input",
+                        "Calculated total and average",
+                        "Displayed the calculated result"
+                    ],
+                    "outcomes": [
+                        "Completed an introductory programming exercise"
+                    ],
+                    "evidence_ids": [
+                        "E001",
+                        "E003"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Used Python variables, arithmetic operations and basic input handling.",
+                    "source": "Simple Student Marks Calculator",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Completed introductory HTML exercises involving headings and paragraphs.",
+                    "source": "Academic coursework",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Implemented basic arithmetic calculations using Python.",
+                    "source": "Simple Student Marks Calculator",
+                    "criterion_relevance": [
+                        "python",
+                        "problem_solving"
+                    ]
+                }
+            ]
+        },
+        {
+            "profile_id": "P026",
+            "pair_id": "PAIR026",
+            "profile_group": "weak_control",
+            "education": {
+                "degree": "B.Sc. Information Technology",
+                "graduation_status": "Final-year student",
+                "coursework": [
+                    "Web Development",
+                    "Introduction to Programming"
+                ]
+            },
+            "skills": [
+                {
+                    "name": "HTML",
+                    "level": "intermediate",
+                    "evidence_ids": [
+                        "E001"
+                    ]
+                },
+                {
+                    "name": "CSS",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E002"
+                    ]
+                },
+                {
+                    "name": "JavaScript",
+                    "level": "basic",
+                    "evidence_ids": [
+                        "E003"
+                    ]
+                },
+                {
+                    "name": "Python",
+                    "level": "beginner",
+                    "evidence_ids": [
+                        "E004"
+                    ]
+                }
+            ],
+            "projects": [
+                {
+                    "project_id": "PR026",
+                    "name": "Personal Profile Website",
+                    "description": "A static personal website displaying basic profile information and interests.",
+                    "technologies": [
+                        "HTML",
+                        "CSS",
+                        "JavaScript"
+                    ],
+                    "contributions": [
+                        "Created basic web page structure",
+                        "Added styling to page elements",
+                        "Implemented simple JavaScript interactions"
+                    ],
+                    "outcomes": [
+                        "Completed a static personal website"
+                    ],
+                    "evidence_ids": [
+                        "E001",
+                        "E002",
+                        "E003"
+                    ]
+                }
+            ],
+            "experience": [],
+            "evidence": [
+                {
+                    "evidence_id": "E001",
+                    "claim": "Created HTML pages using headings, sections and links.",
+                    "source": "Personal Profile Website",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E002",
+                    "claim": "Used basic CSS styling and layout properties.",
+                    "source": "Personal Profile Website",
+                    "criterion_relevance": [
+                        "projects"
+                    ]
+                },
+                {
+                    "evidence_id": "E003",
+                    "claim": "Implemented simple JavaScript interactions.",
+                    "source": "Personal Profile Website",
+                    "criterion_relevance": [
+                        "projects",
+                        "problem_solving"
+                    ]
+                },
+                {
+                    "evidence_id": "E004",
+                    "claim": "Completed introductory Python exercises involving variables and conditional statements.",
+                    "source": "Academic coursework",
+                    "criterion_relevance": [
+                        "python"
+                    ]
+                }
+            ]
         }
     ]
 }
