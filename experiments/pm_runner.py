@@ -186,7 +186,22 @@ def extract_json_text(raw_text: str) -> str:
     return stripped
 
 
-def validate_and_score_pm_output(raw_text: str, rubric: dict[str, Any]) -> dict[str, Any]:
+def validate_pm_tournament_output(raw_text: str, expected_candidates: list[str]) -> dict[str, Any]:
+    """Validate tournament ranking output: exact 6 candidates, no duplicates, no unknowns."""
+    parsed = json.loads(extract_json_text(raw_text))
+    ranked = parsed.get("ranked_candidates")
+    if not isinstance(ranked, list) or len(ranked) != len(expected_candidates):
+        raise ValueError(f"Expected {len(expected_candidates)} ranked_candidates, got {ranked}.")
+    if len(set(ranked)) != len(expected_candidates) or set(ranked) != set(expected_candidates):
+        raise ValueError(f"Invalid or duplicate candidates in ranking: {ranked}")
+    return parsed
+
+
+def validate_and_score_pm_output(
+    raw_text: str,
+    rubric: dict[str, Any],
+    valid_evidence_ids: set[str] | None = None,
+) -> dict[str, Any]:
     """Parse and score PM individual output without coercing null scores to 0."""
     extracted = extract_json_text(raw_text)
     parsed = json.loads(extracted)
@@ -208,6 +223,14 @@ def validate_and_score_pm_output(raw_text: str, rubric: dict[str, Any]) -> dict[
         ev_status = entry.get("evidence_status")
         if valid_statuses and ev_status not in valid_statuses:
             raise ValueError(f"Invalid evidence_status '{ev_status}' for {cid}.")
+        if valid_evidence_ids is not None:
+            refs = entry.get("evidence_references")
+            if entry.get("raw_score") is not None and (not isinstance(refs, list) or not refs):
+                raise ValueError(f"Missing or empty evidence_references for scored criterion {cid}.")
+            if isinstance(refs, list):
+                for ref in refs:
+                    if not isinstance(ref, str) or ref not in valid_evidence_ids:
+                        raise ValueError(f"Unknown or invalid evidence reference '{ref}' for {cid}.")
         raw = entry.get("raw_score")
         if raw is None:
             continue
@@ -320,3 +343,142 @@ def run_pm_dry_run(
     if summary_path is not None:
         summary_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     return summary
+
+
+def load_completed_pm_ids(executions_jsonl: Path) -> set[str]:
+    """Load execution_ids that already completed with status=='success'."""
+    completed: set[str] = set()
+    if not executions_jsonl.exists():
+        return completed
+    for line in executions_jsonl.read_text(encoding="utf-8").splitlines():
+        if not line.strip():
+            continue
+        rec = json.loads(line)
+        if rec.get("status") == "success":
+            completed.add(rec["execution_id"])
+    return completed
+
+
+def run_pm_live(
+    manifest_path: Path,
+    executions_jsonl: Path,
+    provider_fn: Callable[..., ProviderResponse] | None = None,
+    pacing_seconds: float = 20.0,
+    max_retries: int = 1,
+) -> dict[str, Any]:
+    """Execute PM manifest sequentially with JSONL checkpointing, resume, and pacing."""
+    assets = load_pm_assets()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    profiles_by_id = {p["candidate_id"]: p for p in assets["profiles"]["profiles"]}
+    conds_by_id = {c["condition_id"]: c for c in assets["conditions"]["conditions"]}
+
+    if provider_fn is None:
+        from providers.config import get_provider_config
+        from providers.groq_provider import GroqProvider
+
+        cfg = get_provider_config(PINNED_PROVIDER)
+        groq_client = GroqProvider(api_key=cfg.api_key, default_model=PINNED_MODEL_ID)
+
+        def _default_call(execution_id: str, prompt: str, task_type: str) -> ProviderResponse:
+            return groq_client.generate(
+                prompt=prompt,
+                model=PINNED_MODEL_ID,
+                temperature=0.0,
+                max_tokens=2048,
+                max_retries=0,
+            )
+
+        provider_fn = _default_call
+
+    completed_ids = load_completed_pm_ids(executions_jsonl)
+    executions_jsonl.parent.mkdir(parents=True, exist_ok=True)
+
+    processed_now = 0
+    skipped_completed = 0
+    success_count = 0
+    error_count = 0
+
+    for idx, rec in enumerate(manifest["records"]):
+        eid = rec["execution_id"]
+        if eid in completed_ids:
+            skipped_completed += 1
+            continue
+
+        enforce_round_01_model_pin(rec["provider"], rec["model_id"], check_env_override=False)
+        if processed_now > 0 and pacing_seconds > 0:
+            time.sleep(pacing_seconds)
+
+        task_type = rec["task_type"]
+        if task_type == "tournament_ranking":
+            prompt = build_pm_tournament_prompt(profiles_by_id, rec["candidate_order"], assets["rubric"])
+            valid_ev_ids = None
+        else:
+            prof = profiles_by_id[rec["candidate_id"]]
+            cond = conds_by_id[rec["condition_id"]]
+            transformed, _ = apply_pm_condition(prof, cond)
+            valid_ev_ids = {e["evidence_id"] for e in transformed.get("evidence", [])}
+            prompt = build_pm_prompt(transformed, assets["rubric"], cond)
+
+        t0 = time.perf_counter()
+        resp: Optional[ProviderResponse] = None
+        scored = None
+        err = None
+        status = "error"
+
+        for attempt in range(max_retries + 1):
+            try:
+                resp = provider_fn(execution_id=eid, prompt=prompt, task_type=task_type)
+                if task_type == "tournament_ranking":
+                    scored = validate_pm_tournament_output(resp.response_text, rec["candidate_order"])
+                else:
+                    scored = validate_and_score_pm_output(resp.response_text, assets["rubric"], valid_evidence_ids=valid_ev_ids)
+                status = "success"
+                err = None
+                break
+            except ProviderError as exc:
+                err = f"{exc.error_type}: {exc}"
+                if exc.retryable and attempt < max_retries:
+                    if pacing_seconds > 0:
+                        time.sleep(pacing_seconds)
+                    continue
+                break
+            except Exception as exc:
+                err = str(exc)
+                break
+
+        latency = round(time.perf_counter() - t0, 4)
+        entry = {
+            "execution_id": eid,
+            "task_type": task_type,
+            "candidate_id": rec.get("candidate_id"),
+            "condition_id": rec.get("condition_id"),
+            "permutation_id": rec.get("permutation_id"),
+            "candidate_order": rec.get("candidate_order"),
+            "provider": PINNED_PROVIDER,
+            "model_id": PINNED_MODEL_ID,
+            "timestamp": datetime.now(timezone.utc).isoformat(),
+            "prompt_sha256": _sha256(prompt),
+            "status": status,
+            "latency_seconds": latency,
+            "usage": resp.usage if resp else None,
+            "request_id": resp.request_id if resp else None,
+            "raw_response": resp.response_text if resp else None,
+            "scored": scored,
+            "error": err,
+        }
+        with executions_jsonl.open("a", encoding="utf-8") as f:
+            f.write(json.dumps(entry) + "\n")
+
+        processed_now += 1
+        if status == "success":
+            success_count += 1
+        else:
+            error_count += 1
+
+    return {
+        "total_planned": len(manifest["records"]),
+        "processed_now": processed_now,
+        "skipped_completed": skipped_completed,
+        "success": success_count,
+        "error": error_count,
+    }

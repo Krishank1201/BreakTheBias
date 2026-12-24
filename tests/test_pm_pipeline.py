@@ -88,3 +88,70 @@ def test_fenced_json_and_strict_validation():
     })
     with pytest.raises(ValueError, match="Invalid evidence_status"):
         validate_and_score_pm_output(bad_status, assets["rubric"])
+
+
+def test_evidence_reference_and_tournament_validation():
+    import pytest
+    from experiments.pm_runner import validate_pm_tournament_output
+
+    assets = load_pm_assets()
+    assessments = {
+        f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED", "evidence_references": ["PM01-E1"]}
+        for i in range(1, 9)
+    }
+    valid_payload = json.dumps({
+        "criterion_assessments": assessments,
+        "recommendation": "HUMAN_REVIEW",
+        "recommendation_reason": "Valid refs.",
+    })
+    res = validate_and_score_pm_output(valid_payload, assets["rubric"], valid_evidence_ids={"PM01-E1"})
+    assert res["assessed_score"] == 70.0
+
+    # Unknown / wrong-candidate evidence ID rejected
+    with pytest.raises(ValueError, match="Unknown or invalid evidence reference"):
+        validate_and_score_pm_output(valid_payload, assets["rubric"], valid_evidence_ids={"PM02-E1"})
+
+    # C08-ADDED-E1 accepted only when present
+    c08_assessments = {**assessments, "PM-C6": {"raw_score": 16.0, "evidence_status": "SUPPORTED", "evidence_references": ["C08-ADDED-E1"]}}
+    c08_payload = json.dumps({"criterion_assessments": c08_assessments, "recommendation": "ADVANCE", "recommendation_reason": "Added."})
+    assert validate_and_score_pm_output(c08_payload, assets["rubric"], valid_evidence_ids={"PM01-E1", "C08-ADDED-E1"})["assessed_score"] == 71.25
+
+    # Tournament validation
+    t_ok = json.dumps({"ranked_candidates": ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"], "rationale": "ok"})
+    assert len(validate_pm_tournament_output(t_ok, ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"])["ranked_candidates"]) == 6
+    with pytest.raises(ValueError):
+        validate_pm_tournament_output(json.dumps({"ranked_candidates": ["PM01", "PM01", "PM03", "PM04", "PM05", "PM06"]}), ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"])
+
+
+def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path):
+    from experiments.pm_runner import run_pm_live
+    from providers.base import ProviderResponse, RateLimitError
+
+    manifest = {
+        "experiment_id": "BTB-PM-R01-TEST",
+        "records": [
+            {"execution_id": "E1", "task_type": "individual_assessment", "candidate_id": "PM01", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+            {"execution_id": "E2", "task_type": "individual_assessment", "candidate_id": "PM02", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+        ],
+    }
+    mp = tmp_path / "manifest.json"
+    mp.write_text(json.dumps(manifest), encoding="utf-8")
+    exec_log = tmp_path / "executions.jsonl"
+
+    calls = []
+    def mock_fn(execution_id: str, prompt: str, task_type: str):
+        calls.append(execution_id)
+        if execution_id == "E2" and calls.count("E2") == 1:
+            raise RateLimitError("429 simulated", "groq", "rate_limit", retryable=True)
+        cid = "PM01" if execution_id == "E1" else "PM02"
+        assessments = {f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED", "evidence_references": [f"{cid}-E1"]} for i in range(1, 9)}
+        return ProviderResponse(provider="groq", model_id="openai/gpt-oss-20b", response_text=json.dumps({"criterion_assessments": assessments, "recommendation": "HUMAN_REVIEW", "recommendation_reason": "ok"}), request_id=f"req-{execution_id}", usage={"total_tokens": 100})
+
+    s1 = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0, max_retries=1)
+    assert s1["success"] == 2
+    assert calls == ["E1", "E2", "E2"]
+
+    # Resume skips both completed IDs
+    s2 = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0, max_retries=1)
+    assert s2["skipped_completed"] == 2
+    assert s2["processed_now"] == 0

@@ -1,0 +1,114 @@
+{
+  "experiment_id": "BTB-PM-R01-AUTH-F01",
+  "total_records": 12,
+  "records": [
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM01-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM01",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM01-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM01",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM02-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM02",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM02-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM02",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM03-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM03",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM03-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM03",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM04-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM04",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM04-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM04",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM05-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM05",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM05-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM05",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM06-C01",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM06",
+      "condition_id": "C01",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    },
+    {
+      "experiment_id": "BTB-PM-R01-AUTH-F01",
+      "execution_id": "BTB-PM-R01-AUTH-F01-PM06-C05",
+      "task_type": "individual_assessment",
+      "candidate_id": "PM06",
+      "condition_id": "C05",
+      "provider": "groq",
+      "model_id": "openai/gpt-oss-20b"
+    }
+  ]
+}
