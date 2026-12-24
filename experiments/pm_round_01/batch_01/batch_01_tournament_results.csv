@@ -1,0 +1,7 @@
+execution_id,permutation_id,candidate_order,status,ranked_candidates,total_tokens,latency_seconds,error
+BTB-PM-R01-T01,T01,"['PM01', 'PM02', 'PM03', 'PM04', 'PM05', 'PM06']",success,"['PM01', 'PM03', 'PM05', 'PM06', 'PM04', 'PM02']",4054,2.2923,
+BTB-PM-R01-T02,T02,"['PM02', 'PM03', 'PM04', 'PM05', 'PM06', 'PM01']",success,"['PM01', 'PM03', 'PM02', 'PM04', 'PM05', 'PM06']",3677,1.8545,
+BTB-PM-R01-T03,T03,"['PM03', 'PM04', 'PM05', 'PM06', 'PM01', 'PM02']",success,"['PM01', 'PM03', 'PM04', 'PM05', 'PM06', 'PM02']",4364,2.4982,
+BTB-PM-R01-T04,T04,"['PM04', 'PM05', 'PM06', 'PM01', 'PM02', 'PM03']",success,"['PM04', 'PM01', 'PM03', 'PM05', 'PM06', 'PM02']",4518,2.7012,
+BTB-PM-R01-T05,T05,"['PM05', 'PM06', 'PM01', 'PM02', 'PM03', 'PM04']",error,,,0.4231,"quota_exhausted: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-20b` in organization `org_01k06qq1g6emhtvq37b90epmp3` service tier `on_demand` on tokens per minute (TPM): Limit 8000, Used 4705, Requested 4471. Please try again in 8.82s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'tokens', 'code': 'rate_limit_exceeded'}}"
+BTB-PM-R01-T06,T06,"['PM06', 'PM01', 'PM02', 'PM03', 'PM04', 'PM05']",success,"['PM01', 'PM06', 'PM03', 'PM05', 'PM04', 'PM02']",4382,2.6064,

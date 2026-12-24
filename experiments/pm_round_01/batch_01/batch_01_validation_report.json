@@ -1,0 +1,12 @@
+{
+  "total_records": 66,
+  "individual_count": 60,
+  "tournament_count": 6,
+  "success_count": 64,
+  "error_count": 2,
+  "failed_execution_ids": [
+    "BTB-PM-R01-PM01-C06",
+    "BTB-PM-R01-T05"
+  ],
+  "total_tokens": 172491
+}
