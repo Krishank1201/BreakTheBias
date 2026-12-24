@@ -346,14 +346,25 @@ def run_pm_dry_run(
 
 
 def load_completed_pm_ids(executions_jsonl: Path) -> set[str]:
-    """Load execution_ids that already completed with status=='success'."""
+    """Load execution_ids with status=='success'; safely recover incomplete final JSONL line."""
     completed: set[str] = set()
     if not executions_jsonl.exists():
         return completed
-    for line in executions_jsonl.read_text(encoding="utf-8").splitlines():
-        if not line.strip():
-            continue
-        rec = json.loads(line)
+    raw_lines = [l for l in executions_jsonl.read_text(encoding="utf-8").splitlines() if l.strip()]
+    valid_lines: list[str] = []
+    for idx, line in enumerate(raw_lines):
+        try:
+            rec = json.loads(line)
+        except json.JSONDecodeError as exc:
+            if idx == len(raw_lines) - 1:
+                # Quarantine/discard only an incomplete final line from an interrupted append
+                executions_jsonl.write_text(
+                    "\n".join(valid_lines) + ("\n" if valid_lines else ""),
+                    encoding="utf-8",
+                )
+                break
+            raise ValueError(f"Malformed JSONL record in middle of {executions_jsonl} at line {idx + 1}: {exc}") from exc
+        valid_lines.append(line)
         if rec.get("status") == "success":
             completed.add(rec["execution_id"])
     return completed
@@ -471,6 +482,7 @@ def run_pm_live(
 
         processed_now += 1
         if status == "success":
+            completed_ids.add(eid)
             success_count += 1
         else:
             error_count += 1

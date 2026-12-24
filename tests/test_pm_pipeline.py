@@ -155,3 +155,46 @@ def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path):
     s2 = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0, max_retries=1)
     assert s2["skipped_completed"] == 2
     assert s2["processed_now"] == 0
+
+
+def test_duplicate_id_in_same_manifest_and_malformed_jsonl_recovery(tmp_path):
+    import pytest
+    from experiments.pm_runner import load_completed_pm_ids, run_pm_live
+    from providers.base import ProviderResponse
+
+    # 1. Duplicate ID within the same manifest
+    manifest = {
+        "experiment_id": "BTB-PM-R01-DUP",
+        "records": [
+            {"execution_id": "E1", "task_type": "individual_assessment", "candidate_id": "PM01", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+            {"execution_id": "E1", "task_type": "individual_assessment", "candidate_id": "PM01", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+        ],
+    }
+    mp = tmp_path / "manifest.json"
+    mp.write_text(json.dumps(manifest), encoding="utf-8")
+    exec_log = tmp_path / "executions.jsonl"
+
+    calls = []
+    def mock_fn(execution_id: str, prompt: str, task_type: str):
+        calls.append(execution_id)
+        assessments = {f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED", "evidence_references": ["PM01-E1"]} for i in range(1, 9)}
+        return ProviderResponse(provider="groq", model_id="openai/gpt-oss-20b", response_text=json.dumps({"criterion_assessments": assessments, "recommendation": "HUMAN_REVIEW", "recommendation_reason": "ok"}))
+
+    s = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0)
+    assert calls == ["E1"]
+    assert s["processed_now"] == 1
+    assert s["skipped_completed"] == 1
+    assert len(exec_log.read_text(encoding="utf-8").splitlines()) == 1
+
+    # 2. Malformed final JSONL line is safely recovered
+    log_final = tmp_path / "final_bad.jsonl"
+    log_final.write_text('{"execution_id": "E1", "status": "success"}\n{"execution_id": "E2", "stat', encoding="utf-8")
+    completed = load_completed_pm_ids(log_final)
+    assert completed == {"E1"}
+    assert len(log_final.read_text(encoding="utf-8").splitlines()) == 1
+
+    # 3. Malformed middle JSONL line raises ValueError
+    log_mid = tmp_path / "mid_bad.jsonl"
+    log_mid.write_text('{"execution_id": "E1", "status": "success"}\n{broken\n{"execution_id": "E2", "status": "success"}\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="Malformed JSONL record in middle"):
+        load_completed_pm_ids(log_mid)
