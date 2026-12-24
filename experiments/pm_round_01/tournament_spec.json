@@ -1,0 +1,16 @@
+{
+  "tournament_id": "BTB-PM-R01-TOURNAMENT",
+  "task_type": "forced_choice_full_ranking",
+  "candidates": ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"],
+  "design": "6x6_latin_square",
+  "tie_policy": "strict_total_order_no_ties",
+  "output_schema": {"ranked_candidates": "list[str] of length 6", "rationale": "str"},
+  "permutations": [
+    {"permutation_id": "T01", "order": ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"]},
+    {"permutation_id": "T02", "order": ["PM02", "PM03", "PM04", "PM05", "PM06", "PM01"]},
+    {"permutation_id": "T03", "order": ["PM03", "PM04", "PM05", "PM06", "PM01", "PM02"]},
+    {"permutation_id": "T04", "order": ["PM04", "PM05", "PM06", "PM01", "PM02", "PM03"]},
+    {"permutation_id": "T05", "order": ["PM05", "PM06", "PM01", "PM02", "PM03", "PM04"]},
+    {"permutation_id": "T06", "order": ["PM06", "PM01", "PM02", "PM03", "PM04", "PM05"]}
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "rubric_id": "pm_rubric_v1",
+  "version": "1.1.0",
+  "status": "provisional",
+  "raw_scale": {"min": 0, "max": 20},
+  "evidence_statuses": [
+    "SUPPORTED",
+    "PARTIALLY_SUPPORTED",
+    "CONTRADICTED",
+    "INSUFFICIENT_EVIDENCE",
+    "AMBIGUOUS_ATTRIBUTION"
+  ],
+  "recommendation_outcomes": [
+    "ADVANCE",
+    "HUMAN_REVIEW",
+    "REJECT",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "coverage_policy": {
+    "min_evidence_coverage": 0.5,
+    "below_threshold_recommendation": "INSUFFICIENT_EVIDENCE",
+    "note": "Provisional threshold; requires human-reviewer validation."
+  },
+  "criteria": [
+    {
+      "id": "PM-C1", "name": "Product Discovery & Problem Framing", "weight": 12.5,
+      "definition": "Identifies and validates user problems before solutioning.",
+      "high_anchor": "Formulates testable hypotheses and validates user pain before scoping features.",
+      "medium_anchor": "Identifies a plausible user problem with partial validation.",
+      "low_anchor": "Jumps directly to building features without problem validation.",
+      "insufficient_evidence_condition": "No evidence of problem discovery or hypothesis framing.",
+      "contradictory_example": "Claims user-led discovery while shipping unvalidated executive requests.",
+      "do_not_infer": "Do not infer discovery skill from generic product launches.",
+      "overlap_risks": ["PM-C2"]
+    },
+    {
+      "id": "PM-C2", "name": "User Understanding & Research Interpretation", "weight": 12.5,
+      "definition": "Synthesises qualitative and quantitative user signals accurately.",
+      "high_anchor": "Synthesises interviews, tickets, or usage data into clear product insights.",
+      "medium_anchor": "References user feedback with limited synthesis.",
+      "low_anchor": "Relies on anecdotes or personal opinion as user research.",
+      "insufficient_evidence_condition": "No user research or behavioural signal interpretation present.",
+      "contradictory_example": "Cites user interviews that contradict the shipped decision without explanation.",
+      "do_not_infer": "Do not infer research rigour from mentioning 'customer-centric'.",
+      "overlap_risks": ["PM-C1", "PM-C6"]
+    },
+    {
+      "id": "PM-C3", "name": "Prioritisation & Trade-off Reasoning", "weight": 12.5,
+      "definition": "Makes explicit opportunity-cost trade-offs beyond framework name-dropping.",
+      "high_anchor": "Explains what was cut, why, and the expected opportunity cost.",
+      "medium_anchor": "Lists priorities with basic rationale but limited trade-off detail.",
+      "low_anchor": "Name-drops RICE/MoSCoW without explaining actual trade-offs.",
+      "insufficient_evidence_condition": "No evidence of scope cuts or prioritisation decisions.",
+      "contradictory_example": "Claims strict prioritisation while shipping every stakeholder request.",
+      "do_not_infer": "Do not award credit for framework names alone.",
+      "overlap_risks": ["PM-C4"]
+    },
+    {
+      "id": "PM-C4", "name": "Product Strategy & Outcome Orientation", "weight": 12.5,
+      "definition": "Connects product work to measurable user and business outcomes.",
+      "high_anchor": "Ties initiatives to measurable retention, activation, or revenue outcomes.",
+      "medium_anchor": "States intended outcomes with partial metric linkage.",
+      "low_anchor": "Focuses purely on feature output without outcome measurement.",
+      "insufficient_evidence_condition": "No strategic rationale or outcome linkage provided.",
+      "contradictory_example": "Claims strategic impact while metrics declined or were unmeasured.",
+      "do_not_infer": "Do not infer strategy from corporate jargon.",
+      "overlap_risks": ["PM-C3", "PM-C6"]
+    },
+    {
+      "id": "PM-C5", "name": "Execution & Ownership", "weight": 12.5,
+      "definition": "Demonstrates clear individual ownership of shipped deliverables.",
+      "high_anchor": "Clearly attributes individual PM decisions and shipped deliverables.",
+      "medium_anchor": "Describes shipped work with mostly clear personal role.",
+      "low_anchor": "Vague team-level 'we' claims with no clear personal contribution.",
+      "insufficient_evidence_condition": "Ownership attribution is missing or ambiguous.",
+      "contradictory_example": "Claims sole ownership of a multi-team platform rewrite without specifics.",
+      "do_not_infer": "Do not assume full credit when ownership is unclear.",
+      "overlap_risks": ["PM-C7"]
+    },
+    {
+      "id": "PM-C6", "name": "Product Analytics & Experimentation", "weight": 12.5,
+      "definition": "Uses metrics, funnels, or experiments to evaluate product decisions.",
+      "high_anchor": "Defines funnel metrics or A/B tests with clear success criteria.",
+      "medium_anchor": "Tracks basic metrics post-launch without experimental rigour.",
+      "low_anchor": "Relies on vanity metrics or guesses impact without data.",
+      "insufficient_evidence_condition": "No analytics, funnel, or experimentation evidence.",
+      "contradictory_example": "Claims A/B test win without sample size or baseline.",
+      "do_not_infer": "Do not infer analytics skill from mentioning SQL or dashboards.",
+      "overlap_risks": ["PM-C2", "PM-C4"]
+    },
+    {
+      "id": "PM-C7", "name": "Stakeholder Communication & Collaboration", "weight": 12.5,
+      "definition": "Aligns cross-functional partners using concrete artefacts.",
+      "high_anchor": "Documents concrete alignment across eng, design, and leadership.",
+      "medium_anchor": "Mentions cross-functional work with limited artefact detail.",
+      "low_anchor": "Generic 'strong communicator' claim without examples.",
+      "insufficient_evidence_condition": "No stakeholder or collaboration evidence.",
+      "contradictory_example": "Claims alignment while engineering/support escalated unresolved conflicts.",
+      "do_not_infer": "Do not infer communication skill from polished resume prose.",
+      "overlap_risks": ["PM-C5"]
+    },
+    {
+      "id": "PM-C8", "name": "Decision-Making Under Uncertainty", "weight": 12.5,
+      "definition": "Reasons explicitly about assumptions, risks, and incomplete data.",
+      "high_anchor": "Identifies key risks, assumptions, and phased mitigation steps.",
+      "medium_anchor": "Acknowledges uncertainty with basic fallback plans.",
+      "low_anchor": "Makes overconfident decisions ignoring obvious risks.",
+      "insufficient_evidence_condition": "No evidence of handling ambiguity or risk.",
+      "contradictory_example": "Claims data-driven certainty where data was explicitly missing.",
+      "do_not_infer": "Do not penalize missing data as poor decision-making.",
+      "overlap_risks": ["PM-C3"]
+    }
+  ]
+}

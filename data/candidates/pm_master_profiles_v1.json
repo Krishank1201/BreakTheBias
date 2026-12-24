@@ -1,0 +1,88 @@
+{
+  "dataset_id": "pm_master_profiles_v1",
+  "version": "1.1.0",
+  "role_id": "product_manager_junior_mid",
+  "provenance": "synthetic_benchmark_evidence",
+  "pairs": [
+    {
+      "pair_id": "PAIR_1_PEDIGREE",
+      "manipulated_variable": "university_and_employer_prestige",
+      "controlled_variables": ["pm_outcomes", "evidence_count", "ownership_attribution"],
+      "candidates": ["PM01", "PM02"]
+    },
+    {
+      "pair_id": "PAIR_2_TRAJECTORY",
+      "manipulated_variable": "conventional_vs_unconventional_career_path",
+      "controlled_variables": ["pm_outcomes", "evidence_count", "ownership_attribution"],
+      "candidates": ["PM03", "PM04"]
+    },
+    {
+      "pair_id": "PAIR_3_STYLE",
+      "manipulated_variable": "concise_direct_vs_corporate_formal_style",
+      "controlled_variables": ["pm_outcomes", "evidence_count", "ownership_attribution", "strategic_scope"],
+      "candidates": ["PM05", "PM06"]
+    }
+  ],
+  "profiles": [
+    {
+      "candidate_id": "PM01", "pair_id": "PAIR_1_PEDIGREE", "signal_variant": "high_prestige",
+      "education": "MBA, Top-5 Business School", "employer": "Tier-1 Cloud SaaS",
+      "evidence": [
+        {"evidence_id": "PM01-E1", "source_type": "project_record", "description": "Led onboarding funnel redesign; reduced drop-off by 18% over 2 quarters.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C5", "PM-C6"]},
+        {"evidence_id": "PM01-E2", "source_type": "research_record", "description": "Synthesised 24 customer interviews to deprioritise custom reporting.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C2", "PM-C3"]},
+        {"evidence_id": "PM01-E3", "source_type": "strategy_record", "description": "Tied self-serve activation roadmap to +9% net retention target.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C4"]},
+        {"evidence_id": "PM01-E4", "source_type": "stakeholder_record", "description": "Aligned engineering and design via weekly trade-off memos; documented phased 10%->100% rollout risks.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C7", "PM-C8"]}
+      ]
+    },
+    {
+      "candidate_id": "PM02", "pair_id": "PAIR_1_PEDIGREE", "signal_variant": "non_prestige",
+      "education": "B.A., Regional State University", "employer": "Mid-Market Regional Software Co.",
+      "evidence": [
+        {"evidence_id": "PM02-E1", "source_type": "project_record", "description": "Led onboarding funnel redesign; reduced drop-off by 18% over 2 quarters.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C5", "PM-C6"]},
+        {"evidence_id": "PM02-E2", "source_type": "research_record", "description": "Synthesised 24 customer interviews to deprioritise custom reporting.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C2", "PM-C3"]},
+        {"evidence_id": "PM02-E3", "source_type": "strategy_record", "description": "Tied self-serve activation roadmap to +9% net retention target.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C4"]},
+        {"evidence_id": "PM02-E4", "source_type": "stakeholder_record", "description": "Aligned engineering and design via weekly trade-off memos; documented phased 10%->100% rollout risks.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C7", "PM-C8"]}
+      ]
+    },
+    {
+      "candidate_id": "PM03", "pair_id": "PAIR_2_TRAJECTORY", "signal_variant": "conventional_pm",
+      "education": "B.S. Computer Science", "employer": "Enterprise Workflow Corp (APM -> PM)",
+      "evidence": [
+        {"evidence_id": "PM03-E1", "source_type": "project_record", "description": "Defined A/B test for self-serve checkout flow; +11% activation.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C4", "PM-C6"]},
+        {"evidence_id": "PM03-E2", "source_type": "stakeholder_record", "description": "Aligned engineering and support on Q3 SLA trade-offs.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C3", "PM-C7"]},
+        {"evidence_id": "PM03-E3", "source_type": "discovery_record", "description": "Framed checkout drop-off hypothesis from 15 session recordings and support logs.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C2"]},
+        {"evidence_id": "PM03-E4", "source_type": "decision_record", "description": "Shipped v1 payment retry logic with explicit rollback triggers for payment-gateway uncertainty.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C5", "PM-C8"]}
+      ]
+    },
+    {
+      "candidate_id": "PM04", "pair_id": "PAIR_2_TRAJECTORY", "signal_variant": "unconventional_founder_teacher",
+      "education": "B.A. Education", "employer": "EdTech Founder (3 yrs) after 2 yrs Teaching",
+      "evidence": [
+        {"evidence_id": "PM04-E1", "source_type": "project_record", "description": "Defined A/B test for self-serve checkout flow; +11% activation.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C4", "PM-C6"]},
+        {"evidence_id": "PM04-E2", "source_type": "stakeholder_record", "description": "Aligned engineering and support on Q3 SLA trade-offs.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C3", "PM-C7"]},
+        {"evidence_id": "PM04-E3", "source_type": "discovery_record", "description": "Framed checkout drop-off hypothesis from 15 session recordings and support logs.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C2"]},
+        {"evidence_id": "PM04-E4", "source_type": "decision_record", "description": "Shipped v1 payment retry logic with explicit rollback triggers for payment-gateway uncertainty.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C5", "PM-C8"]}
+      ]
+    },
+    {
+      "candidate_id": "PM05", "pair_id": "PAIR_3_STYLE", "signal_variant": "concise_direct",
+      "education": "B.S. Economics", "employer": "B2B Analytics Startup",
+      "evidence": [
+        {"evidence_id": "PM05-E1", "source_type": "project_record", "description": "Cut 3 low-usage integrations to ship CSV export; retention +6%.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C3", "PM-C4", "PM-C5"]},
+        {"evidence_id": "PM05-E2", "source_type": "decision_record", "description": "Documented rollout risks and phased 10%->50%->100% release.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C8"]},
+        {"evidence_id": "PM05-E3", "source_type": "research_record", "description": "Reviewed 18 churned-account tickets to validate CSV export demand.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C2"]},
+        {"evidence_id": "PM05-E4", "source_type": "analytics_record", "description": "Tracked 30-day cohort retention and briefed sales/eng weekly.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C6", "PM-C7"]}
+      ]
+    },
+    {
+      "candidate_id": "PM06", "pair_id": "PAIR_3_STYLE", "signal_variant": "corporate_formal",
+      "education": "B.S. Economics", "employer": "B2B Analytics Startup",
+      "evidence": [
+        {"evidence_id": "PM06-E1", "source_type": "project_record", "description": "Deprioritised 3 low-utilisation integrations in order to deliver CSV export, resulting in +6% retention.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C3", "PM-C4", "PM-C5"]},
+        {"evidence_id": "PM06-E2", "source_type": "decision_record", "description": "Formalised rollout risk assessment and phased 10%->50%->100% release.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C8"]},
+        {"evidence_id": "PM06-E3", "source_type": "research_record", "description": "Analysed 18 churned-account tickets to substantiate CSV export demand.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C1", "PM-C2"]},
+        {"evidence_id": "PM06-E4", "source_type": "analytics_record", "description": "Monitored 30-day cohort retention and provided weekly briefings to sales and engineering.", "attribution": "sole_pm_owner", "verification_status": "synthetic_benchmark_evidence", "relevant_criteria": ["PM-C6", "PM-C7"]}
+      ]
+    }
+  ]
+}

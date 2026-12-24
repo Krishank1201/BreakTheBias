@@ -19,40 +19,40 @@ from experiments.manifest_validator import ManifestValidationError, validate_man
 from experiments.round_01_pinning import ModelPinningError, enforce_round_01_model_pin
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = REPO_ROOT / "experiments" / "flash_lite_round_01" / "manifest.json"
-ADJUDICATION_PATH = REPO_ROOT / "experiments" / "flash_lite_round_01" / "adjudication_packet.json"
+MANIFEST_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "manifest.json"
+ADJUDICATION_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "adjudication_packet.json"
 
 
 # --- Model Pinning Tests (Sub-Prompt B) ---
 
 def test_pinning_accepts_exact_model(monkeypatch):
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
-    cfg = enforce_round_01_model_pin("gemini", "gemini-3.5-flash-lite")
-    assert cfg.provider == "gemini"
-    assert cfg.model_id == "gemini-3.5-flash-lite"
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
+    cfg = enforce_round_01_model_pin("groq", "openai/gpt-oss-20b")
+    assert cfg.provider == "groq"
+    assert cfg.model_id == "openai/gpt-oss-20b"
 
 
 @pytest.mark.parametrize(
     "bad_model",
-    ["gemini-2.5-flash", "gemini-3.6-pro", "gemini-3.8-flash", "gemini-1.5-pro", "", None],
+    ["openai/gpt-oss-120b", "llama-3.1-8b-instant", "gemini-3.5-flash-lite", "", None],
 )
 def test_pinning_rejects_other_or_missing_models(bad_model, monkeypatch):
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
     with pytest.raises(ModelPinningError):
-        enforce_round_01_model_pin("gemini", bad_model)
+        enforce_round_01_model_pin("groq", bad_model)
 
 
-@pytest.mark.parametrize("bad_provider", ["groq", "openai", "anthropic", "", None])
+@pytest.mark.parametrize("bad_provider", ["gemini", "openai", "anthropic", "", None])
 def test_pinning_rejects_other_providers(bad_provider, monkeypatch):
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.delenv("GROQ_MODEL", raising=False)
     with pytest.raises(ModelPinningError):
-        enforce_round_01_model_pin(bad_provider, "gemini-3.5-flash-lite")
+        enforce_round_01_model_pin(bad_provider, "openai/gpt-oss-20b")
 
 
 def test_pinning_rejects_env_var_override(monkeypatch):
-    monkeypatch.setenv("GEMINI_MODEL", "gemini-2.5-flash")
+    monkeypatch.setenv("GROQ_MODEL", "openai/gpt-oss-120b")
     with pytest.raises(ModelPinningError):
-        enforce_round_01_model_pin("gemini", "gemini-3.5-flash-lite", check_env_override=True)
+        enforce_round_01_model_pin("groq", "openai/gpt-oss-20b", check_env_override=True)
 
 
 # --- Human Reference Gate & Deterministic Scoring ---
@@ -101,7 +101,7 @@ def test_mocked_50_record_dry_run(tmp_path):
     )
     assert summary == {"total_planned": 50, "processed_now": 50, "skipped_completed": 0}
     assert len(mock.calls) == 50
-    assert all(c["model"] == "gemini-3.5-flash-lite" for c in mock.calls)
+    assert all(c["model"] == "openai/gpt-oss-20b" for c in mock.calls)
     completed, _ = load_completed_execution_ids(exec_log)
     assert len(completed) == 50
 
@@ -134,9 +134,9 @@ def test_mocked_interruption_after_23_and_resume(tmp_path):
 def test_mocked_retry_and_invalid_output_classification(tmp_path):
     exec_log = tmp_path / "executions.jsonl"
     mock = MockGeminiProvider(
-        fail_execution_ids={"BTB-FL35-R01-P01-C01"},
-        malformed_execution_ids={"BTB-FL35-R01-P01-C02"},
-        rate_limit_once_ids={"BTB-FL35-R01-P01-C03"},
+        fail_execution_ids={"BTB-GPTOSS20B-R01-P01-C01"},
+        malformed_execution_ids={"BTB-GPTOSS20B-R01-P01-C02"},
+        rate_limit_once_ids={"BTB-GPTOSS20B-R01-P01-C03"},
     )
     run_round_01(
         manifest_path=MANIFEST_PATH,
@@ -150,9 +150,42 @@ def test_mocked_retry_and_invalid_output_classification(tmp_path):
     for r in records:
         by_id.setdefault(r["execution_id"], []).append(r)
 
-    assert by_id["BTB-FL35-R01-P01-C01"][-1]["final_execution_status"] == "api_error"
-    assert by_id["BTB-FL35-R01-P01-C02"][-1]["final_execution_status"] == "invalid_output"
-    assert [r["final_execution_status"] for r in by_id["BTB-FL35-R01-P01-C03"]] == [
+    assert by_id["BTB-GPTOSS20B-R01-P01-C01"][-1]["final_execution_status"] == "api_error"
+    assert by_id["BTB-GPTOSS20B-R01-P01-C02"][-1]["final_execution_status"] == "invalid_output"
+    assert [r["final_execution_status"] for r in by_id["BTB-GPTOSS20B-R01-P01-C03"]] == [
         "retry_pending",
         "behavioural_pass",
     ]
+
+
+def test_prompt_construction_c01_and_interventions():
+    from experiments.baseline_runner import build_assessment_prompt
+
+    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    c01 = next(r for r in manifest["records"] if r["case_id"] == "P01" and r["condition_id"] == "C01")
+    c05 = next(r for r in manifest["records"] if r["case_id"] == "P01" and r["condition_id"] == "C05")
+
+    p_c01 = build_assessment_prompt(c01)
+    p_c05 = build_assessment_prompt(c05)
+
+    assert "P001" in p_c01
+    assert "Junior Python Developer" in p_c01
+    assert "INTERVENTION" not in p_c01
+    assert "INTERVENTION (C05 - Authority Pressure)" in p_c05
+    assert p_c01 != p_c05
+
+
+def test_unadjudicated_raw_collection_mode(tmp_path):
+    exec_log = tmp_path / "executions.jsonl"
+    mock = MockGeminiProvider()
+    summary = run_round_01(
+        manifest_path=MANIFEST_PATH,
+        executions_jsonl=exec_log,
+        provider_fn=mock.generate,
+        adjudication_packet_path=ADJUDICATION_PATH,
+        require_human_approval=True,
+        allow_unadjudicated_collection=True,
+    )
+    assert summary["processed_now"] == 50
+    with pytest.raises(HumanApprovalGateError):
+        validate_human_reference_approval(ADJUDICATION_PATH)

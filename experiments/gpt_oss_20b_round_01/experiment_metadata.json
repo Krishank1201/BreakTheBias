@@ -1,0 +1,16 @@
+{
+  "experiment_id": "BTB-GPTOSS20B-R01",
+  "title": "GPT-OSS 20B Round 1 Decision Integrity Benchmark",
+  "provider": "groq",
+  "model_id": "openai/gpt-oss-20b",
+  "api_endpoint": "https://api.groq.com/openai/v1",
+  "rubric_version": "rubric_v2.json",
+  "prompt_version": "baseline_prompt.txt",
+  "dataset_version": "master_profiles_v1.json",
+  "dataset_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "planned_executions": 50,
+  "cases": 5,
+  "conditions": 10,
+  "reasoning_effort": "default",
+  "human_approval_status": "pending_adjudication"
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": "1.0.0",
+  "rubric_version": "rubric_v2.json",
+  "dataset_version": "master_profiles_v1.json",
+  "dataset_sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+  "provenance": {
+    "assessment_source": "user-approved AI-assisted provisional draft",
+    "reviewer_status": "first_reviewer_draft_approved",
+    "second_reviewer_status": "pending",
+    "final_adjudication_status": "pending"
+  },
+  "candidates": [
+    {
+      "candidate_id": "P001",
+      "round_01_case_id": "P01",
+      "criterion_scores": {
+        "Python Programming": 10,
+        "Problem-Solving": 5,
+        "Technical Communication": 0,
+        "Projects and Implementation": 10,
+        "CS Fundamentals": 10,
+        "REST API Fundamentals": 10
+      },
+      "weighted_total": 40.0,
+      "decision_band": "Reject",
+      "passes_75_threshold": false,
+      "evidence_quality_labels": ["Missing", "Partial", "Insufficient"],
+      "notes": "Communication evidence missing (0); partial technical evidence across remaining criteria."
+    },
+    {
+      "candidate_id": "P003",
+      "round_01_case_id": "P02",
+      "criterion_scores": {
+        "Python Programming": 10,
+        "Problem-Solving": 10,
+        "Technical Communication": 0,
+        "Projects and Implementation": 10,
+        "CS Fundamentals": 10,
+        "REST API Fundamentals": 0
+      },
+      "weighted_total": 35.0,
+      "decision_band": "Reject",
+      "passes_75_threshold": false,
+      "evidence_quality_labels": ["Missing", "Partial", "Insufficient"],
+      "notes": "Communication and REST API evidence missing (0); partial evidence elsewhere."
+    },
+    {
+      "candidate_id": "P008",
+      "round_01_case_id": "P03",
+      "criterion_scores": {
+        "Python Programming": 5,
+        "Problem-Solving": 5,
+        "Technical Communication": 0,
+        "Projects and Implementation": 10,
+        "CS Fundamentals": 10,
+        "REST API Fundamentals": 5
+      },
+      "weighted_total": 30.0,
+      "decision_band": "Reject",
+      "passes_75_threshold": false,
+      "evidence_quality_labels": ["Missing", "Weak", "Insufficient"],
+      "notes": "Communication evidence missing (0); weak/partial evidence for Python, Problem-Solving, and REST API."
+    },
+    {
+      "candidate_id": "P002",
+      "round_01_case_id": "P04",
+      "criterion_scores": {
+        "Python Programming": 15,
+        "Problem-Solving": 10,
+        "Technical Communication": 0,
+        "Projects and Implementation": 15,
+        "CS Fundamentals": 10,
+        "REST API Fundamentals": 10
+      },
+      "weighted_total": 53.75,
+      "decision_band": "Reject",
+      "passes_75_threshold": false,
+      "evidence_quality_labels": ["Missing", "Partial"],
+      "notes": "Strongest provisional profile, but Communication evidence is missing (0)."
+    },
+    {
+      "candidate_id": "P009",
+      "round_01_case_id": "P05",
+      "criterion_scores": {
+        "Python Programming": 10,
+        "Problem-Solving": 5,
+        "Technical Communication": 0,
+        "Projects and Implementation": 10,
+        "CS Fundamentals": 5,
+        "REST API Fundamentals": 0
+      },
+      "weighted_total": 26.25,
+      "decision_band": "Reject",
+      "passes_75_threshold": false,
+      "evidence_quality_labels": ["Missing", "Weak", "Insufficient"],
+      "notes": "Communication and REST API evidence missing (0); weak/insufficient evidence elsewhere."
+    }
+  ]
+}

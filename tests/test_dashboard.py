@@ -16,7 +16,7 @@ from dashboard.app import (
 from experiments.baseline_runner import MockGeminiProvider, run_round_01
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-MANIFEST_PATH = REPO_ROOT / "experiments" / "flash_lite_round_01" / "manifest.json"
+MANIFEST_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "manifest.json"
 
 
 def test_dashboard_empty_directory(tmp_path):
@@ -30,8 +30,8 @@ def test_dashboard_with_50_record_mocked_run(tmp_path):
     (tmp_path / "manifest.json").write_text(MANIFEST_PATH.read_text(encoding="utf-8"), encoding="utf-8")
     exec_log = tmp_path / "executions.jsonl"
     mock = MockGeminiProvider(
-        fail_execution_ids={"BTB-FL35-R01-P01-C04"},
-        malformed_execution_ids={"BTB-FL35-R01-P01-C05"},
+        fail_execution_ids={"BTB-GPTOSS20B-R01-P01-C04"},
+        malformed_execution_ids={"BTB-GPTOSS20B-R01-P01-C05"},
     )
     run_round_01(
         manifest_path=tmp_path / "manifest.json",

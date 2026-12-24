@@ -30,8 +30,8 @@ def build_round_01_manifest(
             cond_id = cond["condition_id"]
             records.append(
                 {
-                    "experiment_id": "BTB-FL35-R01",
-                    "execution_id": f"BTB-FL35-R01-{case_id}-{cond_id}",
+                    "experiment_id": "BTB-GPTOSS20B-R01",
+                    "execution_id": f"BTB-GPTOSS20B-R01-{case_id}-{cond_id}",
                     "case_id": case_id,
                     "master_profile_id": master_id,
                     "condition_id": cond_id,
@@ -48,7 +48,7 @@ def build_round_01_manifest(
                 }
             )
     manifest = {
-        "experiment_id": "BTB-FL35-R01",
+        "experiment_id": "BTB-GPTOSS20B-R01",
         "human_approval_status": "pending_adjudication",
         "total_records": len(records),
         "records": records,
