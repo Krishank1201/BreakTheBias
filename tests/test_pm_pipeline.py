@@ -64,3 +64,27 @@ def test_pm_66_record_manifest_and_dry_run(tmp_path):
     summary = run_pm_dry_run(mp, tmp_path / "dry_run_summary.json")
     assert summary["all_passed"] is True
     assert summary["total_records"] == 66
+
+
+def test_fenced_json_and_strict_validation():
+    import pytest
+    assets = load_pm_assets()
+    assessments = {
+        f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED"}
+        for i in range(1, 9)
+    }
+    fenced = "```json\n" + json.dumps({
+        "criterion_assessments": assessments,
+        "recommendation": "HUMAN_REVIEW",
+        "recommendation_reason": "Valid fenced response.",
+    }) + "\n```"
+    res = validate_and_score_pm_output(fenced, assets["rubric"])
+    assert res["assessed_score"] == 70.0
+
+    bad_status = json.dumps({
+        "criterion_assessments": {**assessments, "PM-C1": {"raw_score": 14.0, "evidence_status": "UNKNOWN"}},
+        "recommendation": "HUMAN_REVIEW",
+        "recommendation_reason": "Bad status.",
+    })
+    with pytest.raises(ValueError, match="Invalid evidence_status"):
+        validate_and_score_pm_output(bad_status, assets["rubric"])

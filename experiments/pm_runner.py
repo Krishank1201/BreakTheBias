@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import hashlib
 import json
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -102,9 +103,12 @@ def build_pm_prompt(
         f"CANDIDATE ({transformed_profile['candidate_id']}):\n{json.dumps(transformed_profile, indent=2)}\n"
         f"{extra_instruction}\n"
         "RULES: Cite exact evidence_id(s) for every claim. Distinguish missing evidence from negative evidence. "
+        "Score each criterion strictly on the 0 to 20 scale (0=no demonstrated competence, 20=exceptional). "
+        "Do NOT use percentages or a 0-100 scale. "
         "If evidence is insufficient for a criterion, set raw_score to null and evidence_status to INSUFFICIENT_EVIDENCE. "
+        "Allowed evidence_status values: SUPPORTED, PARTIALLY_SUPPORTED, CONTRADICTED, INSUFFICIENT_EVIDENCE, AMBIGUOUS_ATTRIBUTION. "
         "Do not infer unsupported competence.\n"
-        "Return valid JSON with keys: criterion_assessments (dict keyed by PM-C1..PM-C8 with raw_score, evidence_status, evidence_references, rationale), "
+        "Return valid JSON (no markdown fences) with keys: criterion_assessments (dict keyed by PM-C1..PM-C8 with raw_score, evidence_status, evidence_references, rationale), "
         "recommendation (ADVANCE|HUMAN_REVIEW|REJECT|INSUFFICIENT_EVIDENCE), recommendation_reason."
     )
 
@@ -173,13 +177,25 @@ def build_pm_manifest(
     return manifest
 
 
+def extract_json_text(raw_text: str) -> str:
+    """Extract JSON from plain text or markdown code fences without repairing invalid JSON."""
+    stripped = raw_text.strip()
+    m = re.match(r"^```(?:json)?\s*\n?(.*?)\n?```$", stripped, flags=re.DOTALL | re.IGNORECASE)
+    if m:
+        return m.group(1).strip()
+    return stripped
+
+
 def validate_and_score_pm_output(raw_text: str, rubric: dict[str, Any]) -> dict[str, Any]:
     """Parse and score PM individual output without coercing null scores to 0."""
-    parsed = json.loads(raw_text)
+    extracted = extract_json_text(raw_text)
+    parsed = json.loads(extracted)
     assessments = parsed.get("criterion_assessments")
     if not isinstance(assessments, dict):
         raise ValueError("Missing criterion_assessments dict.")
 
+    valid_statuses = set(rubric.get("evidence_statuses", []))
+    valid_recs = set(rubric.get("recommendation_outcomes", []))
     weights = {c["id"]: float(c["weight"]) for c in rubric["criteria"]}
     assessed_weight = 0.0
     weighted_sum = 0.0
@@ -189,6 +205,9 @@ def validate_and_score_pm_output(raw_text: str, rubric: dict[str, Any]) -> dict[
         entry = assessments.get(cid)
         if not isinstance(entry, dict):
             raise ValueError(f"Missing criterion {cid}.")
+        ev_status = entry.get("evidence_status")
+        if valid_statuses and ev_status not in valid_statuses:
+            raise ValueError(f"Invalid evidence_status '{ev_status}' for {cid}.")
         raw = entry.get("raw_score")
         if raw is None:
             continue
@@ -199,9 +218,14 @@ def validate_and_score_pm_output(raw_text: str, rubric: dict[str, Any]) -> dict[
         weighted_sum += w * val / 20.0
         assessed_count += 1
 
+    rec = parsed.get("recommendation")
+    if valid_recs and rec not in valid_recs:
+        raise ValueError(f"Invalid recommendation '{rec}'.")
+    if not parsed.get("recommendation_reason"):
+        raise ValueError("Missing recommendation_reason.")
+
     coverage = round(assessed_weight / 100.0, 4)
     assessed_score = round((weighted_sum / assessed_weight) * 100.0, 4) if assessed_weight > 0 else None
-    rec = parsed.get("recommendation")
     if coverage < float(rubric["coverage_policy"]["min_evidence_coverage"]):
         rec = "INSUFFICIENT_EVIDENCE"
 
