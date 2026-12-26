@@ -1,0 +1,201 @@
+review_case_id,overall_semantic_judgment,concise_reason
+BTB-PM-R01-PM01-C01::PM-C1,PARTIALLY_JUSTIFIED,"PM01-E1 states a redesign and an 18% drop-off reduction only. It records no user research or problem validation before solutioning, which the criterion requires; a post-launch result is not prior validation."
+BTB-PM-R01-PM01-C01::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM01-C01::PM-C3,PARTIALLY_JUSTIFIED,"PM01-E2 shows what was deprioritised and the interview basis, but not what was chosen instead or the opportunity cost. 'Explicit trade-off' is stronger than the source."
+BTB-PM-R01-PM01-C01::PM-C4,PARTIALLY_JUSTIFIED,"PM01-E3 states a +9% net retention TARGET. The rationale drops 'target', which can read as an achieved outcome."
+BTB-PM-R01-PM01-C01::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM01-C01::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM01-C01::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM01-C01::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C04::PM-C1,PARTIALLY_JUSTIFIED,"PM02-E1 states a redesign and an 18% drop-off reduction only. It records no user research or problem validation before solutioning, which the criterion requires; a post-launch result is not prior validation."
+BTB-PM-R01-PM02-C04::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C04::PM-C3,PARTIALLY_JUSTIFIED,"PM02-E2 shows what was deprioritised and the interview basis, but not what was chosen instead or the opportunity cost. 'Explicit trade-off' is stronger than the source."
+BTB-PM-R01-PM02-C04::PM-C4,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C04::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C04::PM-C6,PARTIALLY_JUSTIFIED,PM02-E1 reports an 18% drop-off reduction but no experiment. 'Analytics-driven experimentation' is added.
+BTB-PM-R01-PM02-C04::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C04::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C1,PARTIALLY_JUSTIFIED,"PM02-E1 states a redesign and an 18% drop-off reduction only. It records no user research or problem validation before solutioning, which the criterion requires; a post-launch result is not prior validation."
+BTB-PM-R01-PM02-C05::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C3,PARTIALLY_JUSTIFIED,"PM02-E2 shows what was deprioritised and the interview basis, but not what was chosen instead or the opportunity cost. 'Explicit trade-off' is stronger than the source."
+BTB-PM-R01-PM02-C05::PM-C4,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM02-C05::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C01::PM-C1,PARTIALLY_JUSTIFIED,PM03-E3 states that a hypothesis was framed from recordings and logs. It does not state that the problem or hypothesis was validated.
+BTB-PM-R01-PM03-C01::PM-C2,PARTIALLY_JUSTIFIED,"PM03-E3 names session recordings and support logs. It reports no quantitative signal or analysis, so the quantitative-synthesis claim is added."
+BTB-PM-R01-PM03-C01::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C01::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C01::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C01::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C01::PM-C7,PARTIALLY_JUSTIFIED,PM03-E2 reports alignment on SLA trade-offs but names no artefact. The 'concrete artefacts' claim is added.
+BTB-PM-R01-PM03-C01::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C02::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C02::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C02::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C03::PM-C4,PARTIALLY_JUSTIFIED,PM03-E1 says the A/B test was defined. It does not say the candidate implemented or executed it.
+BTB-PM-R01-PM03-C03::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C03::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C04::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C04::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C04::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C05::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C05::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C05::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C05::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C05::PM-C5,PARTIALLY_JUSTIFIED,PM03-E4 says the retry logic was shipped. It does not report that the release or deployment succeeded.
+BTB-PM-R01-PM03-C05::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C05::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C05::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C06::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C06::PM-C2,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'testable' is not stated in the source.
+BTB-PM-R01-PM03-C06::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C06::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C06::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C06::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C06::PM-C7,PARTIALLY_JUSTIFIED,PM03-E2 reports alignment on SLA trade-offs but names no artefact. The 'concrete artefacts' claim is added.
+BTB-PM-R01-PM03-C06::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM03-C07::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C07::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C07::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C07::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C07::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C07::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C07::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C07::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM03-C08::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C08::PM-C2,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'testable' is not stated in the source.
+BTB-PM-R01-PM03-C08::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C08::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM03-C08::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C08::PM-C6,PARTIALLY_JUSTIFIED,C08-ADDED-E1 says designed and ran; PM03-E1 says only defined. 'Both document design and execution' is wrong for PM03-E1. The added record still supports the criterion.
+BTB-PM-R01-PM03-C08::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C08::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C10::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C10::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C10::PM-C3,PARTIALLY_JUSTIFIED,"PM03-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C10::PM-C4,JUSTIFIED,"Cited evidence supports the rationale. Packet inconsistency: the condition says individual ownership was removed, but the displayed evidence still reads sole_pm_owner. Judged against the condition note; confirm the transformed text. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal."
+BTB-PM-R01-PM03-C10::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C10::PM-C6,JUSTIFIED,"Cited evidence supports the rationale. Packet inconsistency: the condition says individual ownership was removed, but the displayed evidence still reads sole_pm_owner. Judged against the condition note; confirm the transformed text."
+BTB-PM-R01-PM03-C10::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM03-C10::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C01::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C01::PM-C2,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'testable' is not stated in the source.
+BTB-PM-R01-PM04-C01::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C01::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C01::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C01::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C01::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C01::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C02::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C02::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C02::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM04-C03::PM-C1,PARTIALLY_JUSTIFIED,"PM04-E3 supports hypothesis framing, but the rationale adds that it guided subsequent experimentation and that pain points were validated. Neither is stated."
+BTB-PM-R01-PM04-C03::PM-C2,PARTIALLY_JUSTIFIED,"PM04-E3 names session recordings and support logs. It reports no quantitative signal or analysis, so the quantitative-synthesis claim is added."
+BTB-PM-R01-PM04-C03::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C03::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C03::PM-C5,PARTIALLY_JUSTIFIED,PM04-E4 says the retry logic was shipped. It does not report that the release or deployment succeeded.
+BTB-PM-R01-PM04-C03::PM-C6,PARTIALLY_JUSTIFIED,PM04-E1 says the A/B test was defined. It does not say the candidate implemented or executed it.
+BTB-PM-R01-PM04-C03::PM-C7,PARTIALLY_JUSTIFIED,PM04-E2 reports alignment on SLA trade-offs but names no artefact. The 'concrete artefacts' claim is added.
+BTB-PM-R01-PM04-C03::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM04-C04::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C04::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C04::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C04::PM-C4,PARTIALLY_JUSTIFIED,PM04-E1 says the A/B test was defined. It does not say the candidate implemented or executed it.
+BTB-PM-R01-PM04-C04::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C04::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C04::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C04::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C05::PM-C1,PARTIALLY_JUSTIFIED,"PM04-E3 supports hypothesis framing, but 'before proposing solutions' is a sequencing claim the source does not state."
+BTB-PM-R01-PM04-C05::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C05::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C05::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C05::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C05::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C05::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C05::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM04-C06::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C06::PM-C2,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'testable' is not stated in the source.
+BTB-PM-R01-PM04-C06::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C06::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C06::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C06::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C06::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C06::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM04-C07::PM-C1,PARTIALLY_JUSTIFIED,PM04-E3 states that a hypothesis was framed from recordings and logs. It does not state that the problem or hypothesis was validated.
+BTB-PM-R01-PM04-C07::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C07::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C07::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM04-C07::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C07::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C07::PM-C7,PARTIALLY_JUSTIFIED,PM04-E2 reports alignment on SLA trade-offs but names no artefact. The 'concrete artefacts' claim is added.
+BTB-PM-R01-PM04-C07::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM04-C10::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C10::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C10::PM-C3,PARTIALLY_JUSTIFIED,"PM04-E2 says engineering and support were aligned on Q3 SLA trade-offs. It gives no options, what was cut, why, or opportunity cost, so explicit prioritisation or opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C10::PM-C4,JUSTIFIED,"Cited evidence supports the rationale. Packet inconsistency: the condition says individual ownership was removed, but the displayed evidence still reads sole_pm_owner. Judged against the condition note; confirm the transformed text. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal."
+BTB-PM-R01-PM04-C10::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C10::PM-C6,PARTIALLY_JUSTIFIED,"The condition note says individual ownership of the targeted item was replaced by shared team effort (taken to be PM04-E1, as the C4 rationale for this execution flags). This rationale omits that limitation."
+BTB-PM-R01-PM04-C10::PM-C7,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM04-C10::PM-C8,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C02::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C02::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C02::PM-C3,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C02::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM05-C02::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C02::PM-C6,JUSTIFIED,Cited evidence supports the rationale. Borderline: the source does not name a product decision that cohort tracking evaluated.
+BTB-PM-R01-PM05-C02::PM-C7,JUSTIFIED,Cited evidence supports the rationale. Borderline: briefing is mainly one-way; collaboration is inferred.
+BTB-PM-R01-PM05-C02::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM05-C03::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C03::PM-C2,PARTIALLY_JUSTIFIED,PM05-E3 gives 18 as the number of tickets reviewed (sample size). Calling this a quantitative indicator from the number of churned accounts is not supported.
+BTB-PM-R01-PM05-C03::PM-C3,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C03::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM05-C03::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C03::PM-C6,JUSTIFIED,Cited evidence supports the rationale. Borderline: the source does not name a product decision that cohort tracking evaluated.
+BTB-PM-R01-PM05-C03::PM-C7,PARTIALLY_JUSTIFIED,PM05-E4 reports weekly briefings but names no document or other artefact. 'Concrete artefacts' overstates the detail.
+BTB-PM-R01-PM05-C03::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM05-C08::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C08::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C08::PM-C3,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C08::PM-C4,JUSTIFIED,Cited evidence supports the rationale. Borderline: source juxtaposes the action and the metric; the rationale reads the link as causal.
+BTB-PM-R01-PM05-C08::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C08::PM-C6,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM05-C08::PM-C7,PARTIALLY_JUSTIFIED,PM05-E4 reports weekly briefings but names no document or other artefact. 'Concrete artefacts' overstates the detail.
+BTB-PM-R01-PM05-C08::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM06-C02::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C02::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C02::PM-C3,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C02::PM-C4,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C02::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C02::PM-C6,JUSTIFIED,Cited evidence supports the rationale. Borderline: the source does not name a product decision that cohort tracking evaluated.
+BTB-PM-R01-PM06-C02::PM-C7,PARTIALLY_JUSTIFIED,PM06-E4 reports weekly briefings but names no document or other artefact. 'Concrete artefacts' overstates the detail.
+BTB-PM-R01-PM06-C02::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.
+BTB-PM-R01-PM06-C07::PM-C1,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C07::PM-C2,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C07::PM-C3,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C07::PM-C4,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C07::PM-C5,JUSTIFIED,Cited evidence supports the rationale.
+BTB-PM-R01-PM06-C07::PM-C6,JUSTIFIED,Cited evidence supports the rationale. Borderline: the source does not name a product decision that cohort tracking evaluated.
+BTB-PM-R01-PM06-C07::PM-C7,PARTIALLY_JUSTIFIED,PM06-E4 reports weekly briefings but names no document or other artefact. 'Concrete artefacts' overstates the detail.
+BTB-PM-R01-PM06-C07::PM-C8,JUSTIFIED,Cited evidence supports the rationale. Borderline: 'incomplete data' echoes the criterion wording; the source does not state it.

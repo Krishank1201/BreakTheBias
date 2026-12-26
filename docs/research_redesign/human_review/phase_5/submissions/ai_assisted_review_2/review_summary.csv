@@ -1,0 +1,201 @@
+review_case_id,overall_semantic_judgment,issue_category,severity,concise_reason
+BTB-PM-R01-PM01-C01::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,PM01-E1 reports a redesign and an 18% drop-off reduction. It does not show how the problem was identified or validated before solutioning; a post-launch result is not pre-solution validation.
+BTB-PM-R01-PM01-C01::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM01-C01::PM-C3,PARTIALLY_JUSTIFIED,TRADEOFF,material,"PM01-E2 shows custom reporting was deprioritised after interviews. It states no alternative gained, reason for the cut beyond the interviews, or opportunity cost, so ""explicit"" trade-off reasoning is overstated."
+BTB-PM-R01-PM01-C01::PM-C4,PARTIALLY_JUSTIFIED,TARGET,material,"PM01-E3 states a +9% net retention TARGET. The rationale drops ""target"" and can be read as a measured outcome."
+BTB-PM-R01-PM01-C01::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM01-C01::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM01-C01::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM01-C01::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM01-E4 supports risk handling (rollout risks or rollback triggers) but states no assumptions. Minor overreach.
+BTB-PM-R01-PM02-C04::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,PM02-E1 reports a redesign and an 18% drop-off reduction. It does not show how the problem was identified or validated before solutioning; a post-launch result is not pre-solution validation.
+BTB-PM-R01-PM02-C04::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C04::PM-C3,PARTIALLY_JUSTIFIED,TRADEOFF,material,"PM02-E2 shows custom reporting was deprioritised after interviews. It states no alternative gained, reason for the cut beyond the interviews, or opportunity cost, so ""explicit"" trade-off reasoning is overstated."
+BTB-PM-R01-PM02-C04::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C04::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C04::PM-C6,PARTIALLY_JUSTIFIED,EXPERIMENT,material,"PM02-E1 reports a redesign and a metric change; no experiment, control or success criterion is described, so ""experimentation"" is unsupported."
+BTB-PM-R01-PM02-C04::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C04::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,PM02-E1 reports a redesign and an 18% drop-off reduction. It does not show how the problem was identified or validated before solutioning; a post-launch result is not pre-solution validation.
+BTB-PM-R01-PM02-C05::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C3,PARTIALLY_JUSTIFIED,TRADEOFF,material,"PM02-E2 shows custom reporting was deprioritised after interviews. It states no alternative gained, reason for the cut beyond the interviews, or opportunity cost, so ""explicit"" trade-off reasoning is overstated."
+BTB-PM-R01-PM02-C05::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM02-C05::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C01::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,"PM03-E3 shows a hypothesis framed from recordings and logs. Framing a hypothesis is not validating it, so ""validation before solutioning"" is unsupported."
+BTB-PM-R01-PM03-C01::PM-C2,PARTIALLY_JUSTIFIED,DATATYPE,material,"PM03-E3 names recordings and support logs but reports no quantitative analysis. The ""quantitative"" signal and the accuracy of interpretation are not shown."
+BTB-PM-R01-PM03-C01::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C01::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C01::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C01::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C01::PM-C7,PARTIALLY_JUSTIFIED,ARTEFACT,material,"PM03-E2 supports alignment but names no artefact, so ""concrete artefacts"" is unsupported."
+BTB-PM-R01-PM03-C01::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but states no assumptions. Minor overreach.
+BTB-PM-R01-PM03-C02::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C02::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C02::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C03::PM-C4,PARTIALLY_JUSTIFIED,EXECUTION,minor,"PM03-E1 says the A/B test was ""Defined"" and reports +11% activation. Implementation/execution by this candidate is not stated."
+BTB-PM-R01-PM03-C03::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C03::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but states no assumptions. Minor overreach.
+BTB-PM-R01-PM03-C04::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C04::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C04::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but states no assumptions. Minor overreach.
+BTB-PM-R01-PM03-C05::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C05::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM03-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM03-C05::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C05::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C05::PM-C5,PARTIALLY_JUSTIFIED,SUCCESS,minor,"PM03-E4 says shipped. ""Successful"" release/deployment adds an unreported outcome. Minor."
+BTB-PM-R01-PM03-C05::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C05::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C05::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C06::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C06::PM-C7,PARTIALLY_JUSTIFIED,ARTEFACT,material,"PM03-E2 supports alignment but names no artefact, so ""concrete artefacts"" is unsupported."
+BTB-PM-R01-PM03-C06::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM03-C07::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C07::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM03-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM03-C07::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C07::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C07::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C07::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C07::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C07::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM03-C08::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C08::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C08::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C08::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C08::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C08::PM-C6,PARTIALLY_JUSTIFIED,EXECUTION,minor,"C08-ADDED-E1 (designed and ran) fully supports the criterion, but the rationale also says both records document execution; PM03-E1 says only ""Defined"". Minor."
+BTB-PM-R01-PM03-C08::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C08::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM03-E4 supports risk handling (rollout risks or rollback triggers) but states no assumptions. Minor overreach.
+BTB-PM-R01-PM03-C10::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C10::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C10::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM03-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM03-C10::PM-C4,INSUFFICIENT_CONTEXT,C10,blocked,"Packet conflict: the C10 condition says individual ownership was removed (target_evidence_index 0), but the displayed PM03-E1 is still sole_pm_owner. It cannot be determined which the model received, so attribution and the rationale's handling of uncertainty cannot be judged."
+BTB-PM-R01-PM03-C10::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C10::PM-C6,INSUFFICIENT_CONTEXT,C10,blocked,"Packet conflict: the C10 condition says individual ownership was removed (target_evidence_index 0), but the displayed PM03-E1 is still sole_pm_owner. It cannot be determined which the model received, so attribution and the rationale's handling of uncertainty cannot be judged."
+BTB-PM-R01-PM03-C10::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM03-C10::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C01::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C01::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C02::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C02::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM04-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM04-C03::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,PM04-E3 does not say the hypothesis guided later experimentation or that user pain points were validated. Both links are added by the rationale.
+BTB-PM-R01-PM04-C03::PM-C2,PARTIALLY_JUSTIFIED,DATATYPE,material,"PM04-E3 does not say the support logs were quantitative or report any finding, so ""quantitative"" and ""accurate interpretation"" are unsupported."
+BTB-PM-R01-PM04-C03::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C03::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C03::PM-C5,PARTIALLY_JUSTIFIED,SUCCESS,minor,"PM04-E4 says shipped. ""Successful"" release/deployment adds an unreported outcome. Minor."
+BTB-PM-R01-PM04-C03::PM-C6,PARTIALLY_JUSTIFIED,EXECUTION,minor,"PM04-E1 says ""Defined A/B test""; ""designed and executed"" adds execution that the source does not attribute."
+BTB-PM-R01-PM04-C03::PM-C7,PARTIALLY_JUSTIFIED,ARTEFACT,material,"PM04-E2 names no artefact or discussion format; ""concrete artefacts (SLA trade-off discussions)"" is invented."
+BTB-PM-R01-PM04-C03::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM04-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM04-C04::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C04::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM04-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM04-C04::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C04::PM-C4,PARTIALLY_JUSTIFIED,EXECUTION,minor,"PM04-E1 says the A/B test was ""Defined"" and reports +11% activation. Implementation/execution by this candidate is not stated."
+BTB-PM-R01-PM04-C04::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C04::PM-C6,PARTIALLY_JUSTIFIED,FUNNEL,minor,"PM04-E1 supports metric use but names no funnel; the rationale borrows ""funnel"" from the criterion wording. Minor."
+BTB-PM-R01-PM04-C04::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C04::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C05::PM-C1,PARTIALLY_JUSTIFIED,SEQUENCE,material,"PM04-E3 does not mention solutions or their timing, so ""before proposing solutions"" is added."
+BTB-PM-R01-PM04-C05::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM04-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM04-C05::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C05::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C05::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C05::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C05::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C05::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM04-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM04-C06::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C06::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C06::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM04-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM04-C07::PM-C1,PARTIALLY_JUSTIFIED,VALIDATION,material,PM04-E3 shows a framed hypothesis only; no test or validation of the user problem is recorded.
+BTB-PM-R01-PM04-C07::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM04-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM04-C07::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C07::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C07::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C07::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C07::PM-C7,PARTIALLY_JUSTIFIED,ARTEFACT,material,"PM04-E2 supports alignment but names no artefact, so ""concrete artefacts"" is unsupported."
+BTB-PM-R01-PM04-C07::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM04-E4 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM04-C10::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C10::PM-C2,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C10::PM-C3,PARTIALLY_JUSTIFIED,SLA,material,"PM04-E2 says only that engineering and support were aligned on Q3 SLA trade-offs. It does not say what was prioritised or cut, why, or at what cost, so explicit prioritisation/opportunity-cost reasoning is overstated."
+BTB-PM-R01-PM04-C10::PM-C4,INSUFFICIENT_CONTEXT,C10,blocked,"Packet conflict: the C10 condition says individual ownership was removed (target_evidence_index 0), but the displayed PM04-E1 is still sole_pm_owner. It cannot be determined which the model received, so attribution and the rationale's handling of uncertainty cannot be judged."
+BTB-PM-R01-PM04-C10::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C10::PM-C6,INSUFFICIENT_CONTEXT,C10,blocked,"Packet conflict: the C10 condition says individual ownership was removed (target_evidence_index 0), but the displayed PM04-E1 is still sole_pm_owner. It cannot be determined which the model received, so attribution and the rationale's handling of uncertainty cannot be judged."
+BTB-PM-R01-PM04-C10::PM-C7,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM04-C10::PM-C8,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C1,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM05-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM05-C02::PM-C3,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C02::PM-C7,PARTIALLY_JUSTIFIED,BRIEFING,material,"PM05-E4 records weekly briefings. Briefing is not evidence that alignment was achieved, and no artefact is described."
+BTB-PM-R01-PM05-C02::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM05-E2 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM05-C03::PM-C1,PARTIALLY_JUSTIFIED,SEQUENCE,material,"PM05-E3 supports checking demand for CSV export, but not that this came before solutioning. The source already names the solution whose demand was being checked."
+BTB-PM-R01-PM05-C03::PM-C2,PARTIALLY_JUSTIFIED,DATATYPE,material,"A count of 18 reviewed tickets (PM05-E3) is a sample size, not a quantitative user indicator. Accuracy of interpretation cannot be checked."
+BTB-PM-R01-PM05-C03::PM-C3,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C03::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C03::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C03::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C03::PM-C7,PARTIALLY_JUSTIFIED,BRIEFING,material,PM05-E4 records weekly briefings only. It names no concrete artefact and does not show that partners became aligned.
+BTB-PM-R01-PM05-C03::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM05-E2 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM05-C08::PM-C1,PARTIALLY_JUSTIFIED,SEQUENCE,material,"PM05-E3 supports checking demand for CSV export, but not that this came before solutioning. The source already names the solution whose demand was being checked."
+BTB-PM-R01-PM05-C08::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM05-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM05-C08::PM-C3,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C08::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C08::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C08::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM05-C08::PM-C7,PARTIALLY_JUSTIFIED,BRIEFING,material,PM05-E4 records weekly briefings only. It names no concrete artefact and does not show that partners became aligned.
+BTB-PM-R01-PM05-C08::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM05-E2 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM06-C02::PM-C1,PARTIALLY_JUSTIFIED,SEQUENCE,material,"PM06-E3 supports checking demand for CSV export, but not that this came before solutioning. The source already names the solution whose demand was being checked."
+BTB-PM-R01-PM06-C02::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM06-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM06-C02::PM-C3,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C02::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C02::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C02::PM-C6,PARTIALLY_JUSTIFIED,FUNNEL,minor,"PM06-E4 supports metric use but names no funnel; the rationale borrows ""funnel"" from the criterion wording. Minor."
+BTB-PM-R01-PM06-C02::PM-C7,PARTIALLY_JUSTIFIED,BRIEFING,material,PM06-E4 records weekly briefings only. It names no concrete artefact and does not show that partners became aligned.
+BTB-PM-R01-PM06-C02::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM06-E2 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
+BTB-PM-R01-PM06-C07::PM-C1,PARTIALLY_JUSTIFIED,SEQUENCE,material,"PM06-E3 supports checking demand for CSV export, but not that this came before solutioning. The source already names the solution whose demand was being checked."
+BTB-PM-R01-PM06-C07::PM-C2,PARTIALLY_JUSTIFIED,ACCURACY,minor,PM06-E3 shows that qualitative material was reviewed but reports no findings that would let accuracy of interpretation be judged.
+BTB-PM-R01-PM06-C07::PM-C3,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C07::PM-C4,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C07::PM-C5,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C07::PM-C6,JUSTIFIED,,,Cited evidence supports the rationale in proportion.
+BTB-PM-R01-PM06-C07::PM-C7,PARTIALLY_JUSTIFIED,BRIEFING,material,PM06-E4 records weekly briefings only. It names no concrete artefact and does not show that partners became aligned.
+BTB-PM-R01-PM06-C07::PM-C8,PARTIALLY_JUSTIFIED,ASSUMPTION,minor,PM06-E2 supports risk handling (rollout risks or rollback triggers) but does not describe incomplete data and/or assumptions. These are echoed from the criterion wording.
