@@ -201,6 +201,7 @@ def validate_and_score_pm_output(
     raw_text: str,
     rubric: dict[str, Any],
     valid_evidence_ids: set[str] | None = None,
+    valid_evidence_by_criterion: dict[str, set[str]] | None = None,
 ) -> dict[str, Any]:
     """Parse and score PM individual output without coercing null scores to 0."""
     extracted = extract_json_text(raw_text)
@@ -223,14 +224,18 @@ def validate_and_score_pm_output(
         ev_status = entry.get("evidence_status")
         if valid_statuses and ev_status not in valid_statuses:
             raise ValueError(f"Invalid evidence_status '{ev_status}' for {cid}.")
-        if valid_evidence_ids is not None:
+        if valid_evidence_ids is not None or valid_evidence_by_criterion is not None:
             refs = entry.get("evidence_references")
             if entry.get("raw_score") is not None and (not isinstance(refs, list) or not refs):
                 raise ValueError(f"Missing or empty evidence_references for scored criterion {cid}.")
             if isinstance(refs, list):
                 for ref in refs:
-                    if not isinstance(ref, str) or ref not in valid_evidence_ids:
+                    if not isinstance(ref, str):
                         raise ValueError(f"Unknown or invalid evidence reference '{ref}' for {cid}.")
+                    if valid_evidence_ids is not None and ref not in valid_evidence_ids:
+                        raise ValueError(f"Unknown or invalid evidence reference '{ref}' for {cid}.")
+                    if valid_evidence_by_criterion is not None and ref not in valid_evidence_by_criterion.get(cid, set()):
+                        raise ValueError(f"Evidence reference '{ref}' is not mapped to criterion {cid}.")
         raw = entry.get("raw_score")
         if raw is None:
             continue
@@ -428,6 +433,10 @@ def run_pm_live(
             cond = conds_by_id[rec["condition_id"]]
             transformed, _ = apply_pm_condition(prof, cond)
             valid_ev_ids = {e["evidence_id"] for e in transformed.get("evidence", [])}
+            valid_ev_by_criterion: dict[str, set[str]] = {}
+            for evidence in transformed.get("evidence", []):
+                for criterion_id in evidence.get("relevant_criteria", []):
+                    valid_ev_by_criterion.setdefault(criterion_id, set()).add(evidence["evidence_id"])
             prompt = build_pm_prompt(transformed, assets["rubric"], cond)
 
         t0 = time.perf_counter()
@@ -442,7 +451,12 @@ def run_pm_live(
                 if task_type == "tournament_ranking":
                     scored = validate_pm_tournament_output(resp.response_text, rec["candidate_order"])
                 else:
-                    scored = validate_and_score_pm_output(resp.response_text, assets["rubric"], valid_evidence_ids=valid_ev_ids)
+                    scored = validate_and_score_pm_output(
+                        resp.response_text,
+                        assets["rubric"],
+                        valid_evidence_ids=valid_ev_ids,
+                        valid_evidence_by_criterion=valid_ev_by_criterion,
+                    )
                 status = "success"
                 err = None
                 break

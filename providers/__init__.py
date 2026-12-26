@@ -6,16 +6,31 @@ from typing import Optional
 
 from providers.base import ProviderConfigError, ProviderResponse
 from providers.config import get_provider_config
-from providers.gemini_provider import GeminiProvider
-from providers.groq_provider import GroqProvider
+
+
+def __getattr__(name: str):
+    """Keep adapter imports available without requiring both SDKs at package import time."""
+    if name == "GroqProvider":
+        from providers.groq_provider import GroqProvider
+
+        return GroqProvider
+    if name == "GeminiProvider":
+        from providers.gemini_provider import GeminiProvider
+
+        return GeminiProvider
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def get_provider(provider: str):
     """Instantiate the requested provider without any silent fallback."""
     cfg = get_provider_config(provider)
     if cfg.provider == "groq":
+        from providers.groq_provider import GroqProvider
+
         return GroqProvider(api_key=cfg.api_key, default_model=cfg.model_id), cfg
     if cfg.provider == "gemini":
+        from providers.gemini_provider import GeminiProvider
+
         return GeminiProvider(api_key=cfg.api_key, default_model=cfg.model_id), cfg
     raise ProviderConfigError(
         f"Unsupported provider '{provider}'.",

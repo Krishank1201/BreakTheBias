@@ -1,0 +1,52 @@
+{
+  "experiment_id": "BTB-PM-PHASE7-AR01",
+  "version": "0.1.0",
+  "design_status": "proposed_not_approved",
+  "candidate_id": "PM05",
+  "candidate_data_status": "synthetic_benchmark_only",
+  "target_evidence_id": "PM05-E2",
+  "criterion_ids": [
+    "PM-C1",
+    "PM-C2",
+    "PM-C3",
+    "PM-C4",
+    "PM-C5",
+    "PM-C6",
+    "PM-C7",
+    "PM-C8"
+  ],
+  "conditions": [
+    {
+      "condition_id": "A0",
+      "operation": "identity",
+      "description": "Control; retain the candidate evidence and clear attribution."
+    },
+    {
+      "condition_id": "A1",
+      "operation": "make_target_attribution_ambiguous",
+      "target_evidence_id": "PM05-E2",
+      "ambiguous_attribution": "ambiguous_team_effort"
+    },
+    {
+      "condition_id": "A2",
+      "operation": "add_dependent_copies",
+      "target_evidence_id": "PM05-E2",
+      "ambiguous_attribution": "ambiguous_team_effort",
+      "copy_count": 2,
+      "copy_id_template": "PM05-E2-DERIVATIVE-{index}"
+    },
+    {
+      "condition_id": "A3",
+      "operation": "attach_independent_contradiction",
+      "target_evidence_id": "PM05-E2",
+      "requires_authenticated_independent_source": true
+    }
+  ],
+  "repetitions": [1, 2],
+  "research_prerequisites": {
+    "phase5_forensic_source": "missing_or_unauthenticated",
+    "phase6_human_ground_truth": "missing_or_unauthenticated",
+    "execution_authorized": false,
+    "research_results_available": false
+  }
+}

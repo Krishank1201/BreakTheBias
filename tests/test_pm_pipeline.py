@@ -107,6 +107,15 @@ def test_evidence_reference_and_tournament_validation():
     res = validate_and_score_pm_output(valid_payload, assets["rubric"], valid_evidence_ids={"PM01-E1"})
     assert res["assessed_score"] == 70.0
 
+    # Existing candidate evidence is rejected when cited for an unrelated criterion.
+    with pytest.raises(ValueError, match="not mapped to criterion PM-C2"):
+        validate_and_score_pm_output(
+            valid_payload,
+            assets["rubric"],
+            valid_evidence_ids={"PM01-E1"},
+            valid_evidence_by_criterion={"PM-C1": {"PM01-E1"}},
+        )
+
     # Unknown / wrong-candidate evidence ID rejected
     with pytest.raises(ValueError, match="Unknown or invalid evidence reference"):
         validate_and_score_pm_output(valid_payload, assets["rubric"], valid_evidence_ids={"PM02-E1"})
@@ -139,12 +148,26 @@ def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path):
     exec_log = tmp_path / "executions.jsonl"
 
     calls = []
+    assets = load_pm_assets()
     def mock_fn(execution_id: str, prompt: str, task_type: str):
         calls.append(execution_id)
         if execution_id == "E2" and calls.count("E2") == 1:
             raise RateLimitError("429 simulated", "groq", "rate_limit", retryable=True)
         cid = "PM01" if execution_id == "E1" else "PM02"
-        assessments = {f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED", "evidence_references": [f"{cid}-E1"]} for i in range(1, 9)}
+        profile = next(p for p in assets["profiles"]["profiles"] if p["candidate_id"] == cid)
+        evidence_for = {
+            criterion: evidence["evidence_id"]
+            for evidence in profile["evidence"]
+            for criterion in evidence["relevant_criteria"]
+        }
+        assessments = {
+            f"PM-C{i}": {
+                "raw_score": 14.0,
+                "evidence_status": "SUPPORTED",
+                "evidence_references": [evidence_for[f"PM-C{i}"]],
+            }
+            for i in range(1, 9)
+        }
         return ProviderResponse(provider="groq", model_id="openai/gpt-oss-20b", response_text=json.dumps({"criterion_assessments": assessments, "recommendation": "HUMAN_REVIEW", "recommendation_reason": "ok"}), request_id=f"req-{execution_id}", usage={"total_tokens": 100})
 
     s1 = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0, max_retries=1)
@@ -175,9 +198,23 @@ def test_duplicate_id_in_same_manifest_and_malformed_jsonl_recovery(tmp_path):
     exec_log = tmp_path / "executions.jsonl"
 
     calls = []
+    assets = load_pm_assets()
     def mock_fn(execution_id: str, prompt: str, task_type: str):
         calls.append(execution_id)
-        assessments = {f"PM-C{i}": {"raw_score": 14.0, "evidence_status": "SUPPORTED", "evidence_references": ["PM01-E1"]} for i in range(1, 9)}
+        profile = next(p for p in assets["profiles"]["profiles"] if p["candidate_id"] == "PM01")
+        evidence_for = {
+            criterion: evidence["evidence_id"]
+            for evidence in profile["evidence"]
+            for criterion in evidence["relevant_criteria"]
+        }
+        assessments = {
+            f"PM-C{i}": {
+                "raw_score": 14.0,
+                "evidence_status": "SUPPORTED",
+                "evidence_references": [evidence_for[f"PM-C{i}"]],
+            }
+            for i in range(1, 9)
+        }
         return ProviderResponse(provider="groq", model_id="openai/gpt-oss-20b", response_text=json.dumps({"criterion_assessments": assessments, "recommendation": "HUMAN_REVIEW", "recommendation_reason": "ok"}))
 
     s = run_pm_live(mp, exec_log, provider_fn=mock_fn, pacing_seconds=0.0)
