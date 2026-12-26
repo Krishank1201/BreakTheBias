@@ -1,0 +1,115 @@
+{
+  "report_id": "BTB-PM-PHASE5-BATCH1-INTEGRITY-01",
+  "status": "INTEGRITY_AUDIT_COMPLETE_FORENSIC_ANALYSIS_NOT_STARTED",
+  "created_for": "Phase 5 forensic readiness only; no research execution or source mutation",
+  "artifacts": {
+    "execution_jsonl": {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "size_bytes": 416123,
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e"
+    },
+    "summary": {
+      "path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
+      "size_bytes": 143,
+      "sha256": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5"
+    },
+    "validation_report": {
+      "path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
+      "size_bytes": 237,
+      "sha256": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b"
+    },
+    "individual_results_csv": {
+      "path": "experiments/pm_round_01/batch_01/batch_01_results.csv",
+      "size_bytes": 4374,
+      "sha256": "4063c192e90f7e6af417bd55fac48462299b83bd89ccf9d0d8d038fc59fd7a2c"
+    },
+    "tournament_results_csv": {
+      "path": "experiments/pm_round_01/batch_01/batch_01_tournament_results.csv",
+      "size_bytes": 1325,
+      "sha256": "31233bb0989c482df6af011088c75abe9fbd01175dbb353d99b6e1bde983ebec"
+    },
+    "original_manifest": {
+      "path": "experiments/pm_round_01/manifest.json",
+      "size_bytes": 23451,
+      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8"
+    },
+    "conditions": {
+      "path": "experiments/pm_round_01/conditions.json",
+      "size_bytes": 3710,
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615"
+    },
+    "tournament_spec": {
+      "path": "experiments/pm_round_01/tournament_spec.json",
+      "size_bytes": 903,
+      "sha256": "11d01748fb853d509aef9497767322b9347d8a27582246ef8a2eebddaeeea58d"
+    },
+    "candidate_profiles": {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "size_bytes": 9387,
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812"
+    },
+    "rubric": {
+      "path": "configs/pm_rubric_v1.json",
+      "size_bytes": 6813,
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc"
+    },
+    "runner": {
+      "path": "experiments/pm_runner.py",
+      "size_bytes": 22583,
+      "sha256": "37695065385d1e95af0665a4c08b6bf3b75d7ac5e51add13b70eb3a347146a35"
+    },
+    "reconstructed_phase5_spec": {
+      "path": "docs/research_redesign/reconstruction/PHASE_5_RECONSTRUCTED_SPECIFICATION.md",
+      "size_bytes": 9414,
+      "sha256": "a9af93ae54a6223c5cbba26af85679d1b7590a1ec6ea1aeb6b4f7cb90cb4d168"
+    },
+    "record_readiness_csv": {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "size_bytes": 15842,
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a"
+    },
+    "integrity_report": {
+      "path": "docs/research_redesign/phase_5/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
+      "size_bytes": 11512,
+      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09"
+    }
+  },
+  "record_counts": {
+    "planned_manifest_records": 66,
+    "jsonl_physical_lines": 66,
+    "jsonl_parsed_records": 66,
+    "malformed_jsonl_lines": 0,
+    "unique_execution_ids": 66,
+    "duplicate_execution_ids": 0,
+    "missing_planned_records": 0,
+    "unexpected_observed_ids": 0,
+    "execution_status_counts": {
+      "success": 64,
+      "error": 2
+    },
+    "readiness_classification_counts": {
+      "READY_WITH_LIMITATIONS": 30,
+      "QUARANTINED": 34,
+      "FAILED": 2
+    },
+    "successful_individual_records_with_criterion_reference_issues": 34,
+    "total_ineligible_or_unknown_reference_count": 101,
+    "result_csv_rows": 66
+  },
+  "validation_checks": {
+    "jsonl_parse": "PASS",
+    "manifest_reconciliation": "PASS",
+    "summary_reconciliation": "PASS",
+    "validation_report_reconciliation": "PASS",
+    "score_arithmetic": "PASS",
+    "criterion_reference_integrity": "FAIL",
+    "forensic_readiness": "BLOCKED_FOR_FULL_BATCH_ANALYSIS; eligible records can be reviewed individually with limitations",
+    "record_readiness_csv_rows": "PASS"
+  },
+  "notes": [
+    "No files under original Batch 1 paths were modified.",
+    "No provider/model calls or tests were run.",
+    "Prompt text is not stored in execution records; only prompt_sha256 is.",
+    "Authentication of synthetic evidence and human ground truth are not established by this audit."
+  ]
+}
