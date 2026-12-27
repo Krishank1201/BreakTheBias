@@ -1,0 +1,14 @@
+statistic,expected_value,source_artifact,source_field_or_section,verification_result,notes
+Planned Batch 1 records,66,experiments/pm_round_01/batch_01/executions.jsonl,raw execution_id rows,VERIFIED,60 individual + 6 tournament
+Successful Batch 1 records,64,experiments/pm_round_01/batch_01/executions.jsonl,status=success,VERIFIED,59 individual + 5 tournament
+Failed Batch 1 records,2,experiments/pm_round_01/batch_01/executions.jsonl,status=error,VERIFIED,PM01-C06 and T05
+Eligible criterion-level records,200,docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv,READY_WITH_LIMITATIONS,VERIFIED,25 executions x 8 criteria
+Quarantined issue rows,101,docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv,quarantine_issue_id,VERIFIED,No disposition completed
+Quarantined execution IDs,34,docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv,execution_id,VERIFIED,Separate from eligible 200
+H1/H2 agreement,199/200,docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md,H1 vs H2,VERIFIED,Same person
+Three-pass changed records,56,docs/research_redesign/phase_5/variability_analysis/THREE_PASS_RECORD_LEVEL_ANALYSIS.csv,any-change count,VERIFIED,No three-distinct labels
+PM-C4 variable records,20/25,docs/research_redesign/phase_5/variability_analysis/CRITERION_VARIABILITY_ANALYSIS.csv,PM-C4 any_change_count,VERIFIED,Same-person passes
+PM-C8 variable records,17/25,docs/research_redesign/phase_5/variability_analysis/CRITERION_VARIABILITY_ANALYSIS.csv,PM-C8 any_change_count,VERIFIED,Same-person passes
+Quarantine impact HIGH,11,docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json,impact.HIGH,VERIFIED,Forensic estimate
+Quarantine impact MODERATE,21,docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json,impact.MODERATE,VERIFIED,Forensic estimate
+Quarantine impact LOW,69,docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json,impact.LOW,VERIFIED,Forensic estimate

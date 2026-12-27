@@ -1,0 +1,63 @@
+{
+  "manifest_type": "ACADEMIC_CRITICAL_REVIEW",
+  "status": "PROMISING_BUT_MAJOR_REVISION_REQUIRED",
+  "deliverables": [
+    {
+      "path": "ACADEMIC_CRITICAL_REVIEW_REPORT.md",
+      "size_bytes": 4903,
+      "sha256": "cbb94f91d954c7b986385a7e86e34d29af2feb8c84b9edcf551127b45885a04b"
+    },
+    {
+      "path": "REVIEWER_A_RESEARCH_CONTRIBUTION.md",
+      "size_bytes": 1535,
+      "sha256": "24a91b357ce3955b27bb788a55311d913d3702c94f5f1bc5bd1bd0d5941dd4a0"
+    },
+    {
+      "path": "REVIEWER_B_EXPERIMENTAL_METHODOLOGY.md",
+      "size_bytes": 987,
+      "sha256": "f7eb5a25f5837ef08773f981ae3166a7a7d22dbf7879ac515903bf09453cfba1"
+    },
+    {
+      "path": "REVIEWER_C_FAIRNESS_AND_HUMAN_EVALUATION.md",
+      "size_bytes": 801,
+      "sha256": "7e48b82cc1acbdeae36751dd4de4c26ab39518056b5a419df8be81fb28806a8b"
+    },
+    {
+      "path": "REVIEWER_D_PUBLICATION_QUALITY.md",
+      "size_bytes": 1056,
+      "sha256": "2d2fc2e8e7fbde335dcb08ad76f93fb06893bc8b6aff7634e6a213c1ef007eb9"
+    },
+    {
+      "path": "RESEARCH_CONTRIBUTION_STRESS_TEST.csv",
+      "size_bytes": 1601,
+      "sha256": "8a0a0b2a88c928234d046b01b0f5db2b71d6585e0089de76467c24a8d5763efd"
+    },
+    {
+      "path": "STATISTICAL_AND_METHODS_AUDIT.md",
+      "size_bytes": 1503,
+      "sha256": "7d12900b0e0b7dff783e9909aa997404ba404cb418ffb07bc467d2f7d7af24e7"
+    },
+    {
+      "path": "MANUSCRIPT_REVISION_LOG.md",
+      "size_bytes": 826,
+      "sha256": "5ebc960ee78834e012b32dbe2cd30937c1df5db059226a1e49e8183c2a460f4d"
+    },
+    {
+      "path": "BREAK_THE_BIAS_PRE_REVIEW_MANUSCRIPT.md",
+      "size_bytes": 22025,
+      "sha256": "bb99478dff517a7adb0d00124578ca6f32439625249cb1bafcc0591262c07b5f"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_paper/BREAK_THE_BIAS_PRELIMINARY_RESEARCH_PAPER.md",
+      "size_bytes": 24068,
+      "sha256": "599684e63d4902c233bfe3369f16de74e6cab2c3df873377059df6113d2a7081"
+    }
+  ],
+  "stress_test_rows": 7,
+  "manuscript_status": "EARLY_RESEARCH_DRAFT",
+  "provisional_assessment": "PROMISING_BUT_MAJOR_REVISION_REQUIRED",
+  "historical_outputs_modified": false,
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

@@ -1,0 +1,47 @@
+{
+  "manifest_type": "RESEARCH_PAPER_PRELIMINARY",
+  "status": "DRAFT_NOT_PUBLICATION_READY",
+  "deliverables": [
+    {
+      "path": "BREAK_THE_BIAS_PRELIMINARY_RESEARCH_PAPER.md",
+      "size_bytes": 24068,
+      "sha256": "599684e63d4902c233bfe3369f16de74e6cab2c3df873377059df6113d2a7081"
+    },
+    {
+      "path": "RESEARCH_CLAIM_EVIDENCE_TRACEABILITY.csv",
+      "size_bytes": 3548,
+      "sha256": "0c1a4fb9b0cd1eb520f67483c676a9361fb7e05b43f7972dc428fdb94dcb68f9"
+    },
+    {
+      "path": "RESEARCH_STATISTICS_VERIFICATION.csv",
+      "size_bytes": 2129,
+      "sha256": "13c54104748f1c598589f17306f05928fa4fce1dbb3277226fe081d7b35b423b"
+    },
+    {
+      "path": "MISSING_REFERENCES_AND_CITATION_GAPS.md",
+      "size_bytes": 837,
+      "sha256": "7cefcdc0fca126b0897b44c4ec0e78c7cb594e6c33269bc372e6bc8305f25e85"
+    },
+    {
+      "path": "PAPER_LIMITATIONS_REGISTER.md",
+      "size_bytes": 1406,
+      "sha256": "db98904f8805b34bef2fd6c475a1660207025c7dc12f690a84b806a74a26a07c"
+    }
+  ],
+  "claim_rows": 15,
+  "verified_statistics": 13,
+  "historical_outputs_modified": false,
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "validation_status": "PASS_DRAFT_NOT_PUBLICATION_READY",
+  "validation": {
+    "status": "PASS_DRAFT_NOT_PUBLICATION_READY",
+    "claim_rows": 15,
+    "statistics_rows": 13,
+    "raw_execution_records": 66,
+    "three_pass_records": 200,
+    "three_pass_changed_records": 56,
+    "quarantine_issue_rows": 101,
+    "historical_outputs_modified": false,
+    "errors": []
+  }
+}

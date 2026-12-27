@@ -1,0 +1,8 @@
+claim_id,potential_contribution,current_classification,evidence,supported_limitations,empirical_evidence_required
+CT-001,Evidence-linked evaluation benchmark,SUPPORTED_BY_CURRENT_PROJECT,"Six profiles, eight criteria, mapped evidence IDs and 200 eligible rows","Synthetic benchmark and no ground truth","Independent human reference and external validation"
+CT-002,Criterion-level evidence sufficiency auditing,SUPPORTED_BY_CURRENT_PROJECT,"Criterion mappings and quarantine/forensic classifications","No final human disposition","Human adjudication and independent review"
+CT-003,Detection of unsupported evidence attribution,PARTIALLY_SUPPORTED,"Invalid wrong-criterion and C08 references are documented","Forensic classification not a behavioral effect estimate","Independent evidence adjudication"
+CT-004,Cross-criterion contamination analysis,SUPPORTED_BY_CURRENT_PROJECT,"Four-criterion contamination patterns and source mapping","No completed model experiment on the proposed intervention","Repeated and independent reference review"
+CT-005,Within-person rubric judgment variability,ESTABLISHED_BY_EXISTING_WORK,"56/200 records change across three same-person passes","Same-person variability only","Independent human reviewer"
+CT-006,Quarantine-aware forensic evaluation,SUPPORTED_BY_CURRENT_PROJECT,"101/34 quarantine package and validator","No issue dispositions","Human disposition decisions"
+CT-007,Controlled rubric clarification methodology,PROPOSED_BUT_UNTESTED,"Control/treatment protocol and 60-unit design","No approval or execution","Approved and executed paired experiment"

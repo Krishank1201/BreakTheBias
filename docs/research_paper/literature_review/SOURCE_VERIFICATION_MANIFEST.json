@@ -1,0 +1,13 @@
+{
+  "manifest_type": "SYSTEMATIC_LITERATURE_REVIEW_SOURCE_VERIFICATION",
+  "status": "CORE_SET_VERIFIED",
+  "source_count": 22,
+  "peer_reviewed_count": 21,
+  "preprint_count": 1,
+  "official_report_count": 0,
+  "preprint_or_mixed_review": ["[9]"],
+  "verification_method": "Official DOI, ACL/ICLR/NeurIPS/EMNLP/ICML/ACM/publisher record and primary-source metadata",
+  "bibliography_path": "VERIFIED_BIBLIOGRAPHY.csv",
+  "source_id_format": "[n]",
+  "missing_full_text_disclosure": "A venue record may be used where full text is unavailable; no claim is represented as stronger than its primary source permits."
+}
