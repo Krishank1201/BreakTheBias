@@ -111,6 +111,7 @@ def test_phase5_research_dashboard_html_and_integrity_warnings():
     assert "H1/H2/H3" in html_text
     assert "Phase 5 remains OPEN" in html_text
     assert "Quarantine" in html_text
+    assert "Cross-Model Comparison" in html_text
 
 
 def test_stress_test_dashboard_is_not_executed():

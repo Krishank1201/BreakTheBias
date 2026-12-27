@@ -1,0 +1,9 @@
+{
+  "manifest_type": "CROSS_MODEL_INFRASTRUCTURE",
+  "status": "PROPOSED_NOT_EXECUTED",
+  "execution_authorized": false,
+  "provider_calls_allowed": false,
+  "model_registry_status": "PROPOSED",
+  "completed_comparisons": 0,
+  "errors": []
+}
