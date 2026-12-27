@@ -1,0 +1,78 @@
+{
+  "manifest_type": "PHASE_5_QUARANTINE_ADJUDICATION_HANDOFF",
+  "status": "PREPARATION_ONLY",
+  "phase5_status": "OPEN",
+  "execution_authorized": false,
+  "counts": {
+    "issue_rows": 101,
+    "execution_rows": 34,
+    "unique_issue_ids": 101,
+    "unique_execution_ids": 34,
+    "human_decisions_completed": 0
+  },
+  "deliverables": [
+    {
+      "path": "QUARANTINE_ADJUDICATION_PROTOCOL.md",
+      "size_bytes": 1155,
+      "sha256": "7e2cb005b8af17dda5822be1d2e33cd97e689cc5bb7165d31f8c37c6ed37febc"
+    },
+    {
+      "path": "QUARANTINE_ADJUDICATOR_INSTRUCTIONS.md",
+      "size_bytes": 802,
+      "sha256": "0568f1e7f91660bc0ebda6fb954f8a1b4353cca37edc5e7fcf1e442e46f9031b"
+    },
+    {
+      "path": "QUARANTINE_ISSUE_REVIEW_TEMPLATE.csv",
+      "size_bytes": 30729,
+      "sha256": "4d343064a664189317b10e2c77512b6801123255821d748ab926828a410fa449"
+    },
+    {
+      "path": "QUARANTINE_EXECUTION_LEVEL_SUMMARY.csv",
+      "size_bytes": 3990,
+      "sha256": "4c77b609186a0494a80748f59c5fd3542243a75b107ac76e1efc5400b25977bf"
+    },
+    {
+      "path": "QUARANTINE_ADJUDICATION_DECISION_GUIDE.md",
+      "size_bytes": 918,
+      "sha256": "cc573c43afbbcba1fac42a5c2667afa8da6024a0846d4f37f384518db5bfa98c"
+    },
+    {
+      "path": "QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "size_bytes": 622,
+      "sha256": "a37677019a681d5044ea223b047428490d7510ab04631d8af8c4d0d75aa1bbf5"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "size_bytes": 112339,
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "size_bytes": 3916,
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_ISSUE_CLASSIFICATION.csv",
+      "size_bytes": 34120,
+      "sha256": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EVIDENCE_TRACEABILITY.csv",
+      "size_bytes": 46165,
+      "sha256": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_IMPACT_ASSESSMENT.csv",
+      "size_bytes": 19884,
+      "sha256": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EXECUTION_RECOVERABILITY.csv",
+      "size_bytes": 14418,
+      "sha256": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79"
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}
