@@ -1,0 +1,2 @@
+reviewer_identifier,invitation_status,screening_status,eligibility_status,conflict_declaration_status,prior_exposure_status,attestation_status,package_version,package_sha256,package_handoff_timestamp_utc,submission_status,submission_path,submission_sha256,submission_timestamp_utc,withdrawal_status,decline_reason,notes
+NOT_ASSIGNED,NOT_SENT,NOT_STARTED,NOT_VERIFIED,NOT_STARTED,NOT_STARTED,NOT_STARTED,,,,NOT_STARTED,,,,,
