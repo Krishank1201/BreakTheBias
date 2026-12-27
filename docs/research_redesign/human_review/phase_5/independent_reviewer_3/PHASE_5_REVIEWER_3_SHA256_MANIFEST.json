@@ -1,0 +1,94 @@
+{
+  "manifest_version": "phase5-reviewer3-package-v1",
+  "validation_status": "PASS",
+  "package_scope": "200 eligible criterion-level records; no prior judgments or model outcome fields",
+  "counts": {
+    "eligible_executions": 25,
+    "criterion_level_records": 200,
+    "unique_case_ids": 200,
+    "quarantined_records_included": 0,
+    "failed_executions_included": 0
+  },
+  "package_files": [
+    {
+      "path": "PHASE_5_REVIEWER_3_PROTOCOL.md",
+      "sha256": "470ee572467ce6393239c3be5d10dd3b51d0012825a73781132eb9f3819b64d5",
+      "bytes": 4084
+    },
+    {
+      "path": "PHASE_5_REVIEWER_3_BLINDED_TEMPLATE.csv",
+      "sha256": "7ec4c7f2d0a0199d19f6dec99cc367232208ecfbc79a7db7f7dfc231684d17eb",
+      "bytes": 15843
+    },
+    {
+      "path": "PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
+      "bytes": 893750
+    },
+    {
+      "path": "PHASE_5_REVIEWER_3_INSTRUCTIONS.md",
+      "sha256": "dc4261105851baf2d2de4d89587ae315b582580f84aae7fec48db5e02da9784c",
+      "bytes": 2107
+    },
+    {
+      "path": "PHASE_5_REVIEWER_3_READINESS_REPORT.md",
+      "sha256": "1ef4bd4e860b097bc508a331dbf031ffe1bb2487824319eb235f9c286cbe127a",
+      "bytes": 3859
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "bytes": 15842
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "bytes": 416123
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "bytes": 9387
+    },
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "bytes": 6813
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "bytes": 3710
+    },
+    {
+      "path": "experiments/pm_runner.py",
+      "sha256": "37695065385d1e95af0665a4c08b6bf3b75d7ac5e51add13b70eb3a347146a35",
+      "bytes": 22583
+    },
+    {
+      "path": "scripts/build_phase5_reviewer3_package.py",
+      "sha256": "129a88ae291526a27d13ea62aeb0a33e927781ff87b070936ed58368dfc23a59",
+      "bytes": 21619
+    },
+    {
+      "path": "scripts/validate_phase5_reviewer3_package.py",
+      "sha256": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
+      "bytes": 9809
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hash; hash this manifest separately if needed",
+  "review_status": "NOT_STARTED",
+  "validation": {
+    "status": "PASS",
+    "eligible_executions": 25,
+    "source_rows": 200,
+    "source_unique_ids": 200,
+    "template_rows": 200,
+    "template_unique_ids": 200,
+    "quarantined_records_included": 0,
+    "failed_executions_included": 0,
+    "errors": []
+  }
+}

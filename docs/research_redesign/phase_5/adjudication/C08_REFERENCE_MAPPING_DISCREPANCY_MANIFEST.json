@@ -1,0 +1,124 @@
+{
+  "manifest_version": "phase5-c08-reference-mapping-investigation-v1",
+  "status": "PASS",
+  "finding": {
+    "correct_c08_added_wrong_criterion_mappings": [
+      {
+        "execution_id": "BTB-PM-R01-PM02-C08",
+        "criterion_id": "PM-C5",
+        "evidence_id": "C08-ADDED-E1",
+        "declared_target_criterion": "PM-C6",
+        "disposition_packet_issue_id": "QI-036"
+      },
+      {
+        "execution_id": "BTB-PM-R01-PM04-C08",
+        "criterion_id": "PM-C4",
+        "evidence_id": "C08-ADDED-E1",
+        "declared_target_criterion": "PM-C6",
+        "disposition_packet_issue_id": "QI-043"
+      }
+    ],
+    "older_report_claim": "PM02-C08/PM-C5 and PM06-C08/PM-C5",
+    "pm06_raw_pm_c5_references": [
+      "PM06-E1",
+      "PM06-E2",
+      "PM06-E3",
+      "PM06-E4"
+    ],
+    "downstream_packet_correction_required": false,
+    "adjudication_or_disposition_completed": false
+  },
+  "historical_commit": "04639e6",
+  "deliverables": [
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "bytes": 416123
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "bytes": 3710
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "bytes": 9387
+    },
+    {
+      "path": "experiments/pm_runner.py",
+      "sha256": "37695065385d1e95af0665a4c08b6bf3b75d7ac5e51add13b70eb3a347146a35",
+      "bytes": 22583
+    },
+    {
+      "path": "experiments/pm_validator.py",
+      "sha256": "82420625a8e33df64d926da2df0b84bcc778137b20612e013a96e3fe1d707ac5",
+      "bytes": 3871
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
+      "bytes": 34245
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_ANALYSIS_REPORT.md",
+      "sha256": "6652bc80c8cfb581f27b97fb96d8594bdfab0af010e6f21f22afe85e0f87adcd",
+      "bytes": 11658
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
+      "sha256": "4954e596d0e08c3e46db41e21120d86b9d20a5d2b76bcab01d4a721d3347ab40",
+      "bytes": 20013
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "bytes": 15842
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_WORKFLOW.md",
+      "sha256": "b3958d0a302b72371acdec4e8ae0343f71f9ec3267a7b888b57e68c43bacf31f",
+      "bytes": 2839
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_MANIFEST.json",
+      "sha256": "7c61ebdc281ffb26d650cff2067cdf11fca4d7d3ca42b8fcb795e704ee442120",
+      "bytes": 5079
+    }
+  ],
+  "validator_script": {
+    "path": "scripts/validate_phase5_c08_reference_mapping.py",
+    "sha256": "82f30a5cc050f09a3cfe88fcee30905360c32d41b521aeb4794e22b2ff7f8b18",
+    "bytes": 9299
+  },
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "validation_status": "PASS",
+  "validation": {
+    "status": "PASS",
+    "actual_c08_added_wrong_criterion_references": 2,
+    "quarantine_issue_rows": 101,
+    "quarantined_execution_ids": 34,
+    "eligible_criterion_ids": 200,
+    "quarantine_eligible_case_overlap": 0,
+    "eligible_200_overlap": 0,
+    "human_dispositions_completed": 0,
+    "errors": []
+  }
+}

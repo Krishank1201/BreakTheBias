@@ -1,0 +1,87 @@
+{
+  "package": "Phase 5 human adjudication handoff",
+  "status": "PASS",
+  "package_file_count": 8,
+  "package_files": [
+    {
+      "path": "ADJUDICATOR_INSTRUCTIONS.md",
+      "sha256": "fa03e4b22c40fb6491c6b171ecbc5237a1259659ec14c02dfaec93070862d7a9",
+      "bytes": 4723
+    },
+    {
+      "path": "C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881
+    },
+    {
+      "path": "PHASE_5_QUARANTINE_101_ROW_DISPOSITION_TEMPLATE.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339
+    },
+    {
+      "path": "PHASE_5_QUARANTINE_34_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916
+    },
+    {
+      "path": "PM03_C10_PMC6_BLANK_ADJUDICATION_FORM.csv",
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "bytes": 1226
+    },
+    {
+      "path": "PM03_C10_PMC6_EVIDENCE_PACKET.md",
+      "sha256": "887b1de91af68e37071cd5f2e1dbd19099338095d487f9c8a37160a304dcfce2",
+      "bytes": 5129
+    },
+    {
+      "path": "QUARANTINE_DISPOSITION_INSTRUCTIONS.md",
+      "sha256": "373debf2e585ed34da55af50ea670ebad7b283a7bab998d197509e7f140098e9",
+      "bytes": 2463
+    }
+  ],
+  "source_artifact_hashes": [
+    {
+      "path": "docs\\research_redesign\\phase_5\\adjudication\\PM03_C10_PMC6_ADJUDICATION_PACKET.md",
+      "sha256": "887b1de91af68e37071cd5f2e1dbd19099338095d487f9c8a37160a304dcfce2",
+      "bytes": 5129
+    },
+    {
+      "path": "docs\\research_redesign\\phase_5\\adjudication\\PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "bytes": 1226
+    },
+    {
+      "path": "docs\\research_redesign\\phase_5\\adjudication\\PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339
+    },
+    {
+      "path": "docs\\research_redesign\\phase_5\\adjudication\\PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916
+    },
+    {
+      "path": "docs\\research_redesign\\phase_5\\adjudication\\C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881
+    }
+  ],
+  "record_counts": {
+    "pending_adjudication_cases": 1,
+    "quarantine_reference_issues": 101,
+    "quarantined_executions": 34,
+    "eligible_200_overlap": 0
+  },
+  "blank_decision_validation": {
+    "adjudication_fields_blank": true,
+    "quarantine_issue_dispositions_blank": true,
+    "execution_dispositions_blank": true
+  },
+  "coverage_validation": {
+    "issue_ids": "QI-001 through QI-101",
+    "execution_ids": 34,
+    "issue_execution_set_matches_index": true
+  },
+  "errors": [],
+  "manifest_hash_note": "Manifest does not hash itself."
+}

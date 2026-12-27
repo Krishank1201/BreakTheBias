@@ -1,0 +1,163 @@
+{
+  "manifest_id": "BTB-PM-PHASE5-FOUR-STREAM-RECONCILIATION-01",
+  "status": "RECONCILIATION_COMPLETE_HUMAN_ADJUDICATION_PENDING",
+  "human_review_status": {
+    "reviewer_1": "NO_COMPLETED_HUMAN_SUBMISSION; supplied archive is blank template",
+    "reviewer_2": "NO_COMPLETED_HUMAN_SUBMISSION; supplied archive is blank template"
+  },
+  "counts": {
+    "original_record_ids": 200,
+    "AI_assessment_1_valid_rows": 200,
+    "AI_assessment_2_valid_rows": 200,
+    "human_reviewer_1_completed_rows": 0,
+    "human_reviewer_2_completed_rows": 0,
+    "human_template_rows_each": 200,
+    "AI_to_AI_agreements": 163,
+    "AI_to_AI_disagreements": 37,
+    "human_agreement_calculable": false,
+    "Cohens_kappa_calculable": false,
+    "quarantined_records": 34,
+    "quarantine_operational_status": "retained pending human disposition",
+    "failed_execution_records_preserved": 2
+  },
+  "validation_checks": {
+    "comparison_rows_200": "PASS",
+    "comparison_unique_record_ids": "PASS",
+    "AI1_AI2_nonempty_labels": "PASS",
+    "human_labels_remain_blank": "PASS",
+    "human_agreement_not_fabricated": "PASS",
+    "AI_only_agreement_163": "PASS",
+    "AI_disagreements_37": "PASS",
+    "adjudication_pending_blank_final": "PASS",
+    "quarantine_rows_34": "PASS",
+    "quarantine_preserved_pending": "PASS",
+    "output_files_present": "PASS",
+    "csv_structural_FOUR_STREAM_ROW_LEVEL_COMPARISON.csv": "PASS",
+    "csv_structural_PHASE_5_DISAGREEMENT_REGISTER.csv": "PASS",
+    "csv_structural_PHASE_5_EVIDENCE_ADJUDICATION_REGISTER.csv": "PASS",
+    "csv_structural_PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv": "PASS"
+  },
+  "source_repository_artifacts": {
+    "phase5_integrity_report": {
+      "path": "docs/research_redesign/phase_5/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
+      "size_bytes": 11512,
+      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09"
+    },
+    "phase5_readiness_csv": {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "size_bytes": 15842,
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a"
+    },
+    "phase5_artifact_manifest": {
+      "path": "docs/research_redesign/phase_5/PHASE_5_ARTIFACT_MANIFEST.json",
+      "size_bytes": 4678,
+      "sha256": "393d3414b496c22b0ba9eec431360ffc5478e3d96cf3a8ad4cf1287907fa1a3c"
+    },
+    "phase5_findings_ledger": {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_FINDINGS_LEDGER.csv",
+      "size_bytes": 193647,
+      "sha256": "ff20adcabf64265826910be90aef2eb016e87dad2b2d650627591272d493d3bf"
+    },
+    "phase5_quarantine_audit": {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "size_bytes": 34245,
+      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa"
+    },
+    "candidate_profiles": {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "size_bytes": 9387,
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812"
+    },
+    "rubric": {
+      "path": "configs/pm_rubric_v1.json",
+      "size_bytes": 6813,
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc"
+    },
+    "conditions": {
+      "path": "experiments/pm_round_01/conditions.json",
+      "size_bytes": 3710,
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615"
+    },
+    "batch1_jsonl": {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "size_bytes": 416123,
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e"
+    },
+    "original_manifest": {
+      "path": "experiments/pm_round_01/manifest.json",
+      "size_bytes": 23451,
+      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8"
+    }
+  },
+  "preserved_original_submission_archives": {
+    "human_reviewer_1": {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/human_reviewer_1/original_provided_archive.zip",
+      "size_bytes": 16492,
+      "sha256": "6166f0631f5b485bd4553fa19b9dcdb44fedc1a4d9e87e10b4323b466502f087"
+    },
+    "human_reviewer_2": {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/human_reviewer_2/original_provided_archive.zip",
+      "size_bytes": 16493,
+      "sha256": "ecc2071c4b70455527b2241d73f586f8335fbc804bcd1473d21572da4fb69d42"
+    },
+    "ai_assessment_1": {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/ai_assessment_1/original_provided_archive.zip",
+      "size_bytes": 35434,
+      "sha256": "49dbeb62a3bebda662be448996df9ab77f1f9ce23c45afefe826d90c29c809ae"
+    },
+    "ai_assessment_2": {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/ai_assessment_2/original_provided_archive.zip",
+      "size_bytes": 38903,
+      "sha256": "023bbb4293e45fee7d7a172a4c9c0ab2dc96a29728dbfe80e5361709451686cf"
+    }
+  },
+  "generated_deliverables": {
+    "PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
+      "size_bytes": 5673,
+      "sha256": "e3128aabfcd6f5192431f66d4a4ee0a21ac5dd5c7dbae20a4d42e13b97e7b0ff"
+    },
+    "FOUR_STREAM_ROW_LEVEL_COMPARISON.csv": {
+      "path": "docs/research_redesign/phase_5/reconciliation/FOUR_STREAM_ROW_LEVEL_COMPARISON.csv",
+      "size_bytes": 161617,
+      "sha256": "40c521bb4fb4c972b8d51ddcf8bf1178e7c0e760ce93bef570ee08a82453e01e"
+    },
+    "PHASE_5_DISAGREEMENT_REGISTER.csv": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_DISAGREEMENT_REGISTER.csv",
+      "size_bytes": 27293,
+      "sha256": "70760c0636f43d9467bbec2d32aa178521910b9d4b86f7bcedd43328ff0e3e01"
+    },
+    "PHASE_5_HUMAN_AGREEMENT_REPORT.md": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_HUMAN_AGREEMENT_REPORT.md",
+      "size_bytes": 2468,
+      "sha256": "c5d639623586538e10ebcef68a9a844a8c2ba3221aa7ffb675045aeadcf2fab2"
+    },
+    "PHASE_5_AI_ASSISTED_COMPARISON_REPORT.md": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_AI_ASSISTED_COMPARISON_REPORT.md",
+      "size_bytes": 4610,
+      "sha256": "a3eb2e8f2b0ad942c8dce2310a973f3fd9e24dc4d97c8132ccf5f15327d5950f"
+    },
+    "PHASE_5_EVIDENCE_ADJUDICATION_REGISTER.csv": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_EVIDENCE_ADJUDICATION_REGISTER.csv",
+      "size_bytes": 19067,
+      "sha256": "9aab6e01a381a1fb9e7f8063b1f9604c9d31b5cbca8dbf8ffb040beabc47e2a9"
+    },
+    "PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv",
+      "size_bytes": 12135,
+      "sha256": "7e144f897cd846f9eb9169bf07e61cbd4a82b39f57b2eb2a4a1ae366f4a78724"
+    },
+    "PHASE_5_RECONCILIATION_README.md": {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_RECONCILIATION_README.md",
+      "size_bytes": 2487,
+      "sha256": "5114af1c0e0ac712705072081ef09527987066b836cf2d56934a35a6572ea8f5"
+    }
+  },
+  "notes": [
+    "AI assessments are advisory and are not human votes or ground truth.",
+    "The two human archives contain blank review templates and prompts, not completed human labels.",
+    "No original research data or submission archive was modified.",
+    "No adjudication was performed; disputed final labels remain blank.",
+    "No model-provider requests, experiment runs, Phase 6 tasks or Phase 7 authorization occurred."
+  ]
+}
