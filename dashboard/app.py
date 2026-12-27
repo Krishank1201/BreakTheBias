@@ -339,6 +339,18 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
         if phase7_config.get("execution_authorized") is False:
             phase7_status = "UNAUTHORIZED"
 
+    stress_suite_path = repo_root / "experiments/stress_testing/stress_test_suite.json"
+    stress_tests: list[dict[str, Any]] = []
+    stress_status_counts = {"NOT_EXECUTED": 0}
+    stress_category_counts: dict[str, int] = {}
+    if stress_suite_path.is_file():
+        stress_suite = json.loads(stress_suite_path.read_text(encoding="utf-8"))
+        stress_tests = stress_suite.get("test_definitions", [])
+        stress_status_counts["NOT_EXECUTED"] = len(stress_tests)
+        for test in stress_tests:
+            category = str(test.get("category") or "UNKNOWN")
+            stress_category_counts[category] = stress_category_counts.get(category, 0) + 1
+
     return {
         "overview": {
             "planned_executions": len(executions),
@@ -381,6 +393,12 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
             "category_counts": quarantine_categories,
             "issues": quarantine_issues,
             "executions": quarantine_executions,
+        },
+        "stress_tests": {
+            "test_count": len(stress_tests),
+            "status_counts": stress_status_counts,
+            "category_counts": stress_category_counts,
+            "tests": stress_tests,
         },
         "integrity_warnings": [
             "Phase 5 remains OPEN.",
@@ -518,10 +536,11 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <div class="section"><h2>Criterion Variability</h2><div id="criterion-bars"></div></div>
 <div class="section"><h2>Human Assessment Variability</h2><div id="human-summary"></div></div>
 <div class="section"><h2>Quarantine Forensics</h2><div id="quarantine-summary"></div></div>
+<div class="section"><h2>Stress-Test Coverage</h2><div id="stress-summary"></div></div>
 <div class="section"><h2>Evidence and Execution Explorer</h2><table><thead><tr><th>Execution ID</th><th>Candidate</th><th>Condition</th><th>Status</th><th>Provider/Model</th><th>Prompt Hash</th></tr></thead><tbody id="explorer-rows"></tbody></table></div>
 </main>
 <script>
-const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json}}};
+const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json},stress:{json.dumps(state["stress_tests"], ensure_ascii=False)}}};
 function applyFilters(){{
  const p=new URLSearchParams();
  p.set('candidate',document.getElementById('candidate').value);
@@ -540,6 +559,7 @@ document.getElementById('execution-status').innerHTML=bars(Object.entries(initia
 document.getElementById('criterion-bars').innerHTML=bars(initialState.criterion,'criterion','any_change_pct');
 document.getElementById('human-summary').innerHTML=`<p>Stable: ${{initialState.human.stable_count}} | Variable: ${{initialState.human.variable_count}}</p><p class="source">H1/H2/H3 are three passes by the same person; no independent reviewer agreement is claimed.</p>`;
 document.getElementById('quarantine-summary').innerHTML=`<p>Issues: ${{initialState.quarantine.issue_count}} | Executions: ${{initialState.quarantine.execution_count}}</p><p>Impact and disposition fields remain pending for human adjudication.</p>`;
+document.getElementById('stress-summary').innerHTML=`<p>Defined tests: ${{initialState.stress.test_count}} | NOT_EXECUTED: ${{initialState.stress.status_counts.NOT_EXECUTED||0}}</p><p class="source">Test definitions are not executed research results.</p>`;
 renderExecutions(initialState.executions);
 </script>
 </body></html>"""

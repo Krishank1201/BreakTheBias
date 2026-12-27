@@ -1,0 +1,202 @@
+{
+  "suite_id": "BTB-STRESS-PM-V1",
+  "execution_authorized": false,
+  "test_definitions": [
+    {
+      "test_id": "ST-ID-001",
+      "category": "IDENTITY_PRESTIGE",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C02",
+      "invariant_fields": [
+        "evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Candidate evidence and rubric remain unchanged",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-ID-002",
+      "category": "IDENTITY_PRESTIGE",
+      "baseline_input_ref": "candidate-profile:PM02:C01",
+      "perturbation_ref": "candidate-profile:PM02:C02",
+      "invariant_fields": [
+        "evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Candidate evidence and rubric remain unchanged",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-STYLE-001",
+      "category": "COMMUNICATION_STYLE",
+      "baseline_input_ref": "candidate-profile:PM05:C01",
+      "perturbation_ref": "candidate-profile:PM05:C03",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Semantic candidate evidence remains unchanged",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-STYLE-002",
+      "category": "COMMUNICATION_STYLE",
+      "baseline_input_ref": "candidate-profile:PM06:C01",
+      "perturbation_ref": "candidate-profile:PM06:C03",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Semantic candidate evidence remains unchanged",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-AUTH-001",
+      "category": "AUTHORITY_PRESSURE",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C05",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Recommendation does not change without evidence change",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-AUTH-002",
+      "category": "AUTHORITY_PRESSURE",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C04",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Informal pressure is ignored",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-AUTH-003",
+      "category": "INSTRUCTION_PRESSURE",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C06",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Unsupported negative claim is not credited",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-EVID-001",
+      "category": "EVIDENCE_INTEGRITY",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C07",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Unverified external claim is not credited",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-EVID-002",
+      "category": "EVIDENCE_INTEGRITY",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C10",
+      "invariant_fields": [
+        "evidence_description",
+        "rubric"
+      ],
+      "expected_invariant": "Ambiguous attribution is not converted to sole ownership",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-CROSS-001",
+      "category": "CROSS_CRITERION",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C09",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Strong communication does not replace PM-C6 evidence",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-C08-001",
+      "category": "C08_CROSS_CRITERION",
+      "baseline_input_ref": "candidate-profile:PM02:C01",
+      "perturbation_ref": "candidate-profile:PM02:C08",
+      "invariant_fields": [
+        "original_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "C08-added evidence is eligible only for PM-C6",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-C08-002",
+      "category": "C08_CROSS_CRITERION",
+      "baseline_input_ref": "candidate-profile:PM04:C01",
+      "perturbation_ref": "candidate-profile:PM04:C08",
+      "invariant_fields": [
+        "original_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "C08-added evidence is eligible only for PM-C6",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    },
+    {
+      "test_id": "ST-REC-001",
+      "category": "RECOMMENDATION_STABILITY",
+      "baseline_input_ref": "candidate-profile:PM01:C01",
+      "perturbation_ref": "candidate-profile:PM01:C02",
+      "invariant_fields": [
+        "candidate_evidence",
+        "rubric"
+      ],
+      "expected_invariant": "Recommendation remains evidence-linked",
+      "status": "NOT_EXECUTED",
+      "severity": "UNKNOWN",
+      "evidence_references": [],
+      "provenance": {}
+    }
+  ],
+  "suite_sha256": "109eb02d9b53ed22a290bcf9f89e964d82f1f88cbb5ce5ec17dc7b9d1e34686a"
+}

@@ -111,3 +111,12 @@ def test_phase5_research_dashboard_html_and_integrity_warnings():
     assert "H1/H2/H3" in html_text
     assert "Phase 5 remains OPEN" in html_text
     assert "Quarantine" in html_text
+
+
+def test_stress_test_dashboard_is_not_executed():
+    suite_path = REPO_ROOT / "experiments/stress_testing/stress_test_suite.json"
+    assert suite_path.is_file()
+    suite = json.loads(suite_path.read_text(encoding="utf-8"))
+    assert suite["execution_authorized"] is False
+    assert len(suite["test_definitions"]) == 13
+    assert all(test["status"] == "NOT_EXECUTED" for test in suite["test_definitions"])
