@@ -86,6 +86,9 @@ def test_phase5_research_dashboard_loads_verified_counts():
     assert len(state["human"]["records"]) == 200
     assert state["human"]["variable_count"] == 56
     assert state["human"]["stable_count"] == 144
+    assert len(state["candidate_profiles"]) == 6
+    assert len(state["model_registry"]["models"]) == 2
+    assert state["provenance"]["execution_count"] == 66
 
 
 def test_phase5_research_dashboard_filters_and_search():
@@ -112,6 +115,19 @@ def test_phase5_research_dashboard_html_and_integrity_warnings():
     assert "Phase 5 remains OPEN" in html_text
     assert "Quarantine" in html_text
     assert "Cross-Model Comparison" in html_text
+    for section_id in (
+        "overview",
+        "candidate-evaluation",
+        "evidence-explorer",
+        "stress-testing",
+        "cross-model",
+        "orchestration",
+        "research-analytics",
+        "provenance",
+    ):
+        assert f'id="{section_id}"' in html_text
+    assert "NOT_EXECUTED" in html_text
+    assert "Execution authorized: false" in html_text
 
 
 def test_stress_test_dashboard_is_not_executed():

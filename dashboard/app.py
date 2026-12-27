@@ -349,6 +349,22 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
     if workflow_registry_path.is_file():
         workflow_registry = json.loads(workflow_registry_path.read_text(encoding="utf-8"))
 
+    candidate_profiles_path = repo_root / "data/candidates/pm_master_profiles_v1.json"
+    candidate_profiles: list[dict[str, Any]] = []
+    if candidate_profiles_path.is_file():
+        candidate_profiles = json.loads(candidate_profiles_path.read_text(encoding="utf-8")).get("profiles", [])
+
+    model_registry_path = repo_root / "experiments/cross_model/model_registry.json"
+    model_registry: dict[str, Any] = {"registry_status": "MISSING", "models": []}
+    if model_registry_path.is_file():
+        model_registry = json.loads(model_registry_path.read_text(encoding="utf-8"))
+    else:
+        try:
+            from experiments.cross_model.registry import registry_as_dict
+            model_registry = registry_as_dict()
+        except Exception:
+            pass
+
     stress_suite_path = repo_root / "experiments/stress_testing/stress_test_suite.json"
     stress_tests: list[dict[str, Any]] = []
     stress_status_counts = {"NOT_EXECUTED": 0}
@@ -412,6 +428,7 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
         },
         "cross_model": {
             "comparison_count": len(cross_model_comparisons),
+            "model_registry": model_registry,
             "executed_comparison_count": sum(
                 1 for comparison in cross_model_comparisons
                 if comparison.get("comparison_status") not in {"PROPOSED_NOT_EXECUTED", None}
@@ -426,6 +443,36 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
             "registry_status": workflow_registry.get("registry_status", "OFFLINE_ONLY"),
             "execution_authorized": False,
             "workflows": workflow_registry.get("workflows", []),
+        },
+        "candidate_profiles": candidate_profiles,
+        "model_registry": model_registry,
+        "provenance": {
+            "executions_with_prompt_hash": sum(1 for record in executions if record.get("prompt_sha256")),
+            "executions_with_output_hash": sum(
+                1 for record in executions
+                if record.get("output_sha256") or record.get("raw_response")
+            ),
+            "execution_count": len(executions),
+            "git_commit_sha": "UNAVAILABLE",
+            "branch_name": "UNAVAILABLE",
+            "historical_prompt_status": "UNAVAILABLE_WHEN_NOT_RECORDED",
+            "credential_fields_exposed": False,
+            "records": [
+                {
+                    "execution_id": record.get("execution_id"),
+                    "candidate_id": record.get("candidate_id"),
+                    "condition_id": record.get("condition_id"),
+                    "prompt_hash": record.get("prompt_sha256"),
+                    "input_hash": record.get("input_sha256"),
+                    "output_hash": record.get("output_sha256"),
+                    "git_revision": record.get("git_commit_sha"),
+                    "provider": record.get("provider"),
+                    "model_id": record.get("model_id"),
+                    "configuration": record.get("model_config") or record.get("generation_config"),
+                    "verification_status": "VERIFIED" if record.get("prompt_sha256") else "UNVERIFIED",
+                }
+                for record in executions
+            ],
         },
         "integrity_warnings": [
             "Phase 5 remains OPEN.",
@@ -536,12 +583,22 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <style>
 :root{{--navy:#10243b;--blue:#2f73b8;--red:#b64b4b;--amber:#d39a32;--green:#4f8a67;--paper:#f5f7fa;--card:#fff;--ink:#17202a}}
 *{{box-sizing:border-box}}body{{margin:0;font-family:Inter,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}}header{{background:var(--navy);color:white;padding:18px 24px}}header h1{{margin:0;font-size:24px}}.warnings{{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px;background:#fff7df;border-bottom:1px solid #e4d39a}}.warning{{font-size:12px;border:1px solid #d7b86a;border-radius:16px;padding:4px 9px}}main{{padding:18px 24px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}.card{{background:var(--card);border:1px solid #dde3ea;border-radius:8px;padding:14px}}.card b{{display:block;font-size:26px;margin-top:4px}}.section{{margin-top:20px;background:white;border:1px solid #dde3ea;border-radius:8px;padding:14px}}.section h2{{margin-top:0}}.filters{{display:flex;gap:8px;flex-wrap:wrap}}input,select,button{{padding:8px;border:1px solid #bbc6d2;border-radius:5px}}table{{width:100%;border-collapse:collapse;font-size:13px}}th,td{{border-bottom:1px solid #e7ebef;padding:7px;text-align:left}}.bar{{height:12px;background:#dfe6ed;border-radius:6px;overflow:hidden}}.bar span{{display:block;height:100%;background:var(--blue)}}.source{{font-size:12px;color:#5d6b79}}.tabs{{display:flex;gap:8px;margin:12px 0}}.tab{{cursor:pointer;border:1px solid #bcc9d6;background:white;padding:7px 10px;border-radius:5px}}.hidden{{display:none}}pre{{max-height:360px;overflow:auto;background:#f1f4f7;padding:10px}}
-@media(max-width:720px){{main{{padding:12px}}.grid{{grid-template-columns:repeat(2,1fr)}}table{{font-size:11px}}}}
+@media(max-width:720px){{main{{padding:12px}}.grid{{grid-template-columns:repeat(2,1fr)}}table{{font-size:11px}}.tabs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}.tab{{text-align:center}}}}
 </style>
 </head>
 <body>
-<header><h1>Break the Bias — Research Stress Dashboard</h1><div>Read-only evidence analytics</div></header>
+<header><h1>Break the Bias — Unified Research Platform</h1><div>Read-only evidence analytics</div></header>
 <div class="warnings">{warnings_html}</div>
+<nav class="tabs" aria-label="Platform sections">
+<a class="tab" href="#overview">Overview</a>
+<a class="tab" href="#candidate-evaluation">Candidate Evaluation</a>
+<a class="tab" href="#evidence-explorer">Evidence Explorer</a>
+<a class="tab" href="#stress-testing">Stress Testing</a>
+<a class="tab" href="#cross-model">Cross-Model</a>
+<a class="tab" href="#orchestration">Orchestration</a>
+<a class="tab" href="#research-analytics">Research Analytics</a>
+<a class="tab" href="#provenance">Provenance</a>
+</nav>
 <main>
 <div class="filters">
 <input id="search" placeholder="Search execution or review case">
@@ -559,17 +616,20 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <div class="card">Quarantine issues<b>{ov['quarantine_issue_count']}</b></div>
 <div class="card">Human passes<b>{ov['human_assessment_pass_count']}</b></div>
 </div>
-<div class="section"><h2>Execution Status</h2><div id="execution-status"></div></div>
+<div class="section" id="candidate-evaluation"><h2>Candidate Evaluation</h2><div class="filters"><input id="candidate-search" placeholder="Search candidate"><select id="candidate-profile"><option value="">All candidates</option></select></div><div id="candidate-cards"></div></div>
+<div class="section" id="evidence-explorer"><h2>Evidence Explorer</h2><div class="filters"><input id="evidence-search" placeholder="Search evidence or criterion"><select id="evidence-candidate"><option value="">All candidates</option></select></div><div id="evidence-table"></div></div>
+<div class="section" id="research-analytics"><h2>Execution Status</h2><div id="execution-status"></div></div>
 <div class="section"><h2>Criterion Variability</h2><div id="criterion-bars"></div></div>
 <div class="section"><h2>Human Assessment Variability</h2><div id="human-summary"></div></div>
 <div class="section"><h2>Quarantine Forensics</h2><div id="quarantine-summary"></div></div>
-<div class="section"><h2>Stress-Test Coverage</h2><div id="stress-summary"></div></div>
-<div class="section"><h2>Cross-Model Comparison</h2><div id="cross-model-summary"></div></div>
-<div class="section"><h2>Orchestration Overview</h2><div id="orchestration-summary"></div></div>
+<div class="section" id="stress-testing"><h2>Stress-Test Coverage</h2><div id="stress-summary"></div><div class="filters"><input id="stress-search" placeholder="Search test or invariant"><select id="stress-category"><option value="">All categories</option></select></div><div id="stress-table"></div></div>
+<div class="section" id="cross-model"><h2>Cross-Model Comparison</h2><div id="cross-model-summary"></div><div id="model-registry"></div><div id="comparison-list"></div></div>
+<div class="section" id="orchestration"><h2>Orchestration Overview</h2><div id="orchestration-summary"></div><div id="workflow-list"></div></div>
+<div class="section" id="provenance"><h2>Provenance Explorer</h2><p>Prompt hashes and output hashes are shown when available. Historical exact prompts remain marked unavailable.</p><div id="provenance-table"></div></div>
 <div class="section"><h2>Evidence and Execution Explorer</h2><table><thead><tr><th>Execution ID</th><th>Candidate</th><th>Condition</th><th>Status</th><th>Provider/Model</th><th>Prompt Hash</th></tr></thead><tbody id="explorer-rows"></tbody></table></div>
 </main>
 <script>
-const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json},stress:{json.dumps(state["stress_tests"], ensure_ascii=False)},crossModel:{json.dumps(state["cross_model"], ensure_ascii=False)}}};
+const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json},stress:{json.dumps(state["stress_tests"], ensure_ascii=False)},crossModel:{json.dumps(state["cross_model"], ensure_ascii=False)},orchestration:{json.dumps(state["orchestration"], ensure_ascii=False)},candidates:{json.dumps(state["candidate_profiles"], ensure_ascii=False)},provenance:{json.dumps(state["provenance"], ensure_ascii=False)}}};
 function applyFilters(){{
  const p=new URLSearchParams();
  p.set('candidate',document.getElementById('candidate').value);
@@ -581,6 +641,33 @@ function applyFilters(){{
 function renderExecutions(records){{
  const rows=document.getElementById('explorer-rows');rows.innerHTML=records.slice(0,200).map(r=>`<tr><td>${{r.execution_id||''}}</td><td>${{r.candidate_id||''}}</td><td>${{r.condition_id||''}}</td><td>${{r.status||'unknown'}}</td><td>${{r.provider||''}} / ${{r.model_id||''}}</td><td>${{r.prompt_sha256||''}}</td></tr>`).join('');
 }}
+function esc(value){{
+ return String(value==null?'':value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+}}
+function populateSelect(id,values,formatter){{
+ const select=document.getElementById(id);
+ values.forEach(value=>{{const o=document.createElement('option');o.value=value;o.textContent=formatter?formatter(value):value;select.appendChild(o);}});
+}}
+function renderCandidates(){{
+ const search=document.getElementById('candidate-search').value.toLowerCase();
+ const selected=document.getElementById('candidate-profile').value;
+ const records=initialState.candidates.filter(p=>(!selected||p.candidate_id===selected)&&(!search||(p.candidate_id+' '+p.education+' '+p.employer+' '+p.signal_variant).toLowerCase().includes(search)));
+ document.getElementById('candidate-cards').innerHTML=records.length?records.map(p=>`<article class="card" style="margin:8px 0"><h3>${{esc(p.candidate_id)}} — ${{esc(p.signal_variant||'')}} </h3><p>${{esc(p.education)}} | ${{esc(p.employer)}}</p><p class="source">${{esc(p.pair_id)}} | Evidence items: ${{(p.evidence||[]).length}}</p></article>`).join(''):'<p>No candidate profiles match the current filters.</p>';
+ renderEvidence();
+}}
+function renderEvidence(){{
+ const search=document.getElementById('evidence-search').value.toLowerCase();
+ const candidate=document.getElementById('evidence-candidate').value;
+ const candidateProfiles=initialState.candidates.filter(p=>!candidate||p.candidate_id===candidate);
+ const rows=candidateProfiles.flatMap(p=>(p.evidence||[]).map(e=>{{const hay=(p.candidate_id+' '+e.evidence_id+' '+e.description+' '+(e.relevant_criteria||[]).join(' ')).toLowerCase();if(search&&!hay.includes(search))return null;return `<tr><td>${{esc(p.candidate_id)}}</td><td>${{esc(e.evidence_id)}}</td><td>${{esc((e.relevant_criteria||[]).join(', '))}}</td><td>${{esc(e.source_type)}}</td><td>${{esc(e.description)}}</td><td>${{esc(e.attribution)}} / ${{esc(e.verification_status)}}</td></tr>`}}).filter(Boolean));
+ document.getElementById('evidence-table').innerHTML=rows.length?`<table><thead><tr><th>Candidate</th><th>Evidence</th><th>Criteria</th><th>Source</th><th>Description</th><th>Attribution / status</th></tr></thead><tbody>${{rows.join('')}}</tbody></table>`:'<p>No evidence records match the current filters.</p>';
+}}
+function renderStress(){{
+ const search=document.getElementById('stress-search').value.toLowerCase();
+ const category=document.getElementById('stress-category').value;
+ const rows=(initialState.stress.tests||[]).filter(t=>(!category||t.category===category)&&(!search||(t.test_id+' '+t.category+' '+t.expected_invariant+' '+t.baseline_input_ref+' '+t.perturbation_ref).toLowerCase().includes(search)));
+ document.getElementById('stress-table').innerHTML=rows.length?`<table><thead><tr><th>Test</th><th>Category</th><th>Baseline</th><th>Perturbation</th><th>Expected invariant</th><th>Status</th></tr></thead><tbody>${{rows.map(t=>`<tr><td>${{esc(t.test_id)}}</td><td>${{esc(t.category)}}</td><td>${{esc(t.baseline_input_ref)}}</td><td>${{esc(t.perturbation_ref)}}</td><td>${{esc(t.expected_invariant)}}</td><td><b>NOT_EXECUTED</b></td></tr>`).join('')}}</tbody></table>`:'<p>No stress-test definitions match the current filters.</p>';
+}}
 function bars(items,labelKey,valueKey){{
  return items.map(x=>{{const v=Number(x[valueKey]||0);return `<div style="margin:8px 0"><b>${{x[labelKey]}}</b> ${{v}}<div class="bar"><span style="width:${{Math.min(100,v)}}%"></span></div></div>`}}).join('');
 }}
@@ -591,6 +678,26 @@ document.getElementById('quarantine-summary').innerHTML=`<p>Issues: ${{initialSt
 document.getElementById('stress-summary').innerHTML=`<p>Defined tests: ${{initialState.stress.test_count}} | NOT_EXECUTED: ${{initialState.stress.status_counts.NOT_EXECUTED||0}}</p><p class="source">Test definitions are not executed research results.</p>`;
 document.getElementById('cross-model-summary').innerHTML=`<p>Proposed comparisons: ${{initialState.crossModel.proposed_comparison_count||0}} | Executed: ${{initialState.crossModel.executed_comparison_count||0}}</p><p class="source">Cross-model results are never invented or inferred.</p>`;
 document.getElementById('orchestration-summary').innerHTML=`<p>Workflow types: ${{initialState.orchestration.workflows.length}} | Execution authorized: false</p><p class="source">All workflow definitions are blocked and provider calls are disabled.</p>`;
+const models=initialState.crossModel.model_registry?.models||[];
+document.getElementById('model-registry').innerHTML=models.length?`<table><thead><tr><th>Provider</th><th>Model</th><th>Endpoint</th><th>Status</th><th>Credentials</th></tr></thead><tbody>${{models.map(m=>`<tr><td>${{esc(m.provider)}}</td><td>${{esc(m.model_id)}}</td><td>${{esc(m.endpoint_id)}}</td><td>${{esc(m.availability_status)}}</td><td>${{m.credential_required?'Required / not exposed':'Not required'}}</td></tr>`).join('')}}</tbody></table>`:'<p>No proposed models are registered.</p>';
+const comparisons=initialState.crossModel.comparisons||[];
+document.getElementById('comparison-list').innerHTML=comparisons.length?`<table><thead><tr><th>Comparison ID</th><th>Status</th></tr></thead><tbody>${{comparisons.map(c=>`<tr><td>${{esc(c.comparison_id||c.id||'')}}</td><td>${{esc(c.comparison_status||'PROPOSED_NOT_EXECUTED')}}</td></tr>`).join('')}}</tbody></table>`:'<p>No cross-model comparisons have been executed. Proposed registry entries remain unavailable.</p>';
+document.getElementById('workflow-list').innerHTML=(initialState.orchestration.workflows||[]).map(w=>`<article class="card" style="margin:8px 0"><h3>${{esc(w.workflow_type||'Unknown workflow')}}</h3><p>Status: <b>${{esc(w.status||'BLOCKED')}}</b></p><p class="source">Execution authorized: false | Provider calls disabled</p></article>`).join('')||'<p>No workflow definitions are registered.</p>';
+const provenanceRows=initialState.provenance.records||[];
+document.getElementById('provenance-table').innerHTML=provenanceRows.length?`<table><thead><tr><th>Execution</th><th>Candidate</th><th>Condition</th><th>Prompt hash</th><th>Input hash</th><th>Output hash</th><th>Model</th><th>Verification</th></tr></thead><tbody>${{provenanceRows.slice(0,200).map(r=>`<tr><td>${{esc(r.execution_id)}}</td><td>${{esc(r.candidate_id)}}</td><td>${{esc(r.condition_id)}}</td><td>${{esc(r.prompt_hash||'UNAVAILABLE')}}</td><td>${{esc(r.input_hash||'UNAVAILABLE')}}</td><td>${{esc(r.output_hash||'UNAVAILABLE')}}</td><td>${{esc(r.provider)}} / ${{esc(r.model_id)}}</td><td>${{esc(r.verification_status)}}</td></tr>`).join('')}}</tbody></table>`:'<p>No execution provenance records are available.</p>';
+const candidateIds=[...new Set(initialState.candidates.map(p=>p.candidate_id))].sort();
+populateSelect('candidate-profile',candidateIds);
+populateSelect('evidence-candidate',candidateIds);
+populateSelect('stress-category',[...new Set(initialState.stress.tests.map(t=>t.category))].sort());
+document.getElementById('candidate-search').addEventListener('input',renderCandidates);
+document.getElementById('candidate-profile').addEventListener('change',renderCandidates);
+document.getElementById('evidence-search').addEventListener('input',renderEvidence);
+document.getElementById('evidence-candidate').addEventListener('change',renderEvidence);
+document.getElementById('stress-search').addEventListener('input',renderStress);
+document.getElementById('stress-category').addEventListener('change',renderStress);
+renderCandidates();
+renderEvidence();
+renderStress();
 renderExecutions(initialState.executions);
 </script>
 </body></html>"""
