@@ -10,8 +10,11 @@ from dashboard.app import (
     export_executions_jsonl,
     export_metrics_json,
     export_summary_json,
+    filter_research_dashboard_state,
+    load_research_dashboard_state,
     load_experiment_state,
     render_html,
+    render_research_dashboard_html,
 )
 from experiments.baseline_runner import MockGeminiProvider, run_round_01
 
@@ -65,3 +68,46 @@ def test_dashboard_detects_duplicate_execution_records(tmp_path):
     (tmp_path / "executions.jsonl").write_text(json.dumps(dup_rec) + "\n" + json.dumps(dup_rec) + "\n", encoding="utf-8")
     snap = load_experiment_state(tmp_path)
     assert snap["duplicate_error"] is not None
+
+
+def test_phase5_research_dashboard_loads_verified_counts():
+    state = load_research_dashboard_state(REPO_ROOT)
+    ov = state["overview"]
+    assert ov["planned_executions"] == 66
+    assert ov["successful_executions"] == 64
+    assert ov["failed_executions"] == 2
+    assert ov["eligible_executions"] == 25
+    assert ov["eligible_criterion_records"] == 200
+    assert ov["quarantined_executions"] == 34
+    assert ov["quarantine_issue_count"] == 101
+    assert ov["phase5_status"] == "OPEN"
+    assert ov["phase6_status"] == "PREPARATION_ONLY"
+    assert ov["phase7_status"] == "UNAUTHORIZED"
+    assert len(state["human"]["records"]) == 200
+    assert state["human"]["variable_count"] == 56
+    assert state["human"]["stable_count"] == 144
+
+
+def test_phase5_research_dashboard_filters_and_search():
+    state = load_research_dashboard_state(REPO_ROOT)
+    filtered = filter_research_dashboard_state(
+        state,
+        candidate="PM01",
+        condition="C01",
+        search="BTB-PM-R01-PM01-C01",
+    )
+    assert all(row["candidate_id"] == "PM01" for row in filtered["human_records"])
+    assert all(row["condition_id"] == "C01" for row in filtered["human_records"])
+    assert all("BTB-PM-R01-PM01-C01" in row["review_case_id"] for row in filtered["human_records"])
+
+    criterion_filtered = filter_research_dashboard_state(state, criterion="PM-C4")
+    assert all(row["criterion_id"] == "PM-C4" for row in criterion_filtered["human_records"])
+
+
+def test_phase5_research_dashboard_html_and_integrity_warnings():
+    html_text = render_research_dashboard_html(REPO_ROOT)
+    assert "<html" in html_text.lower()
+    assert "200" in html_text
+    assert "H1/H2/H3" in html_text
+    assert "Phase 5 remains OPEN" in html_text
+    assert "Quarantine" in html_text

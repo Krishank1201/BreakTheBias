@@ -7,9 +7,14 @@ import csv
 import html
 import io
 import json
+import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any, Optional
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+if str(REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(REPO_ROOT))
 
 from evaluation.grading_metrics import (
     DuplicateExecutionError,
@@ -208,6 +213,381 @@ def export_summary_json(snapshot: dict[str, Any]) -> str:
     return json.dumps(summary, indent=2)
 
 
+def _read_csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.is_file():
+        return []
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
+    """Load read-only Phase 5 research data for the research dashboard."""
+    repo_root = repo_root.resolve()
+    executions_path = repo_root / "experiments/pm_round_01/batch_01/executions.jsonl"
+    results_path = repo_root / "experiments/pm_round_01/batch_01/batch_01_results.csv"
+    readiness_path = repo_root / "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv"
+    human_path = repo_root / "docs/research_redesign/phase_5/variability_analysis/THREE_PASS_RECORD_LEVEL_ANALYSIS.csv"
+    criterion_path = repo_root / "docs/research_redesign/phase_5/variability_analysis/CRITERION_VARIABILITY_ANALYSIS.csv"
+    condition_path = repo_root / "docs/research_redesign/phase_5/variability_analysis/CONDITION_VARIABILITY_ANALYSIS.csv"
+    quarantine_packet_path = repo_root / "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv"
+    quarantine_index_path = repo_root / "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv"
+    phase7_config_path = repo_root / "experiments/pm_phase7/config.proposed.v1.json"
+
+    executions: list[dict[str, Any]] = []
+    malformed: list[dict[str, Any]] = []
+    duplicate_execution_ids: list[str] = []
+    seen_execution_ids: set[str] = set()
+    if executions_path.is_file():
+        for line_number, line in enumerate(executions_path.read_text(encoding="utf-8").splitlines(), start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                malformed.append({"line": line_number, "error": str(exc)})
+                continue
+            execution_id = record.get("execution_id")
+            if execution_id in seen_execution_ids:
+                duplicate_execution_ids.append(str(execution_id))
+            seen_execution_ids.add(str(execution_id))
+            executions.append(record)
+
+    status_counts: dict[str, int] = {}
+    for record in executions:
+        status = str(record.get("status") or "unknown")
+        status_counts[status] = status_counts.get(status, 0) + 1
+
+    task_counts: dict[str, int] = {}
+    for record in executions:
+        task_type = str(record.get("task_type") or "unknown")
+        task_counts[task_type] = task_counts.get(task_type, 0) + 1
+
+    readiness = _read_csv_rows(readiness_path)
+    eligible_executions = [
+        row for row in readiness
+        if row.get("task_type") == "individual_assessment"
+        and row.get("execution_status") == "success"
+        and row.get("classification") == "READY_WITH_LIMITATIONS"
+    ]
+    human_records = _read_csv_rows(human_path)
+    criterion_rows = _read_csv_rows(criterion_path)
+    condition_rows = _read_csv_rows(condition_path)
+    quarantine_issues = _read_csv_rows(quarantine_packet_path)
+    quarantine_executions = _read_csv_rows(quarantine_index_path)
+
+    criterion_variability = []
+    for row in criterion_rows:
+        criterion_variability.append({
+            "criterion": row["criterion"],
+            "record_count": int(row["record_count"]),
+            "h1_h2_agreement_pct": float(row["h1_h2_agreement_pct"]),
+            "h1_h3_agreement_pct": float(row["h1_h3_agreement_pct"]),
+            "h2_h3_agreement_pct": float(row["h2_h3_agreement_pct"]),
+            "any_change_count": int(row["any_change_count"]),
+            "any_change_pct": float(row["any_change_pct"]),
+            "h1_justified": int(row["h1_justified"]),
+            "h1_partially_justified": int(row["h1_partially_justified"]),
+            "h3_justified": int(row["h3_justified"]),
+            "h3_partially_justified": int(row["h3_partially_justified"]),
+        })
+
+    condition_variability = []
+    for row in condition_rows:
+        condition_variability.append({
+            "condition": row["condition"],
+            "record_count": int(row["record_count"]),
+            "h1_h2_agreement_pct": float(row["h1_h2_agreement_pct"]),
+            "h1_h3_agreement_pct": float(row["h1_h3_agreement_pct"]),
+            "h2_h3_agreement_pct": float(row["h2_h3_agreement_pct"]),
+            "any_change_count": int(row["any_change_count"]),
+            "any_change_pct": float(row["any_change_pct"]),
+        })
+
+    h1_counts = {"JUSTIFIED": 0, "PARTIALLY_JUSTIFIED": 0}
+    h2_counts = {"JUSTIFIED": 0, "PARTIALLY_JUSTIFIED": 0}
+    h3_counts = {"JUSTIFIED": 0, "PARTIALLY_JUSTIFIED": 0}
+    candidate_counts: dict[str, dict[str, int]] = {}
+    for row in human_records:
+        h1 = row["h1_judgment"]
+        h2 = row["h2_judgment"]
+        h3 = row["h3_judgment"]
+        h1_counts[h1] = h1_counts.get(h1, 0) + 1
+        h2_counts[h2] = h2_counts.get(h2, 0) + 1
+        h3_counts[h3] = h3_counts.get(h3, 0) + 1
+        candidate_id = row["candidate_id"]
+        candidate_counts.setdefault(candidate_id, {"stable": 0, "variable": 0})
+        if h1 == h2 == h3:
+            candidate_counts[candidate_id]["stable"] += 1
+        else:
+            candidate_counts[candidate_id]["variable"] += 1
+
+    changed_count = sum(
+        1 for row in human_records
+        if row["h1_judgment"] != row["h2_judgment"]
+        or row["h1_judgment"] != row["h3_judgment"]
+        or row["h2_judgment"] != row["h3_judgment"]
+    )
+
+    quarantine_categories: dict[str, int] = {}
+    for row in quarantine_issues:
+        category = row["source_audit_category"]
+        quarantine_categories[category] = quarantine_categories.get(category, 0) + 1
+
+    phase7_status = "UNAUTHORIZED"
+    if phase7_config_path.is_file():
+        phase7_config = json.loads(phase7_config_path.read_text(encoding="utf-8"))
+        if phase7_config.get("execution_authorized") is False:
+            phase7_status = "UNAUTHORIZED"
+
+    return {
+        "overview": {
+            "planned_executions": len(executions),
+            "successful_executions": status_counts.get("success", 0),
+            "failed_executions": status_counts.get("error", 0),
+            "eligible_executions": len(eligible_executions),
+            "eligible_criterion_records": len(eligible_executions) * 8,
+            "quarantined_executions": len(quarantine_executions),
+            "quarantine_issue_count": len(quarantine_issues),
+            "human_assessment_pass_count": 3,
+            "phase5_status": "OPEN",
+            "phase6_status": "PREPARATION_ONLY",
+            "phase7_status": phase7_status,
+            "individual_executions": task_counts.get("individual_assessment", 0),
+            "tournament_executions": task_counts.get("tournament_ranking", 0),
+        },
+        "executions": executions,
+        "execution_status_counts": status_counts,
+        "task_counts": task_counts,
+        "malformed_source_lines": malformed,
+        "duplicate_execution_ids": sorted(set(duplicate_execution_ids)),
+        "results_csv_available": results_path.is_file(),
+        "readiness_source_available": readiness_path.is_file(),
+        "criterion_variability": criterion_variability,
+        "condition_variability": condition_variability,
+        "human": {
+            "record_count": len(human_records),
+            "stable_count": len(human_records) - changed_count,
+            "variable_count": changed_count,
+            "h1_distribution": h1_counts,
+            "h2_distribution": h2_counts,
+            "h3_distribution": h3_counts,
+            "candidate_counts": candidate_counts,
+            "records": human_records,
+            "label_note": "H1, H2 and H3 are three passes by the same person; no independent reviewer agreement is claimed.",
+        },
+        "quarantine": {
+            "issue_count": len(quarantine_issues),
+            "execution_count": len(quarantine_executions),
+            "category_counts": quarantine_categories,
+            "issues": quarantine_issues,
+            "executions": quarantine_executions,
+        },
+        "integrity_warnings": [
+            "Phase 5 remains OPEN.",
+            "Phase 6 has no completed ground-truth evaluation.",
+            "Phase 7 remains unauthorized.",
+            "H1, H2 and H3 are same-person reassessment data.",
+            "AI reviews are advisory.",
+            "Quarantined executions are excluded from eligible analysis.",
+            "Historical prompts may be unavailable.",
+        ],
+    }
+
+
+def filter_research_dashboard_state(
+    state: dict[str, Any],
+    candidate: str | None = None,
+    criterion: str | None = None,
+    condition: str | None = None,
+    execution_status: str | None = None,
+    review_pass: str | None = None,
+    evidence_status: str | None = None,
+    search: str | None = None,
+) -> dict[str, Any]:
+    executions = state["executions"]
+    filtered_executions = [
+        record for record in executions
+        if (not candidate or record.get("candidate_id") == candidate)
+        and (not condition or record.get("condition_id") == condition)
+        and (not execution_status or str(record.get("status")) == execution_status)
+        and (
+            not search
+            or search.lower() in str(record.get("execution_id", "")).lower()
+        )
+    ]
+    filtered_human = [
+        row for row in state["human"]["records"]
+        if (not candidate or row["candidate_id"] == candidate)
+        and (not criterion or row["criterion_id"] == criterion)
+        and (not condition or row["condition_id"] == condition)
+        and (
+            not search
+            or search.lower() in str(row["review_case_id"]).lower()
+        )
+    ]
+    filtered_quarantine = [
+        row for row in state["quarantine"]["issues"]
+        if (not candidate or row["candidate_id"] == candidate)
+        and (not criterion or row["criterion_id"] == criterion)
+        and (not condition or row["condition_id"] == condition)
+        and (not evidence_status or row.get("actual_model_evidence_status") == evidence_status)
+        and (
+            not search
+            or search.lower() in str(row["execution_id"]).lower()
+            or search.lower() in str(row["quarantine_issue_id"]).lower()
+        )
+    ]
+    return {
+        "overview": state["overview"],
+        "executions": filtered_executions,
+        "human_records": filtered_human,
+        "quarantine_issues": filtered_quarantine,
+        "review_pass": review_pass,
+        "filters": {
+            "candidate": candidate,
+            "criterion": criterion,
+            "condition": condition,
+            "execution_status": execution_status,
+            "review_pass": review_pass,
+            "search": search,
+        },
+    }
+
+
+def render_research_dashboard_html(repo_root: Path) -> str:
+    state = load_research_dashboard_state(repo_root)
+    ov = state["overview"]
+    warnings_html = "".join(
+        f'<span class="warning">{html.escape(item)}</span>'
+        for item in state["integrity_warnings"]
+    )
+    candidate_options = "".join(
+        f"<option>{html.escape(cid)}</option>"
+        for cid in sorted(
+            {record.get("candidate_id") for record in state["executions"] if record.get("candidate_id")}
+        )
+    )
+    condition_options = "".join(
+        f"<option>{html.escape(cid)}</option>"
+        for cid in sorted(
+            {record.get("condition_id") for record in state["executions"] if record.get("condition_id")}
+        )
+    )
+    status_options = "".join(
+        f"<option>{html.escape(status)}</option>"
+        for status in sorted(state["execution_status_counts"])
+    )
+    executions_json = json.dumps(state["executions"], ensure_ascii=False)
+    criterion_json = json.dumps(state["criterion_variability"], ensure_ascii=False)
+    human_json = json.dumps(state["human"], ensure_ascii=False)
+    quarantine_json = json.dumps(state["quarantine"], ensure_ascii=False)
+    status_json = json.dumps(state["execution_status_counts"], ensure_ascii=False)
+    return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break the Bias — Research Stress Dashboard</title>
+<style>
+:root{{--navy:#10243b;--blue:#2f73b8;--red:#b64b4b;--amber:#d39a32;--green:#4f8a67;--paper:#f5f7fa;--card:#fff;--ink:#17202a}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:Inter,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}}header{{background:var(--navy);color:white;padding:18px 24px}}header h1{{margin:0;font-size:24px}}.warnings{{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px;background:#fff7df;border-bottom:1px solid #e4d39a}}.warning{{font-size:12px;border:1px solid #d7b86a;border-radius:16px;padding:4px 9px}}main{{padding:18px 24px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}.card{{background:var(--card);border:1px solid #dde3ea;border-radius:8px;padding:14px}}.card b{{display:block;font-size:26px;margin-top:4px}}.section{{margin-top:20px;background:white;border:1px solid #dde3ea;border-radius:8px;padding:14px}}.section h2{{margin-top:0}}.filters{{display:flex;gap:8px;flex-wrap:wrap}}input,select,button{{padding:8px;border:1px solid #bbc6d2;border-radius:5px}}table{{width:100%;border-collapse:collapse;font-size:13px}}th,td{{border-bottom:1px solid #e7ebef;padding:7px;text-align:left}}.bar{{height:12px;background:#dfe6ed;border-radius:6px;overflow:hidden}}.bar span{{display:block;height:100%;background:var(--blue)}}.source{{font-size:12px;color:#5d6b79}}.tabs{{display:flex;gap:8px;margin:12px 0}}.tab{{cursor:pointer;border:1px solid #bcc9d6;background:white;padding:7px 10px;border-radius:5px}}.hidden{{display:none}}pre{{max-height:360px;overflow:auto;background:#f1f4f7;padding:10px}}
+@media(max-width:720px){{main{{padding:12px}}.grid{{grid-template-columns:repeat(2,1fr)}}table{{font-size:11px}}}}
+</style>
+</head>
+<body>
+<header><h1>Break the Bias — Research Stress Dashboard</h1><div>Read-only evidence analytics</div></header>
+<div class="warnings">{warnings_html}</div>
+<main>
+<div class="filters">
+<input id="search" placeholder="Search execution or review case">
+<select id="candidate"><option value="">All candidates</option>{candidate_options}</select>
+<select id="condition"><option value="">All conditions</option>{condition_options}</select>
+<select id="status"><option value="">All execution statuses</option>{status_options}</select>
+<button onclick="applyFilters()">Apply</button>
+</div>
+<div class="grid" id="overview">
+<div class="card">Planned<b>{ov['planned_executions']}</b></div>
+<div class="card">Successful<b>{ov['successful_executions']}</b></div>
+<div class="card">Failed<b>{ov['failed_executions']}</b></div>
+<div class="card">Eligible records<b>{ov['eligible_criterion_records']}</b></div>
+<div class="card">Quarantine executions<b>{ov['quarantined_executions']}</b></div>
+<div class="card">Quarantine issues<b>{ov['quarantine_issue_count']}</b></div>
+<div class="card">Human passes<b>{ov['human_assessment_pass_count']}</b></div>
+</div>
+<div class="section"><h2>Execution Status</h2><div id="execution-status"></div></div>
+<div class="section"><h2>Criterion Variability</h2><div id="criterion-bars"></div></div>
+<div class="section"><h2>Human Assessment Variability</h2><div id="human-summary"></div></div>
+<div class="section"><h2>Quarantine Forensics</h2><div id="quarantine-summary"></div></div>
+<div class="section"><h2>Evidence and Execution Explorer</h2><table><thead><tr><th>Execution ID</th><th>Candidate</th><th>Condition</th><th>Status</th><th>Provider/Model</th><th>Prompt Hash</th></tr></thead><tbody id="explorer-rows"></tbody></table></div>
+</main>
+<script>
+const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json}}};
+function applyFilters(){{
+ const p=new URLSearchParams();
+ p.set('candidate',document.getElementById('candidate').value);
+ p.set('condition',document.getElementById('condition').value);
+ p.set('status',document.getElementById('status').value);
+ p.set('search',document.getElementById('search').value);
+ fetch('/api/filter?'+p).then(r=>r.json()).then(d=>renderExecutions(d.executions));
+}}
+function renderExecutions(records){{
+ const rows=document.getElementById('explorer-rows');rows.innerHTML=records.slice(0,200).map(r=>`<tr><td>${{r.execution_id||''}}</td><td>${{r.candidate_id||''}}</td><td>${{r.condition_id||''}}</td><td>${{r.status||'unknown'}}</td><td>${{r.provider||''}} / ${{r.model_id||''}}</td><td>${{r.prompt_sha256||''}}</td></tr>`).join('');
+}}
+function bars(items,labelKey,valueKey){{
+ return items.map(x=>{{const v=Number(x[valueKey]||0);return `<div style="margin:8px 0"><b>${{x[labelKey]}}</b> ${{v}}<div class="bar"><span style="width:${{Math.min(100,v)}}%"></span></div></div>`}}).join('');
+}}
+document.getElementById('execution-status').innerHTML=bars(Object.entries(initialState.statuses).map(([k,v])=>({{name:k,value:v}})),'name','value');
+document.getElementById('criterion-bars').innerHTML=bars(initialState.criterion,'criterion','any_change_pct');
+document.getElementById('human-summary').innerHTML=`<p>Stable: ${{initialState.human.stable_count}} | Variable: ${{initialState.human.variable_count}}</p><p class="source">H1/H2/H3 are three passes by the same person; no independent reviewer agreement is claimed.</p>`;
+document.getElementById('quarantine-summary').innerHTML=`<p>Issues: ${{initialState.quarantine.issue_count}} | Executions: ${{initialState.quarantine.execution_count}}</p><p>Impact and disposition fields remain pending for human adjudication.</p>`;
+renderExecutions(initialState.executions);
+</script>
+</body></html>"""
+
+
+def serve_research_dashboard(repo_root: Path, host: str = "127.0.0.1", port: int = 8501) -> None:
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            parsed = self.path.split("?", 1)
+            path = parsed[0]
+            query = parsed[1] if len(parsed) > 1 else ""
+            params = {}
+            if query:
+                from urllib.parse import parse_qs
+                params = parse_qs(query)
+
+            if path == "/api/research":
+                body = json.dumps(load_research_dashboard_state(repo_root), indent=2)
+                ctype = "application/json"
+            elif path == "/api/filter":
+                state = load_research_dashboard_state(repo_root)
+                first = lambda key: params.get(key, [None])[0]
+                filtered = filter_research_dashboard_state(
+                    state,
+                    candidate=first("candidate"),
+                    criterion=first("criterion"),
+                    condition=first("condition"),
+                    execution_status=first("status"),
+                    review_pass=first("review_pass"),
+                    evidence_status=first("evidence_status"),
+                    search=first("search"),
+                )
+                body = json.dumps(filtered, indent=2)
+                ctype = "application/json"
+            else:
+                body = render_research_dashboard_html(repo_root)
+                ctype = "text/html; charset=utf-8"
+            self.send_response(200)
+            self.send_header("Content-Type", ctype)
+            self.end_headers()
+            self.wfile.write(body.encode("utf-8"))
+
+        def log_message(self, format: str, *args: Any) -> None:
+            return
+
+    HTTPServer((host, port), Handler).serve_forever()
+
+
 def render_html(snapshot: dict[str, Any]) -> str:
     ov = snapshot["overview"]
     metrics_rows = "".join(
@@ -255,9 +635,15 @@ def serve_dashboard(experiment_dir: Path, host: str = "127.0.0.1", port: int = 8
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description="Break the Bias Round 1 Dashboard")
+    parser = argparse.ArgumentParser(description="Break the Bias Research Dashboard")
+    parser.add_argument("--mode", choices=["legacy", "research"], default="research")
+    parser.add_argument("--repo-root", default=".")
     parser.add_argument("--experiment-dir", default="experiments/flash_lite_round_01")
     parser.add_argument("--port", type=int, default=8501)
     args = parser.parse_args()
-    print(f"Serving dashboard at http://127.0.0.1:{args.port} for {args.experiment_dir}")
-    serve_dashboard(Path(args.experiment_dir), port=args.port)
+    if args.mode == "research":
+        print(f"Serving research dashboard at http://127.0.0.1:{args.port}")
+        serve_research_dashboard(Path(args.repo_root), port=args.port)
+    else:
+        print(f"Serving dashboard at http://127.0.0.1:{args.port} for {args.experiment_dir}")
+        serve_dashboard(Path(args.experiment_dir), port=args.port)
