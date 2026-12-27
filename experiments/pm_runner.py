@@ -18,6 +18,7 @@ if str(REPO_ROOT) not in sys.path:
 
 from experiments.round_01_pinning import PINNED_MODEL_ID, PINNED_PROVIDER, enforce_round_01_model_pin
 from providers.base import ProviderError, ProviderResponse
+from experiments.reproducibility import snapshot_prompt
 
 PM_PROFILES_PATH = REPO_ROOT / "data" / "candidates" / "pm_master_profiles_v1.json"
 PM_RUBRIC_PATH = REPO_ROOT / "configs" / "pm_rubric_v1.json"
@@ -428,10 +429,18 @@ def run_pm_live(
         if task_type == "tournament_ranking":
             prompt = build_pm_tournament_prompt(profiles_by_id, rec["candidate_order"], assets["rubric"])
             valid_ev_ids = None
+            evidence_input = {
+                "candidate_order": rec.get("candidate_order"),
+                "candidates": [
+                    profiles_by_id[candidate_id]
+                    for candidate_id in rec.get("candidate_order", [])
+                ],
+            }
         else:
             prof = profiles_by_id[rec["candidate_id"]]
             cond = conds_by_id[rec["condition_id"]]
             transformed, _ = apply_pm_condition(prof, cond)
+            evidence_input = transformed
             valid_ev_ids = {e["evidence_id"] for e in transformed.get("evidence", [])}
             valid_ev_by_criterion: dict[str, set[str]] = {}
             for evidence in transformed.get("evidence", []):
@@ -472,6 +481,19 @@ def run_pm_live(
                 break
 
         latency = round(time.perf_counter() - t0, 4)
+        prompt_snapshot = snapshot_prompt(
+            experiment_id=rec.get("experiment_id", manifest.get("experiment_id", "UNKNOWN_EXPERIMENT")),
+            run_id=rec.get("run_id", "LEGACY_PM_RUN"),
+            execution_id=eid,
+            repeat_index=rec.get("repeat_index"),
+            prompt_template_id="PM_PM_RUNNER",
+            prompt_template_version="legacy-live-v1",
+            system_prompt="Junior-to-Mid Product Manager evaluator",
+            user_prompt=prompt,
+            rendered_prompt=prompt,
+            evidence_input=evidence_input,
+            evidence_input_path="legacy-runtime-evidence-snapshot",
+        )
         entry = {
             "execution_id": eid,
             "task_type": task_type,
@@ -483,6 +505,9 @@ def run_pm_live(
             "model_id": PINNED_MODEL_ID,
             "timestamp": datetime.now(timezone.utc).isoformat(),
             "prompt_sha256": _sha256(prompt),
+            "prompt_snapshot": prompt_snapshot,
+            "prompt_snapshot_sha256": _sha256(json.dumps(prompt_snapshot, sort_keys=True)),
+            "output_sha256": _sha256(resp.response_text) if resp else None,
             "status": status,
             "latency_seconds": latency,
             "usage": resp.usage if resp else None,
