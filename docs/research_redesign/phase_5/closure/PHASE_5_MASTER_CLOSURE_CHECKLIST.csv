@@ -1,0 +1,5 @@
+check_id,description,priority,responsible_role,required_action,dependency,evidence_required,status,approval_field,completion_date
+P5-CL-001,Complete genuinely independent 200-record human review,CRITICAL,Research lead / Independent Reviewer 4,Onboard reviewer; collect attestations; freeze and validate 200-row submission,Reviewer4 package,Frozen submission; independence/conflict attestation; validator result,PENDING,,
+P5-CL-002,Adjudicate PM03-C10/PM-C6,CRITICAL,Authorized adjudicator,Complete the blank source-grounded adjudication form,P5-CL-001 recommended but not forced,Signed adjudication; rationale; evidence; date; attestation,PENDING,,
+P5-CL-003,Dispose of 101 quarantine issue rows across 34 executions,CRITICAL,Research lead / authorized adjudicator,Complete issue and execution disposition fields,Quarantine forensic package,Validated disposition register; approval references; recovery conditions,PENDING,,
+P5-CL-004,Obtain accountable research-lead Phase 5 acceptance,CRITICAL,Accountable research lead,Review evidence/limitations and sign acceptance form,P5-CL-001; P5-CL-002; P5-CL-003,"Acceptance decision, date, scope and approval reference",PENDING,,

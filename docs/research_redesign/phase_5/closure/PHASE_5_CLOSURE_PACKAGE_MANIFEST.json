@@ -1,0 +1,94 @@
+{
+  "manifest_type": "PHASE_5_CLOSURE_PACKAGE",
+  "status": "PREPARATION_ONLY",
+  "phase5_status": "OPEN",
+  "execution_authorized": false,
+  "counts": {
+    "issue_ids": 101,
+    "execution_ids": 34,
+    "closure_blockers": 4
+  },
+  "deliverables": [
+    {
+      "path": "PHASE_5_CLOSURE_DASHBOARD.md",
+      "size_bytes": 2184,
+      "sha256": "8ffc0d373e2b7d357817435878b888c4ced4c6a973c1d8bdce85b9d93480eb54"
+    },
+    {
+      "path": "PHASE_5_MINIMUM_CLOSURE_REQUIREMENTS.md",
+      "size_bytes": 1702,
+      "sha256": "33a95ee5b2f5c9e8cb1d3f0d850c7a571407758995d6b481ef44e3cc8626996d"
+    },
+    {
+      "path": "PM03_C10_PMC6_FINAL_DECISION_BRIEF.md",
+      "size_bytes": 1952,
+      "sha256": "eb1ce205aed9b01ddb5da24cf916455b0e99e04f2750d645b0c19f63112ac6d6"
+    },
+    {
+      "path": "PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv",
+      "size_bytes": 6006,
+      "sha256": "653fc1ba456fad1d330f9a4aaa8494714ed64f88287da4d1037edc7d857d7f15"
+    },
+    {
+      "path": "PHASE_5_RESEARCH_LEAD_ACCEPTANCE_FORM.md",
+      "size_bytes": 1273,
+      "sha256": "237bc533abb0a399c79a67f236c07c7c0f36850970da1d3f5f43e40c58724d0f"
+    },
+    {
+      "path": "PHASE_5_MASTER_CLOSURE_CHECKLIST.csv",
+      "size_bytes": 1174,
+      "sha256": "22c4eae5e705aa38719e54a9f627a927deec00da3fdb746acf06e133b8a93e99"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "size_bytes": 6449,
+      "sha256": "e5ed00f1864afb4af1a22fe2f800ec6272e5d6c0f9ffc59f067f8e06ff2ab2b2"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+      "size_bytes": 1226,
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PM03_C10_PMC6_ADJUDICATION_PACKET.md",
+      "size_bytes": 5129,
+      "sha256": "887b1de91af68e37071cd5f2e1dbd19099338095d487f9c8a37160a304dcfce2"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json",
+      "size_bytes": 4011,
+      "sha256": "8f2b3b351527a7feb236ce888a801162c94fe9ed224896bfc44b01dc16831cf2"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+      "size_bytes": 9995,
+      "sha256": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "size_bytes": 3741,
+      "sha256": "10d5e58e5335f1fdc4c75af063f00232134dee97b20146324beb2c9696993bcf"
+    },
+    {
+      "path": "docs/research_redesign/governance/MASTER_APPROVAL_REGISTER.csv",
+      "size_bytes": 5150,
+      "sha256": "9a1efe33c58459c25322a7063f636e3bcc9a9b66f924e4838f3e92e2a2e8c95c"
+    }
+  ],
+  "human_decisions_completed": 0,
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "validation_status": "PASS_PREPARATION_ONLY",
+  "validation": {
+    "status": "PASS_PREPARATION_ONLY",
+    "issue_ids_represented": 101,
+    "execution_ids_represented": 34,
+    "duplicate_issue_ids": 0,
+    "closure_blockers_represented": 4,
+    "human_decisions_completed": 0,
+    "phase5_status": "OPEN",
+    "execution_authorized": false,
+    "errors": []
+  }
+}

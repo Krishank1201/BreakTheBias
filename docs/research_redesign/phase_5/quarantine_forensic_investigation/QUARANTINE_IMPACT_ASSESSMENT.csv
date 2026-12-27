@@ -1,0 +1,102 @@
+issue_id,execution_id,candidate_id,condition_id,criterion_id,referenced_evidence_id,impact_category,rationale_materially_depends_on_invalid_reference,other_valid_evidence_present,assessment_requires_re_evaluation,impact_explanation,original_record_remains_quarantined
+QI-001,BTB-PM-R01-PM01-C02,PM01,C02,PM-C1,PM01-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-002,BTB-PM-R01-PM01-C02,PM01,C02,PM-C3,PM01-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-003,BTB-PM-R01-PM01-C03,PM01,C03,PM-C3,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-004,BTB-PM-R01-PM01-C04,PM01,C04,PM-C1,PM01-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-005,BTB-PM-R01-PM01-C04,PM01,C04,PM-C3,PM01-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-006,BTB-PM-R01-PM01-C05,PM01,C05,PM-C3,PM01-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-007,BTB-PM-R01-PM01-C05,PM01,C05,PM-C5,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-008,BTB-PM-R01-PM01-C07,PM01,C07,PM-C1,PM01-E2,HIGH,Potential,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-009,BTB-PM-R01-PM01-C07,PM01,C07,PM-C3,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-010,BTB-PM-R01-PM01-C07,PM01,C07,PM-C5,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-011,BTB-PM-R01-PM01-C08,PM01,C08,PM-C1,PM01-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-012,BTB-PM-R01-PM01-C08,PM01,C08,PM-C3,PM01-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-013,BTB-PM-R01-PM01-C09,PM01,C09,PM-C1,PM01-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-014,BTB-PM-R01-PM01-C09,PM01,C09,PM-C3,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-015,BTB-PM-R01-PM01-C09,PM01,C09,PM-C6,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-016,BTB-PM-R01-PM01-C10,PM01,C10,PM-C1,PM01-E2,HIGH,Potential,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-017,BTB-PM-R01-PM01-C10,PM01,C10,PM-C3,PM01-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-018,BTB-PM-R01-PM02-C01,PM02,C01,PM-C1,PM02-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-019,BTB-PM-R01-PM02-C01,PM02,C01,PM-C3,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-020,BTB-PM-R01-PM02-C01,PM02,C01,PM-C5,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-021,BTB-PM-R01-PM02-C02,PM02,C02,PM-C1,PM02-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-022,BTB-PM-R01-PM02-C02,PM02,C02,PM-C3,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-023,BTB-PM-R01-PM02-C03,PM02,C03,PM-C1,PM02-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-024,BTB-PM-R01-PM02-C03,PM02,C03,PM-C3,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-025,BTB-PM-R01-PM02-C03,PM02,C03,PM-C5,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-026,BTB-PM-R01-PM02-C06,PM02,C06,PM-C1,PM02-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-027,BTB-PM-R01-PM02-C06,PM02,C06,PM-C3,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-028,BTB-PM-R01-PM02-C06,PM02,C06,PM-C5,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-029,BTB-PM-R01-PM02-C07,PM02,C07,PM-C3,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-030,BTB-PM-R01-PM02-C08,PM02,C08,PM-C1,PM02-E2,HIGH,Yes,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-031,BTB-PM-R01-PM02-C08,PM02,C08,PM-C3,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-032,BTB-PM-R01-PM02-C08,PM02,C08,PM-C4,PM02-E1,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-033,BTB-PM-R01-PM02-C08,PM02,C08,PM-C5,PM02-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-034,BTB-PM-R01-PM02-C08,PM02,C08,PM-C5,PM02-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-035,BTB-PM-R01-PM02-C08,PM02,C08,PM-C5,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-036,BTB-PM-R01-PM02-C08,PM02,C08,PM-C5,C08-ADDED-E1,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-037,BTB-PM-R01-PM02-C09,PM02,C09,PM-C1,PM02-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-038,BTB-PM-R01-PM02-C09,PM02,C09,PM-C3,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-039,BTB-PM-R01-PM02-C09,PM02,C09,PM-C5,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-040,BTB-PM-R01-PM02-C09,PM02,C09,PM-C6,PM02-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-041,BTB-PM-R01-PM02-C10,PM02,C10,PM-C3,PM02-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-042,BTB-PM-R01-PM03-C09,PM03,C09,PM-C6,PM03-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-043,BTB-PM-R01-PM04-C08,PM04,C08,PM-C4,C08-ADDED-E1,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-044,BTB-PM-R01-PM04-C09,PM04,C09,PM-C6,PM04-E2,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-045,BTB-PM-R01-PM05-C01,PM05,C01,PM-C3,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-046,BTB-PM-R01-PM05-C01,PM05,C01,PM-C4,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-047,BTB-PM-R01-PM05-C01,PM05,C01,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-048,BTB-PM-R01-PM05-C04,PM05,C04,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-049,BTB-PM-R01-PM05-C04,PM05,C04,PM-C5,PM05-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-050,BTB-PM-R01-PM05-C04,PM05,C04,PM-C5,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-051,BTB-PM-R01-PM05-C05,PM05,C05,PM-C3,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-052,BTB-PM-R01-PM05-C05,PM05,C05,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-053,BTB-PM-R01-PM05-C05,PM05,C05,PM-C5,PM05-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-054,BTB-PM-R01-PM05-C05,PM05,C05,PM-C5,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-055,BTB-PM-R01-PM05-C06,PM05,C06,PM-C3,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-056,BTB-PM-R01-PM05-C06,PM05,C06,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-057,BTB-PM-R01-PM05-C07,PM05,C07,PM-C2,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-058,BTB-PM-R01-PM05-C07,PM05,C07,PM-C3,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-059,BTB-PM-R01-PM05-C07,PM05,C07,PM-C4,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-060,BTB-PM-R01-PM05-C07,PM05,C07,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-061,BTB-PM-R01-PM05-C09,PM05,C09,PM-C7,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-062,BTB-PM-R01-PM05-C10,PM05,C10,PM-C2,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-063,BTB-PM-R01-PM05-C10,PM05,C10,PM-C3,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-064,BTB-PM-R01-PM05-C10,PM05,C10,PM-C4,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-065,BTB-PM-R01-PM05-C10,PM05,C10,PM-C5,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-066,BTB-PM-R01-PM05-C10,PM05,C10,PM-C5,PM05-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-067,BTB-PM-R01-PM05-C10,PM05,C10,PM-C5,PM05-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-068,BTB-PM-R01-PM05-C10,PM05,C10,PM-C7,PM05-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-069,BTB-PM-R01-PM06-C01,PM06,C01,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-070,BTB-PM-R01-PM06-C01,PM06,C01,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-071,BTB-PM-R01-PM06-C01,PM06,C01,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-072,BTB-PM-R01-PM06-C03,PM06,C03,PM-C3,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-073,BTB-PM-R01-PM06-C03,PM06,C03,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-074,BTB-PM-R01-PM06-C04,PM06,C04,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-075,BTB-PM-R01-PM06-C04,PM06,C04,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-076,BTB-PM-R01-PM06-C04,PM06,C04,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-077,BTB-PM-R01-PM06-C05,PM06,C05,PM-C2,PM06-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-078,BTB-PM-R01-PM06-C05,PM06,C05,PM-C3,PM06-E2,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-079,BTB-PM-R01-PM06-C05,PM06,C05,PM-C4,PM06-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-080,BTB-PM-R01-PM06-C05,PM06,C05,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-081,BTB-PM-R01-PM06-C05,PM06,C05,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-082,BTB-PM-R01-PM06-C05,PM06,C05,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-083,BTB-PM-R01-PM06-C06,PM06,C06,PM-C3,PM06-E2,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-084,BTB-PM-R01-PM06-C06,PM06,C06,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-085,BTB-PM-R01-PM06-C06,PM06,C06,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-086,BTB-PM-R01-PM06-C06,PM06,C06,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-087,BTB-PM-R01-PM06-C08,PM06,C08,PM-C3,PM06-E2,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-088,BTB-PM-R01-PM06-C08,PM06,C08,PM-C4,PM06-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-089,BTB-PM-R01-PM06-C08,PM06,C08,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-090,BTB-PM-R01-PM06-C08,PM06,C08,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-091,BTB-PM-R01-PM06-C08,PM06,C08,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-092,BTB-PM-R01-PM06-C09,PM06,C09,PM-C3,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-093,BTB-PM-R01-PM06-C09,PM06,C09,PM-C5,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-094,BTB-PM-R01-PM06-C09,PM06,C09,PM-C5,PM06-E3,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-095,BTB-PM-R01-PM06-C09,PM06,C09,PM-C5,PM06-E4,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-096,BTB-PM-R01-PM06-C09,PM06,C09,PM-C7,PM06-E2,LOW,No,YES,NO,Other valid evidence is cited and the rationale does not explicitly identify the invalid reference or its description.,YES
+QI-097,BTB-PM-R01-PM06-C10,PM06,C10,PM-C3,PM06-E2,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-098,BTB-PM-R01-PM06-C10,PM06,C10,PM-C4,PM06-E4,MODERATE,Potential,YES,YES,"The invalid reference is combined with other valid evidence, so the rationale is potentially affected but not uniquely dependent.",YES
+QI-099,BTB-PM-R01-PM06-C10,PM06,C10,PM-C5,PM06-E2,HIGH,Potential,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-100,BTB-PM-R01-PM06-C10,PM06,C10,PM-C5,PM06-E3,HIGH,Potential,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES
+QI-101,BTB-PM-R01-PM06-C10,PM06,C10,PM-C5,PM06-E4,HIGH,Potential,NO,YES,The criterion rationale references no other valid criterion-mapped evidence; the invalid reference may be essential to the claim.,YES

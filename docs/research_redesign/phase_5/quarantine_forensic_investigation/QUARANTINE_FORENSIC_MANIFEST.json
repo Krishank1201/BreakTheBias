@@ -1,0 +1,114 @@
+{
+  "manifest_type": "PHASE_5_QUARANTINE_FORENSIC_INVESTIGATION",
+  "status": "PASS_WITH_HUMAN_DISPOSITION_PENDING",
+  "scope": "101 quarantined issue rows across 34 successful executions",
+  "counts": {
+    "issue_rows": 101,
+    "execution_ids": 34,
+    "classifications": {
+      "EVIDENCE_PRESENT_BUT_NOT_ELIGIBLE": 99,
+      "INVALID_TRANSFORMED_EVIDENCE_REFERENCE": 2
+    },
+    "impact": {
+      "HIGH": 11,
+      "LOW": 69,
+      "MODERATE": 21
+    },
+    "potentially_material": 32,
+    "recoverability": {
+      "RECONSTRUCTION_POSSIBLE_WITH_LIMITATIONS": 18,
+      "REQUIRES_HUMAN_REVIEW": 16
+    }
+  },
+  "human_disposition_fields_blank": true,
+  "eligible_200_overlap": 0,
+  "original_outputs_modified": false,
+  "deliverables": [
+    {
+      "path": "PHASE_5_QUARANTINE_FORENSIC_INVESTIGATION_REPORT.md",
+      "size_bytes": 1112,
+      "sha256": "95d44d3fd12de458c1ea7013cbe395b3e23f589ecd13e3611a6b597878420920"
+    },
+    {
+      "path": "QUARANTINE_ISSUE_CLASSIFICATION.csv",
+      "size_bytes": 34120,
+      "sha256": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9"
+    },
+    {
+      "path": "QUARANTINE_EVIDENCE_TRACEABILITY.csv",
+      "size_bytes": 46165,
+      "sha256": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734"
+    },
+    {
+      "path": "QUARANTINE_IMPACT_ASSESSMENT.csv",
+      "size_bytes": 19884,
+      "sha256": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f"
+    },
+    {
+      "path": "QUARANTINE_EXECUTION_RECOVERABILITY.csv",
+      "size_bytes": 14418,
+      "sha256": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79"
+    },
+    {
+      "path": "C08_REFERENCE_FORENSIC_RECONCILIATION.md",
+      "size_bytes": 1227,
+      "sha256": "d4ed22fc78607cbe898c33d8ee8340977657b79ae9bb5ab73fdbd8d8d0e86d4b"
+    },
+    {
+      "path": "QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+      "size_bytes": 9995,
+      "sha256": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13"
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "size_bytes": 112339,
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "size_bytes": 3916,
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382"
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "size_bytes": 416123,
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e"
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "size_bytes": 9387,
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812"
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "size_bytes": 3710,
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615"
+    },
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "size_bytes": 6813,
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "size_bytes": 5881,
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230"
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "validation_status": "PASS_WITH_HUMAN_DISPOSITION_PENDING",
+  "validation": {
+    "status": "PASS_WITH_HUMAN_DISPOSITION_PENDING",
+    "issue_rows": 101,
+    "execution_ids": 34,
+    "classification_rows": 101,
+    "traceability_rows": 101,
+    "impact_rows": 101,
+    "recoverability_rows": 34,
+    "eligible_200_overlap": 0,
+    "human_disposition_decisions_completed": 0,
+    "errors": []
+  }
+}
