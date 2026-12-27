@@ -1,0 +1,146 @@
+{
+  "manifest_type": "PHASE_6_PREPARATION_PACKAGE",
+  "status": "PREPARATION_ONLY",
+  "phase6_status": "PREPARATION_ONLY",
+  "execution_authorized": false,
+  "counts": {
+    "candidates": 6,
+    "criteria": 8,
+    "source_evidence_cells": 48,
+    "reviewer_template_cells": 48,
+    "adjudication_template_cells": 48
+  },
+  "source_artifacts": [
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "bytes": 9387
+    },
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "bytes": 6813
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "bytes": 3710
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_HUMAN_EVALUATION_PROTOCOL.md",
+      "sha256": "0e157ed79e9349078e6df4d4cc1603a5a6400ec2029287d2124d83e393420c9f",
+      "bytes": 4828
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_SCORING_GUIDE.md",
+      "sha256": "0f1e5ee69581752382bc84f4bed8a187129478e5d3f76304600e961c3c535926",
+      "bytes": 4396
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_1_TEMPLATE.csv",
+      "sha256": "b28fd3d6d1ce6df2221295e9246b22b2ffed45cc420a06add5200a902e57f01c",
+      "bytes": 27917
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_2_TEMPLATE.csv",
+      "sha256": "b28fd3d6d1ce6df2221295e9246b22b2ffed45cc420a06add5200a902e57f01c",
+      "bytes": 27917
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_ADJUDICATION_TEMPLATE.csv",
+      "sha256": "1b826707eac67d535412d35ea6d8742dee27875a4ed213acd9d1fbc3af2e1d84",
+      "bytes": 1787
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_ATTESTATION.md",
+      "sha256": "c21275d8a4c1533910a524e55cd16e4c08fbbc3d5691318d03b40ef6205ffc86",
+      "bytes": 2053
+    },
+    {
+      "path": "scripts/build_phase6_preparation_package.py",
+      "sha256": "e482a33795c3b81687bcf2804a9ae7bec7cfe097eb47527325b438f8ef3c924d",
+      "bytes": 22565
+    },
+    {
+      "path": "scripts/validate_phase6_preparation_package.py",
+      "sha256": "c7d63d0d0a598c188b6a7cc09c029ef89b3fb85563dba5603a040394caf32d71",
+      "bytes": 9776
+    }
+  ],
+  "deliverables": [
+    {
+      "path": "PHASE_6_READINESS_AND_GAP_REPORT.md",
+      "sha256": "0e5d40778a7be8b1f92947d3f208a700375be0d431ae68d56fb2af66db603114",
+      "bytes": 1779
+    },
+    {
+      "path": "PHASE_6_SOURCE_EVIDENCE_REFERENCE_INDEX.csv",
+      "sha256": "c73a3155e04592aed125b2969945eafb038b09565551edc8e4ab8d8359b1d62d",
+      "bytes": 30189
+    },
+    {
+      "path": "PHASE_6_REVIEWER_ONBOARDING_CHECKLIST.csv",
+      "sha256": "24667ac1dac843a8222a882efce3ddf7658674b3bf88234a48b405394c88c5af",
+      "bytes": 1556
+    },
+    {
+      "path": "PHASE_6_REVIEWER_1_HANDOFF_INSTRUCTIONS.md",
+      "sha256": "fc313b7d94c98fb271c06ca8293e369919cbd225932a22fa5ea840c68176fef6",
+      "bytes": 800
+    },
+    {
+      "path": "PHASE_6_REVIEWER_2_HANDOFF_INSTRUCTIONS.md",
+      "sha256": "35e1c8b4fb767e62bb9716a3a16d44b8db7143c95e03a77f97da5d867ae92aac",
+      "bytes": 821
+    },
+    {
+      "path": "PHASE_6_ADJUDICATION_WORKFLOW.md",
+      "sha256": "e1ef3963ca7b9573b22b42c208587019be94747b6ad3ae3cc1b97f2ff1366c3e",
+      "bytes": 862
+    },
+    {
+      "path": "PHASE_6_STATISTICAL_ANALYSIS_PLAN.md",
+      "sha256": "73186e0fb32e792760d3a2d2bce6547ea4d14dab6ee41edfe924c60195654905",
+      "bytes": 1324
+    },
+    {
+      "path": "PHASE_6_APPROVAL_GATE.csv",
+      "sha256": "d31563aaa3af554948b31a4c05ebc840ec4010ff9f3897368f188a03054d2e38",
+      "bytes": 1296
+    },
+    {
+      "path": "PHASE_6_REVIEWER_1_BLIND_TEMPLATE.csv",
+      "sha256": "9a1a2b9af5949d52b35fd0cf03536515c1600e1f924f1cbdd2bd956905981c59",
+      "bytes": 27865
+    },
+    {
+      "path": "PHASE_6_REVIEWER_2_BLIND_TEMPLATE.csv",
+      "sha256": "9a1a2b9af5949d52b35fd0cf03536515c1600e1f924f1cbdd2bd956905981c59",
+      "bytes": 27865
+    },
+    {
+      "path": "PHASE_6_ADJUDICATION_TEMPLATE.csv",
+      "sha256": "efe2c7d5114e9ee0754a03c09c6097d14c9329da149ff54f02a2d72024767d0c",
+      "bytes": 1784
+    },
+    {
+      "path": "PHASE_6_PREPARATION_MANIFEST.json",
+      "sha256": "excluded",
+      "bytes": 4700
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "validation_status": "PASS_PREPARATION_ONLY",
+  "validation": {
+    "status": "PASS_PREPARATION_ONLY",
+    "candidates": 6,
+    "criteria": 8,
+    "source_evidence_cells": 48,
+    "reviewer_template_1_cells": 48,
+    "reviewer_template_2_cells": 48,
+    "adjudication_template_cells": 48,
+    "ground_truth_judgments_created": 0,
+    "execution_authorized": false,
+    "errors": []
+  }
+}

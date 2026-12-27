@@ -1,0 +1,8 @@
+approval_id,approval_item,responsible_role,required_evidence,dependency,current_status,blocking,approval_date,evidence_reference,notes
+P6-APP-001,Two genuine independent reviewer identities and qualifications,Research lead,"Names/approved IDs, qualifications, conflict and prior-exposure attestations",None,NOT_STARTED,true,,,
+P6-APP-002,Education/employer metadata disclosure choice,Research lead,Approved packet design and bias limitation,None,NOT_STARTED,true,,,
+P6-APP-003,Numeric sub-band and final aggregation rules,Research lead,Approved scoring interpretation and aggregation policy,None,NOT_STARTED,true,,,
+P6-APP-004,PM-C4 and PM-C8 proposed clarification treatment,Research lead,Separate approval for original versus clarification rubric,None,NOT_STARTED,true,,,
+P6-APP-005,Adjudicator role and unresolved-case policy,Research lead,"Named adjudicator rule, threshold and final-reference policy",P6-APP-001,NOT_STARTED,true,,,
+P6-APP-006,"Submission preservation, privacy and completeness criteria",Research lead,"Retention, lock, correction and completion policy",P6-APP-001,NOT_STARTED,true,,,
+P6-APP-007,Phase 6 acceptance threshold,Research lead,"Approved completeness, agreement and adjudication acceptance criteria",P6-APP-001;P6-APP-003;P6-APP-005;P6-APP-006,NOT_STARTED,true,,,

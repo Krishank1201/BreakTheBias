@@ -1,0 +1,11 @@
+check_id,requirement,why_required,verification_method,status,evidence_reference,notes
+P6-001,Two genuinely distinct human reviewers,The protocol requires independent initial judgments.,Identity/participation and conflict screening,NOT_VERIFIED,,
+P6-002,Relevant product-management evaluation experience,Supports informed criterion scoring.,Research-lead qualification review,NOT_VERIFIED,,
+P6-003,Ability to distinguish evidence from inference,Prevents unsupported competence claims.,Onboarding briefing and attestation,NOT_VERIFIED,,
+P6-004,Familiarity with PM-C1–PM-C8 rubric anchors,Required for consistent 0–20 or null judgments.,Training/check of rubric rules,NOT_VERIFIED,,
+P6-005,Conflict-of-interest declaration,Identifies recusal or independence concerns.,Signed written declaration,NOT_VERIFIED,,
+P6-006,Prior project/Phase 5/Phase 6 exposure disclosure,Establishes whether blinding is possible.,Prior-participation and access screening,NOT_VERIFIED,,
+P6-007,Commitment not to consult model or peer judgments before submission,Preserves independent initial scores.,Separate handoff and written attestation,NOT_VERIFIED,,
+P6-008,Availability for all 48 cells,Avoids incomplete reviewer coverage.,Capacity confirmation,NOT_VERIFIED,,
+P6-009,Agreement to preserve raw submissions and confidentiality,Protects audit trail and review independence.,Signed data-handling acknowledgement,NOT_VERIFIED,,
+P6-010,Approval of packet disclosure choice,Education/employer name cues are a methodological choice.,Research-lead approval record,NOT_VERIFIED,,
