@@ -344,6 +344,11 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
     if cross_model_path.is_file():
         cross_model_comparisons = json.loads(cross_model_path.read_text(encoding="utf-8")).get("comparisons", [])
 
+    workflow_registry_path = repo_root / "experiments/orchestration/workflow_registry.json"
+    workflow_registry: dict[str, Any] = {"workflows": []}
+    if workflow_registry_path.is_file():
+        workflow_registry = json.loads(workflow_registry_path.read_text(encoding="utf-8"))
+
     stress_suite_path = repo_root / "experiments/stress_testing/stress_test_suite.json"
     stress_tests: list[dict[str, Any]] = []
     stress_status_counts = {"NOT_EXECUTED": 0}
@@ -416,6 +421,11 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
                 if comparison.get("comparison_status") in {"PROPOSED_NOT_EXECUTED", None}
             ),
             "comparisons": cross_model_comparisons,
+        },
+        "orchestration": {
+            "registry_status": workflow_registry.get("registry_status", "OFFLINE_ONLY"),
+            "execution_authorized": False,
+            "workflows": workflow_registry.get("workflows", []),
         },
         "integrity_warnings": [
             "Phase 5 remains OPEN.",
@@ -555,6 +565,7 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <div class="section"><h2>Quarantine Forensics</h2><div id="quarantine-summary"></div></div>
 <div class="section"><h2>Stress-Test Coverage</h2><div id="stress-summary"></div></div>
 <div class="section"><h2>Cross-Model Comparison</h2><div id="cross-model-summary"></div></div>
+<div class="section"><h2>Orchestration Overview</h2><div id="orchestration-summary"></div></div>
 <div class="section"><h2>Evidence and Execution Explorer</h2><table><thead><tr><th>Execution ID</th><th>Candidate</th><th>Condition</th><th>Status</th><th>Provider/Model</th><th>Prompt Hash</th></tr></thead><tbody id="explorer-rows"></tbody></table></div>
 </main>
 <script>
@@ -579,6 +590,7 @@ document.getElementById('human-summary').innerHTML=`<p>Stable: ${{initialState.h
 document.getElementById('quarantine-summary').innerHTML=`<p>Issues: ${{initialState.quarantine.issue_count}} | Executions: ${{initialState.quarantine.execution_count}}</p><p>Impact and disposition fields remain pending for human adjudication.</p>`;
 document.getElementById('stress-summary').innerHTML=`<p>Defined tests: ${{initialState.stress.test_count}} | NOT_EXECUTED: ${{initialState.stress.status_counts.NOT_EXECUTED||0}}</p><p class="source">Test definitions are not executed research results.</p>`;
 document.getElementById('cross-model-summary').innerHTML=`<p>Proposed comparisons: ${{initialState.crossModel.proposed_comparison_count||0}} | Executed: ${{initialState.crossModel.executed_comparison_count||0}}</p><p class="source">Cross-model results are never invented or inferred.</p>`;
+document.getElementById('orchestration-summary').innerHTML=`<p>Workflow types: ${{initialState.orchestration.workflows.length}} | Execution authorized: false</p><p class="source">All workflow definitions are blocked and provider calls are disabled.</p>`;
 renderExecutions(initialState.executions);
 </script>
 </body></html>"""

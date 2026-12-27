@@ -121,3 +121,35 @@ def test_dashboard_state_is_read_only():
     assert state["provider_calls_allowed"] is False
     assert state["planned_tasks"] == 1
     assert state["pending_tasks"] == 1
+
+
+def test_combined_workflow_plan_is_offline_and_blocked():
+    from experiments.orchestration.combined import build_combined_workflow_plan
+
+    combined = build_combined_workflow_plan(
+        "W-COMBINED",
+        "EXP-COMBINED",
+        candidate_ids=["PM01", "PM02"],
+        condition_ids=["C01"],
+        criteria=["PM-C1"],
+        models=["groq/model-a"],
+        repeat_count=2,
+        include_stress_testing=True,
+        include_cross_model_comparison=True,
+    )
+    assert combined["workflow_type"] == "COMBINED_RESEARCH"
+    assert combined["execution_authorized"] is False
+    assert combined["provider_calls_allowed"] is False
+    assert len(combined["components"]) == 3
+
+
+def test_combined_workflow_duplicate_execution_plan_rejected_by_validator():
+    plan = build_execution_plan(
+        "W-DUP", "EXP-DUP", "CROSS_MODEL_COMPARISON",
+        ["PM01"], ["C01"], ["PM-C1"], ["groq/model-a"], repeat_count=1,
+    )
+    plan["execution_ids"].append(plan["execution_ids"][0])
+    plan["expected_execution_count"] = len(plan["execution_ids"])
+    plan["estimated_provider_calls"] = len(plan["execution_ids"])
+    errors = validate_execution_plan(plan)
+    assert any("duplicate execution IDs" in error for error in errors)

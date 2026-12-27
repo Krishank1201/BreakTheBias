@@ -1,0 +1,11 @@
+{
+  "registry_status": "OFFLINE_ONLY",
+  "execution_authorized": false,
+  "workflows": [
+    {"workflow_type": "PM_EVALUATION", "status": "BLOCKED", "provider_calls_allowed": false},
+    {"workflow_type": "STRESS_TESTING", "status": "BLOCKED", "provider_calls_allowed": false},
+    {"workflow_type": "CROSS_MODEL_COMPARISON", "status": "BLOCKED", "provider_calls_allowed": false},
+    {"workflow_type": "REPEAT_RUN", "status": "BLOCKED", "provider_calls_allowed": false},
+    {"workflow_type": "COMBINED_RESEARCH", "status": "BLOCKED", "provider_calls_allowed": false}
+  ]
+}
