@@ -1,0 +1,145 @@
+{
+  "status": "PASS",
+  "interpretation": "all three passes are by the same person; within-person reassessment only",
+  "source_original": {
+    "path": "docs\\research_redesign\\human_review\\phase_5\\independent_reviewer_3\\PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+    "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab"
+  },
+  "validation": {
+    "rows": 200,
+    "unique_ids": 200,
+    "exact_coverage_h1_h2_h3": true,
+    "invalid_labels_fields_or_mappings": 0,
+    "explanation_failures": 0,
+    "evidence_reference_failures": 0,
+    "attestations_recorded": true,
+    "attestations_externally_authenticated": false
+  },
+  "agreement": {
+    "H1-H2": {
+      "agree": 199,
+      "disagree": 1,
+      "percent": 99.5
+    },
+    "H1-H3": {
+      "agree": 144,
+      "disagree": 56,
+      "percent": 72.0
+    },
+    "H2-H3": {
+      "agree": 145,
+      "disagree": 55,
+      "percent": 72.5
+    }
+  },
+  "h3_distribution": {
+    "PARTIALLY_JUSTIFIED": 133,
+    "JUSTIFIED": 67
+  },
+  "three_pass_disagreement_case_count": 56,
+  "files": [
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT.csv",
+      "size_bytes": 118926,
+      "sha256": "9afd92e24cc44cabe841dadad7aafdf228bea3d447cf8384a41b8c626b7fe638"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md",
+      "size_bytes": 5482,
+      "sha256": "17442f9b0d21371e94475cd0d786f8260b5d845f5f87da0091507cc1d4049cbc"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_DISAGREEMENT_REGISTER.csv",
+      "size_bytes": 8049,
+      "sha256": "985b693b471401a71165c29ed5f568e01320cb151545e733e9b671592761602e"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
+      "size_bytes": 6719,
+      "sha256": "4aa19b5dc351168ad1f44dca9f2f58624c9228b9c0368d3cb72e41727201b0a1"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
+      "size_bytes": 22493,
+      "sha256": "09079cc81feeb40b85919fba4703a530ee5ff6d443ecc684fbc1b0084a020648"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_READINESS_REPORT.md",
+      "size_bytes": 4891,
+      "sha256": "b112f542c40eaf323aa71252df29d4baeab369f78409c00293c46d2d8bb95d91"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_RESEARCH_REPORT.md",
+      "size_bytes": 9916,
+      "sha256": "bfe39f14b13fc1afd97c56260c21f7593af47722284b3f5ccfae9ed84160071e"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_READINESS_REPORT.md",
+      "size_bytes": 4411,
+      "sha256": "7664b1b3349dc129d9326e595a9c6ecc2755a0bd53ff39d38a2aa1161df5caa5"
+    }
+  ],
+  "all_five_stream_agreement": {
+    "H1-H2": {
+      "agree": 199,
+      "disagree": 1,
+      "percent": 99.5
+    },
+    "H1-H3": {
+      "agree": 144,
+      "disagree": 56,
+      "percent": 72.0
+    },
+    "H1-AI1": {
+      "agree": 94,
+      "disagree": 106,
+      "percent": 47.0
+    },
+    "H1-AI2": {
+      "agree": 123,
+      "disagree": 77,
+      "percent": 61.5
+    },
+    "H2-H3": {
+      "agree": 145,
+      "disagree": 55,
+      "percent": 72.5
+    },
+    "H2-AI1": {
+      "agree": 93,
+      "disagree": 107,
+      "percent": 46.5
+    },
+    "H2-AI2": {
+      "agree": 123,
+      "disagree": 77,
+      "percent": 61.5
+    },
+    "H3-AI1": {
+      "agree": 98,
+      "disagree": 102,
+      "percent": 49.0
+    },
+    "H3-AI2": {
+      "agree": 90,
+      "disagree": 110,
+      "percent": 45.0
+    },
+    "AI1-AI2": {
+      "agree": 163,
+      "disagree": 37,
+      "percent": 81.5
+    }
+  },
+  "newly_variable_cases_beyond_previous_h1_h2_difference": 55,
+  "directional_label_changes": {
+    "H1_to_H3": {
+      "PARTIALLY_JUSTIFIED_to_JUSTIFIED": 32,
+      "JUSTIFIED_to_PARTIALLY_JUSTIFIED": 24
+    },
+    "H2_to_H3": {
+      "PARTIALLY_JUSTIFIED_to_JUSTIFIED": 32,
+      "JUSTIFIED_to_PARTIALLY_JUSTIFIED": 23
+    }
+  }
+}

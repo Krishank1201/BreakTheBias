@@ -1,0 +1,11 @@
+gate_id,category,approval_required,approval_status,approval_evidence,execution_effect
+PM-C4-SUFFICIENCY,PM-C4 evidence-sufficiency rules,true,PENDING,,BLOCK LIVE EXECUTION
+PM-C4-SCORE-BANDS,PM-C4 raw-score-band definitions,true,PENDING,,BLOCK LIVE EXECUTION
+PM-C8-SUFFICIENCY,PM-C8 evidence-sufficiency rules,true,PENDING,,BLOCK LIVE EXECUTION
+PM-C8-SCORE-BANDS,PM-C8 raw-score-band definitions,true,PENDING,,BLOCK LIVE EXECUTION
+EXPERIMENT-PROMPTS,Experimental prompts,true,PENDING,,BLOCK LIVE EXECUTION
+EXPERIMENT-CONFIG,Execution configuration,true,PENDING,,BLOCK LIVE EXECUTION
+HUMAN-REVIEWERS,Independent human reviewer availability,true,PENDING,,BLOCK LIVE EXECUTION
+REPRODUCIBILITY,Reproducibility and model/config pinning,true,PENDING,,BLOCK LIVE EXECUTION
+PHASE5-CLOSURE,Independent Phase 5 closure requirements,true,PENDING,,BLOCK LIVE EXECUTION
+PHASE7-AUTHORIZATION,Phase 7 execution authorization,false,PENDING,,BLOCK LIVE EXECUTION

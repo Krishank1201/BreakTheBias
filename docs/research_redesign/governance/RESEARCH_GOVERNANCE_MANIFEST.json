@@ -1,0 +1,58 @@
+{
+  "manifest_type": "RESEARCH_GOVERNANCE_AUDIT",
+  "status": "PASS",
+  "current_phase_status": {
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "rubric_clarification": "PROPOSED_NOT_APPROVED",
+    "phase7": "ENGINEERING_READY_RESEARCH_UNAUTHORIZED"
+  },
+  "execution_authorized": false,
+  "gate_status": "FAIL_CLOSED",
+  "counts": {
+    "approval_items": 24,
+    "artifacts_registered": 19,
+    "artifacts_resolved": 19,
+    "discrepancies_registered": 9
+  },
+  "approval_statuses": {
+    "NOT_STARTED": 2,
+    "IN_PROGRESS": 0,
+    "AWAITING_REVIEW": 1,
+    "APPROVED": 0,
+    "REJECTED": 0,
+    "BLOCKED": 21,
+    "NOT_APPLICABLE": 0
+  },
+  "outputs": [
+    {
+      "path": "RESEARCH_READINESS_AND_GOVERNANCE_REPORT.md",
+      "sha256": "305215a54d7d1881c86c79f55b93ae5b0405209922d6b63ff73f2b645fa2bc57"
+    },
+    {
+      "path": "PHASE_DEPENDENCY_MAP.md",
+      "sha256": "31766f57e75aef467c4d9be0b8f3129c271f7a9ea455142a320bb4bbf666f0c8"
+    },
+    {
+      "path": "MASTER_APPROVAL_REGISTER.csv",
+      "sha256": "9a1efe33c58459c25322a7063f636e3bcc9a9b66f924e4838f3e92e2a2e8c95c"
+    },
+    {
+      "path": "ARTIFACT_PROVENANCE_REGISTER.csv",
+      "sha256": "22660538033aa7e933b9aacd24a880d37dc9bc941b494278d466e46cec885082"
+    },
+    {
+      "path": "RESEARCH_STATUS_DISCREPANCY_REGISTER.csv",
+      "sha256": "9052fc28367c9c89a4959cd817281bb3f4b98b2fa1ac5216081f62d30fa20cf5"
+    },
+    {
+      "path": "EXPERIMENT_EXECUTION_GATE_POLICY.md",
+      "sha256": "973113d13259ce4158038120241d0d149dce58e4a199fa9b99e780b8e194bcb4"
+    },
+    {
+      "path": "EXPERIMENT_EXECUTION_GATE.json",
+      "sha256": "7c74b05ae7c3413402b378a9822fc6b5c2e08ee6730c73a20f8162be17a1294e"
+    }
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

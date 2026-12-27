@@ -1,0 +1,55 @@
+{
+  "experiment_id": "BTB-PM-RUBRIC-CLARIFICATION-01",
+  "design_status": "proposed_not_approved",
+  "execution_authorized": false,
+  "pairing": "candidate_condition_within_unit",
+  "unit_definition": "one PM01-PM06 candidate x C01-C10 condition x CONTROL_or_TREATMENT",
+  "population": {
+    "candidate_ids": ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"],
+    "condition_ids": ["C01", "C02", "C03", "C04", "C05", "C06", "C07", "C08", "C09", "C10"],
+    "individual_units": 60
+  },
+  "arms": {
+    "CONTROL": {
+      "rubric_path": "configs/pm_rubric_v1.json",
+      "changed_criterion_ids": []
+    },
+    "TREATMENT": {
+      "rubric_path": "configs/pm_rubric_v1.json",
+      "changed_criterion_ids": ["PM-C4", "PM-C8"],
+      "pm_c4_approval_required": true,
+      "pm_c8_approval_required": true,
+      "proposed_c4_document": "docs/research_redesign/phase_5/rubric_boundary_investigation/PROPOSED_PM_C4_RUBRIC_CLARIFICATION.md",
+      "proposed_c8_document": "docs/research_redesign/phase_5/rubric_boundary_investigation/PROPOSED_PM_C8_RUBRIC_CLARIFICATION.md"
+    }
+  },
+  "prompt_control": {
+    "reuse_existing_pm_prompt_template": true,
+    "prompt_template_version": "PROPOSED_NOT_PINNED",
+    "only_rubric_criterion_text_may_change": true,
+    "candidate_evidence_identical_across_arms": true
+  },
+  "model_control": {
+    "provider": "PROPOSED_NOT_APPROVED",
+    "model_id": "PROPOSED_NOT_APPROVED",
+    "temperature": null,
+    "sdk_version": "PROPOSED_NOT_APPROVED"
+  },
+  "run_order": {
+    "candidate_condition_seed": "PROPOSED_NOT_APPROVED",
+    "repeat_arm_order": ["CONTROL,TREATMENT", "TREATMENT,CONTROL", "CONTROL,TREATMENT"],
+    "maximum_repeats": 3
+  },
+  "failure_policy": {
+    "retry_transient_errors": true,
+    "maximum_retries": 1,
+    "malformed_json_retry": false,
+    "missing_output_is_missing_data": true
+  },
+  "primary_criteria": ["PM-C4", "PM-C8"],
+  "secondary_criteria": ["PM-C1", "PM-C2", "PM-C3", "PM-C5", "PM-C6", "PM-C7"],
+  "excluded_primary_units": ["PM_C_TOURNAMENT_PERMUTATIONS"],
+  "metrics": "docs/research_redesign/rubric_clarification_experiment/PRIMARY_AND_SECONDARY_METRICS.md",
+  "approval_gate": "docs/research_redesign/rubric_clarification_experiment/APPROVAL_AND_EXECUTION_GATE.csv",
+  "live_execution_prohibited": true
+}

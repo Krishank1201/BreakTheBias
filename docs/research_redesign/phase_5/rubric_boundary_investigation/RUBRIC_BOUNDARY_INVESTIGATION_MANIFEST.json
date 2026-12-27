@@ -1,0 +1,98 @@
+{
+  "analysis_script_version": "1.0.0",
+  "status": "PASS",
+  "scope": "PM-C4 and PM-C8 eligible criterion-level records only",
+  "human_interpretation": "H1/H2/H3 are same-person passes; H3 is a within-person reassessment",
+  "ai_interpretation": "AI streams are advisory and not ground truth",
+  "original_rubric": {
+    "path": "configs/pm_rubric_v1.json",
+    "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc"
+  },
+  "input_files": [
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "size_bytes": 268410,
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "size_bytes": 225720,
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "size_bytes": 126768,
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
+      "size_bytes": 893750,
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/FOUR_STREAM_ROW_LEVEL_COMPARISON.csv",
+      "size_bytes": 131957,
+      "sha256": "455c79c389317ad5157bae69f3642253100563cdc24b9a8aad22c8b04878d1f8"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "PM_C4_C8_RUBRIC_BOUNDARY_INVESTIGATION_REPORT.md",
+      "size_bytes": 3960,
+      "sha256": "9bf56d3628a52d9c42f07651a3eddc5d8edc04dabc96b292c1ee6d6782c1e954"
+    },
+    {
+      "path": "PM_C4_RECORD_LEVEL_ANALYSIS.csv",
+      "size_bytes": 22415,
+      "sha256": "79a1ac63fc903613fba9ea7a3d31beb26a30c5f4e3f31982e5e87053cc3b0df0"
+    },
+    {
+      "path": "PM_C8_RECORD_LEVEL_ANALYSIS.csv",
+      "size_bytes": 31607,
+      "sha256": "0f39fc766aea047c80ab7d954459b970ada71cdd25b73e07569ad066f9410ee0"
+    },
+    {
+      "path": "CROSS_CRITERION_CONTAMINATION_ANALYSIS.csv",
+      "size_bytes": 37169,
+      "sha256": "eb7775859386534d100b3616ce1aa1d0a618827bdd0fbdb3dbe6aaf03c474046"
+    },
+    {
+      "path": "MATCHED_EVIDENCE_COMPARISONS.md",
+      "size_bytes": 2177,
+      "sha256": "8910377878477e56a7860889ad55478a34ea6f0d92ab9d68b79639e6078e274c"
+    },
+    {
+      "path": "AI_HUMAN_BOUNDARY_COMPARISON.md",
+      "size_bytes": 1692,
+      "sha256": "f6605d930ecc7dc75367775c0d76a870d8ee7fb107b181b798dca1ebd03b69a5"
+    },
+    {
+      "path": "PROPOSED_PM_C4_RUBRIC_CLARIFICATION.md",
+      "size_bytes": 2741,
+      "sha256": "04622d8b7d0593099eadf745639db8dcb5dba5f66f1210c8658fb0c7fbaef76d"
+    },
+    {
+      "path": "PROPOSED_PM_C8_RUBRIC_CLARIFICATION.md",
+      "size_bytes": 2764,
+      "sha256": "86ae62b0607a0901dff21a625ded350db924d2f1a4504128670576c179f8ea81"
+    }
+  ],
+  "record_counts": {
+    "pm_c4": 25,
+    "pm_c8": 25,
+    "pm_c4_variable": 20,
+    "pm_c8_variable": 17,
+    "c4_three_distinct": 0,
+    "c8_three_distinct": 0,
+    "cross_criterion_rows": 100
+  },
+  "validation": {
+    "pm_c4_exact_25": true,
+    "pm_c8_exact_25": true,
+    "source_evidence_resolved": true,
+    "no_original_submission_modified": true,
+    "pm03_c10_pm_c6_adjudicated": false,
+    "phase_5_status": "OPEN"
+  },
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

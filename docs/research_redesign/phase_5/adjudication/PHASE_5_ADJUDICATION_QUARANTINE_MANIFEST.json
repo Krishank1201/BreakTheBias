@@ -41,13 +41,13 @@
   "source_artifacts": [
     {
       "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
-      "sha256": "4954e596d0e08c3e46db41e21120d86b9d20a5d2b76bcab01d4a721d3347ab40",
-      "bytes": 20013
+      "sha256": "09079cc81feeb40b85919fba4703a530ee5ff6d443ecc684fbc1b0084a020648",
+      "bytes": 22493
     },
     {
       "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
-      "sha256": "0dfdfc944abad9d53ad5632a79e8885e463f8eff2ae9628263c451c7a8ba4ef5",
-      "bytes": 6172
+      "sha256": "4aa19b5dc351168ad1f44dca9f2f58624c9228b9c0368d3cb72e41727201b0a1",
+      "bytes": 6719
     },
     {
       "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_DISAGREEMENT_REGISTER.csv",

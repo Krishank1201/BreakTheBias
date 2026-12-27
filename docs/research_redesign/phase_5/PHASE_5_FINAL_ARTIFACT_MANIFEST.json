@@ -3,99 +3,21 @@
   "closure_justified": false,
   "artifacts": [
     {
-      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
-      "size_bytes": 6449,
-      "sha256": "e5ed00f1864afb4af1a22fe2f800ec6272e5d6c0f9ffc59f067f8e06ff2ab2b2",
-      "role": "final output"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_RESEARCH_REPORT.md",
-      "size_bytes": 7436,
-      "sha256": "abe40facdee933e486361bb89f65543f0b7aa84a52c454c4c9f116cb51749a80",
-      "role": "final output"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_READINESS_REPORT.md",
-      "size_bytes": 1931,
-      "sha256": "6dc4cad6a322b0cab76c865d4d5aeb37a7238e9a7526e404048c5a309134f85b",
-      "role": "final output"
-    },
-    {
-      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
-      "size_bytes": 416123,
-      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "experiments/pm_round_01/manifest.json",
-      "size_bytes": 23451,
-      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
-      "size_bytes": 143,
-      "sha256": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
-      "size_bytes": 237,
-      "sha256": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/PHASE_5_ARTIFACT_MANIFEST.json",
-      "size_bytes": 4678,
-      "sha256": "393d3414b496c22b0ba9eec431360ffc5478e3d96cf3a8ad4cf1287907fa1a3c",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
-      "size_bytes": 11512,
-      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
-      "size_bytes": 15842,
-      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_ANALYSIS_REPORT.md",
-      "size_bytes": 11658,
-      "sha256": "6652bc80c8cfb581f27b97fb96d8594bdfab0af010e6f21f22afe85e0f87adcd",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_HYPOTHESIS_ASSESSMENT.md",
-      "size_bytes": 11977,
-      "sha256": "00c0884f57b072f5005ec05f652b7d524d3339d8b3f59c8994e02024e478eee6",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
-      "size_bytes": 34245,
-      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
-      "role": "inspected evidence"
-    },
-    {
       "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
       "size_bytes": 268410,
       "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
-      "size_bytes": 225720,
-      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
-      "role": "inspected evidence"
-    },
-    {
       "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUMMARY.md",
       "size_bytes": 2287,
       "sha256": "f5efa73ca77558fb15089bfeddd320bbadc557c7d53982a59e22fbbf4fb99063",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "size_bytes": 225720,
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
       "role": "inspected evidence"
     },
     {
@@ -111,21 +33,87 @@
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
-      "size_bytes": 6172,
-      "sha256": "0dfdfc944abad9d53ad5632a79e8885e463f8eff2ae9628263c451c7a8ba4ef5",
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_BLINDED_TEMPLATE.csv",
+      "size_bytes": 15843,
+      "sha256": "7ec4c7f2d0a0199d19f6dec99cc367232208ecfbc79a7db7f7dfc231684d17eb",
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_HUMAN_AGREEMENT_REPORT.md",
-      "size_bytes": 9010,
-      "sha256": "2c5647392287ef0a25ee7a85afd8cd3ac826b38b942ce97aa7da4927c31a4a5b",
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SHA256_MANIFEST.json",
+      "size_bytes": 3214,
+      "sha256": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_RECONCILIATION_ARTIFACT_MANIFEST.json",
-      "size_bytes": 9075,
-      "sha256": "79134ac24a4559d60f7411fb4cfea95a7ef91e88e0a9c31fb216d244cccc3acc",
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
+      "size_bytes": 893750,
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "size_bytes": 126768,
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_ARTIFACT_MANIFEST.json",
+      "size_bytes": 4678,
+      "sha256": "393d3414b496c22b0ba9eec431360ffc5478e3d96cf3a8ad4cf1287907fa1a3c",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
+      "size_bytes": 11512,
+      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "size_bytes": 6449,
+      "sha256": "e5ed00f1864afb4af1a22fe2f800ec6272e5d6c0f9ffc59f067f8e06ff2ab2b2",
+      "role": "final output"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_READINESS_REPORT.md",
+      "size_bytes": 4411,
+      "sha256": "7664b1b3349dc129d9326e595a9c6ecc2755a0bd53ff39d38a2aa1161df5caa5",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_RESEARCH_REPORT.md",
+      "size_bytes": 9916,
+      "sha256": "bfe39f14b13fc1afd97c56260c21f7593af47722284b3f5ccfae9ed84160071e",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
+      "size_bytes": 22493,
+      "sha256": "09079cc81feeb40b85919fba4703a530ee5ff6d443ecc684fbc1b0084a020648",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_READINESS_REPORT.md",
+      "size_bytes": 4891,
+      "sha256": "b112f542c40eaf323aa71252df29d4baeab369f78409c00293c46d2d8bb95d91",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "size_bytes": 15842,
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_THIRD_PASS_REASSESSMENT_MANIFEST.json",
+      "size_bytes": 4224,
+      "sha256": "61b828291fbd17740151a8b75bed94bca2a07b53db83a87ab9e84d93f81ba1b7",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "size_bytes": 5881,
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
       "role": "inspected evidence"
     },
     {
@@ -147,33 +135,21 @@
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
-      "size_bytes": 5881,
-      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_ANALYSIS_REPORT.md",
+      "size_bytes": 11658,
+      "sha256": "6652bc80c8cfb581f27b97fb96d8594bdfab0af010e6f21f22afe85e0f87adcd",
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_BLINDED_TEMPLATE.csv",
-      "size_bytes": 15843,
-      "sha256": "7ec4c7f2d0a0199d19f6dec99cc367232208ecfbc79a7db7f7dfc231684d17eb",
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_HYPOTHESIS_ASSESSMENT.md",
+      "size_bytes": 11977,
+      "sha256": "00c0884f57b072f5005ec05f652b7d524d3339d8b3f59c8994e02024e478eee6",
       "role": "inspected evidence"
     },
     {
-      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
-      "size_bytes": 893750,
-      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SHA256_MANIFEST.json",
-      "size_bytes": 3214,
-      "sha256": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
-      "role": "inspected evidence"
-    },
-    {
-      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_INDEPENDENT_REVIEWER_3_PACKAGE.zip",
-      "size_bytes": 63381,
-      "sha256": "500b9feab271bcd92a550273d2a53244c9552412394ac49d1ea4d90bd7f0ddd7",
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "size_bytes": 34245,
+      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
       "role": "inspected evidence"
     },
     {
@@ -183,9 +159,69 @@
       "role": "inspected evidence"
     },
     {
-      "path": "scripts/validate_phase5_reviewer3_package.py",
-      "size_bytes": 9809,
-      "sha256": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_INDEPENDENT_REVIEWER_3_PACKAGE.zip",
+      "size_bytes": 63381,
+      "sha256": "500b9feab271bcd92a550273d2a53244c9552412394ac49d1ea4d90bd7f0ddd7",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
+      "size_bytes": 6719,
+      "sha256": "4aa19b5dc351168ad1f44dca9f2f58624c9228b9c0368d3cb72e41727201b0a1",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_HUMAN_AGREEMENT_REPORT.md",
+      "size_bytes": 9010,
+      "sha256": "2c5647392287ef0a25ee7a85afd8cd3ac826b38b942ce97aa7da4927c31a4a5b",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_RECONCILIATION_ARTIFACT_MANIFEST.json",
+      "size_bytes": 9075,
+      "sha256": "79134ac24a4559d60f7411fb4cfea95a7ef91e88e0a9c31fb216d244cccc3acc",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT.csv",
+      "size_bytes": 118926,
+      "sha256": "9afd92e24cc44cabe841dadad7aafdf228bea3d447cf8384a41b8c626b7fe638",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_DISAGREEMENT_REGISTER.csv",
+      "size_bytes": 8049,
+      "sha256": "985b693b471401a71165c29ed5f568e01320cb151545e733e9b671592761602e",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md",
+      "size_bytes": 5482,
+      "sha256": "17442f9b0d21371e94475cd0d786f8260b5d845f5f87da0091507cc1d4049cbc",
+      "role": "third-pass reassessment evidence/update"
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
+      "size_bytes": 143,
+      "sha256": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
+      "size_bytes": 237,
+      "sha256": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "size_bytes": 416123,
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "experiments/pm_round_01/manifest.json",
+      "size_bytes": 23451,
+      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
       "role": "inspected evidence"
     },
     {
@@ -198,6 +234,12 @@
       "path": "scripts/validate_phase5_c08_reference_mapping.py",
       "size_bytes": 9299,
       "sha256": "82f30a5cc050f09a3cfe88fcee30905360c32d41b521aeb4794e22b2ff7f8b18",
+      "role": "inspected evidence"
+    },
+    {
+      "path": "scripts/validate_phase5_reviewer3_package.py",
+      "size_bytes": 9809,
+      "sha256": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
       "role": "inspected evidence"
     }
   ],
@@ -213,7 +255,10 @@
     "eligible_criterion_rows": 200,
     "quarantined_executions": 34,
     "quarantine_issue_rows": 101,
-    "quarantine_eligible_overlap": 0
+    "quarantine_eligible_overlap": 0,
+    "human_pass_3_rows": 200,
+    "three_pass_disagreement_cases": 56,
+    "newly_variable_cases_beyond_previous_h1_h2_difference": 55
   },
   "validation_results": {
     "reviewer3_package_validator": "PASS (preparation/blankness only; no submission validated)",
@@ -227,5 +272,6 @@
     "101 quarantine issue dispositions and execution-level handling",
     "accountable research lead acceptance"
   ],
-  "manifest_note": "This file does not hash itself. SHA-256 is listed for each final report and inspected evidence artifact."
+  "manifest_note": "This file does not hash itself. SHA-256 is listed for each final report and inspected evidence artifact.",
+  "interpretation": "H1/H2/H3 are same-person passes; all human comparisons are within-person. AI results are advisory."
 }

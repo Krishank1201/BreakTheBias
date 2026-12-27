@@ -52,3 +52,8 @@ The 34 quarantined records remain in `PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv` 
 ## Phase 5 status
 
 The two review passes are complete but not independent: both were performed by the same person. Blinding between passes is unverified. Therefore the data do not provide independent human corroboration, and Phase 5 should not close based on this reconciliation. Obtain a genuinely independent review and adjudicate the outstanding case under the protocol. No Phase 6 or Phase 7 work was started or authorized.
+
+
+## Addendum: third within-person human pass
+
+The subsequent Pass 3 file was validated and is by the same individual as Passes 1 and 2. Its comparisons are within-person reassessment, not independent reliability. All five streams have 200 exact matching IDs. See `PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md` for the 10 pairwise agreement values, H1/H2/H3 per-criterion and per-condition tables, distributions and disagreement register. AI Streams 1 and 2 remain advisory; no judgments were adjudicated or changed. Phase 5 remains OPEN.

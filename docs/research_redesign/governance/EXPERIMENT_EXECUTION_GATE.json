@@ -1,0 +1,26 @@
+{
+  "policy_id": "BTB-RESEARCH-EXECUTION-GATE-V1",
+  "status": "FAIL_CLOSED",
+  "execution_authorized": false,
+  "authorization_mode": "explicit_auditable_research_lead",
+  "allow_engineering_tests_to_authorize": false,
+  "requirements": [
+    {"gate_id": "APR-P5-LEAD-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["phase5_acceptance", "phase5_artifact_hashes"]},
+    {"gate_id": "APR-P6-GT-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["phase6_reference_dataset", "phase6_adjudication", "phase6_validation"]},
+    {"gate_id": "APR-C4-SUF-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["approved_pm_c4_sufficiency"]},
+    {"gate_id": "APR-C4-SCORE-001", "blocking": true, "status": "NOT_STARTED", "required_evidence": ["approved_pm_c4_score_bands"]},
+    {"gate_id": "APR-C8-SUF-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["approved_pm_c8_sufficiency"]},
+    {"gate_id": "APR-C8-SCORE-001", "blocking": true, "status": "NOT_STARTED", "required_evidence": ["approved_pm_c8_score_bands"]},
+    {"gate_id": "APR-EXP-PROMPT-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["prompt_hashes", "rubric_hashes"]},
+    {"gate_id": "APR-EXP-CONFIG-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["approved_config_hash"]},
+    {"gate_id": "APR-EXP-MODEL-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["provider", "model", "temperature", "sdk_version"]},
+    {"gate_id": "APR-EXP-RANDOM-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["randomization_seed", "run_order", "repeat_policy"]},
+    {"gate_id": "APR-EXP-METRIC-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["preregistered_estimands", "thresholds", "denominators", "missing_data_policy"]},
+    {"gate_id": "APR-EXP-REPRO-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["reproducibility_validation", "hash_manifest"]},
+    {"gate_id": "APR-EXP-HUMAN-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["independent_reviewer_roster", "independence_attestations"]},
+    {"gate_id": "APR-P7-AUTH-001", "blocking": true, "status": "BLOCKED", "required_evidence": ["named_authorizer", "authorization_timestamp", "authorized_scope", "config_hash", "source_hashes"]}
+  ],
+  "fail_closed_result": "DENY",
+  "authorized_result": "ALLOW",
+  "authorization_change_rule": "Only a separate versioned authorization record may set execution_authorized true; passing validators alone may not."
+}

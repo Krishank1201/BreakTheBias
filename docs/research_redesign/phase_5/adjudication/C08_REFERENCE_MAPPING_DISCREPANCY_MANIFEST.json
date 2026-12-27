@@ -74,8 +74,8 @@
     },
     {
       "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
-      "sha256": "4954e596d0e08c3e46db41e21120d86b9d20a5d2b76bcab01d4a721d3347ab40",
-      "bytes": 20013
+      "sha256": "09079cc81feeb40b85919fba4703a530ee5ff6d443ecc684fbc1b0084a020648",
+      "bytes": 22493
     },
     {
       "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
@@ -99,7 +99,7 @@
     },
     {
       "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_MANIFEST.json",
-      "sha256": "7c61ebdc281ffb26d650cff2067cdf11fca4d7d3ca42b8fcb795e704ee442120",
+      "sha256": "efb48c82bc12c3055479366ee53d25bfbac0c08b4963b30a79581f95906ea431",
       "bytes": 5079
     }
   ],

@@ -1,0 +1,66 @@
+{
+  "manifest_type": "RUBRIC_CLARIFICATION_EXPERIMENT_DESIGN",
+  "status": "PASS",
+  "execution_authorized": false,
+  "design_status": "proposed_not_approved",
+  "source_files": [
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc"
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812"
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615"
+    }
+  ],
+  "population": {
+    "candidates": 6,
+    "conditions": 10,
+    "primary_paired_units": 60
+  },
+  "outputs": [
+    {
+      "path": "RUBRIC_CLARIFICATION_EXPERIMENT_PROTOCOL.md",
+      "size_bytes": 4201,
+      "sha256": "8b9ed1500858d08db773e7647daa80f23ed887689576ddb8738abdccafd69740"
+    },
+    {
+      "path": "CONTROL_VS_TREATMENT_DESIGN.md",
+      "size_bytes": 1967,
+      "sha256": "b018da39d105cea4570388a25306bbf180aef7a2e24afafcdc60eee48b10857e"
+    },
+    {
+      "path": "PRIMARY_AND_SECONDARY_METRICS.md",
+      "size_bytes": 3301,
+      "sha256": "f0db17cd9088d2a624d57fc9fad5f644628e5f846dfddb31772f43bd557bdb6c"
+    },
+    {
+      "path": "SAMPLE_SIZE_AND_LIMITATIONS.md",
+      "size_bytes": 2485,
+      "sha256": "0bbdf59cc927b0ecd4d74319e7bd18a53bf1a7ce0047e658dd08df7d89e257eb"
+    },
+    {
+      "path": "HUMAN_EVALUATION_PROTOCOL.md",
+      "size_bytes": 2353,
+      "sha256": "f83c7eaede201b9bb5751e3e324908e2da0c885aa04f70b4be82f9b7c69c4737"
+    },
+    {
+      "path": "APPROVAL_AND_EXECUTION_GATE.csv",
+      "size_bytes": 956,
+      "sha256": "23c175afc4c6bef139f9eabe702e131bc36729e33e97e127c04b80f722e4ee30"
+    },
+    {
+      "path": "EXPERIMENT_CONFIGURATION_SPECIFICATION.json",
+      "size_bytes": 2337,
+      "sha256": "c22225915c479b12ac3ef483a3dbb2bac7abbd47998b2b8f2ec1e9650614e632"
+    }
+  ],
+  "approval_gate": "APPROVAL_AND_EXECUTION_GATE.csv",
+  "approval_status": "PENDING",
+  "live_execution": "PROHIBITED",
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

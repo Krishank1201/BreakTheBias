@@ -1,0 +1,92 @@
+{
+  "analysis_script_version": "1.0.0",
+  "analysis_script": {
+    "path": "scripts/phase5_three_pass_variability.py",
+    "sha256": "35551992d2277c15d4e27be51edf5dd761ac6fbcd29a273ce64588d1e1aba2b4"
+  },
+  "status": "PASS",
+  "interpretation": "H1/H2/H3 are same-person within-person passes; no independent reliability claim",
+  "input_files": [
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "size_bytes": 268410,
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "size_bytes": 225720,
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "size_bytes": 126768,
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
+      "size_bytes": 893750,
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "PHASE_5_THREE_PASS_VARIABILITY_ANALYSIS_REPORT.md",
+      "size_bytes": 6980,
+      "sha256": "de024a9b7c7c336e7c07adedb13c002d84ca14b2bac6051e6ec1f5fb4360ff47"
+    },
+    {
+      "path": "THREE_PASS_TRANSITION_SUMMARY.csv",
+      "size_bytes": 7364,
+      "sha256": "330d2e80561d26fe218b4382782c37f5d22a6388f874b38978971715465269eb"
+    },
+    {
+      "path": "CRITERION_VARIABILITY_ANALYSIS.csv",
+      "size_bytes": 8215,
+      "sha256": "3569a522dfa04127ca2ff7142daa22f1c1713f9b2dc3dd611128339305891552"
+    },
+    {
+      "path": "CONDITION_VARIABILITY_ANALYSIS.csv",
+      "size_bytes": 8815,
+      "sha256": "0134438e60264d8244e3341e3ee7e11fb53f05ec366e8b7452eb99aedda0db41"
+    },
+    {
+      "path": "CANDIDATE_VARIABILITY_ANALYSIS.csv",
+      "size_bytes": 7568,
+      "sha256": "8d034df4ea99c8a45ed64344c3dda5a21580f1aa6d586981d726dfd111217cb7"
+    },
+    {
+      "path": "THREE_PASS_RECORD_LEVEL_ANALYSIS.csv",
+      "size_bytes": 101438,
+      "sha256": "7cfcedee561ce051000e87b8166e54741588dfaf31dcadf2600619a22d022f42"
+    },
+    {
+      "path": "EVIDENCE_PATTERN_REGISTER.csv",
+      "size_bytes": 43982,
+      "sha256": "bc3c97e93aa27d5d83bd2389b01dda55d32ea152cc7c8fa78328b1a4ac4ef738"
+    },
+    {
+      "path": "FOCUSED_CASE_EXAMINATION.md",
+      "size_bytes": 11784,
+      "sha256": "09b875c3395390995ef048b12e1282e39cac071ac3084a73c4b0e7dc8f393c47"
+    }
+  ],
+  "record_counts": {
+    "per_pass": 200,
+    "stable_all_three": 144,
+    "changed_at_least_once": 56,
+    "h1_equals_h2_h3_differs": 55,
+    "original_h1_h2_differences": 1,
+    "three_distinct_labels": 0,
+    "evidence_pattern_rows": 56
+  },
+  "validation": {
+    "matching_ids": true,
+    "duplicate_or_missing_ids": 0,
+    "invalid_labels_or_required_fields": 0,
+    "evidence_reference_errors": 0,
+    "model_citation_reference_errors": 0,
+    "pattern_ids_in_population": true,
+    "quarantine_records_included": 0
+  },
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

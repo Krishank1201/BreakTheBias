@@ -24,3 +24,21 @@ The provisional synthesis is recorded in `PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.m
 The existing [Batch 1 Integrity and Forensic Readiness Report](PHASE_5_BATCH_1_INTEGRITY_REPORT.md) is preserved unchanged. A byte-for-byte historical copy is also retained at `history/pre_provisional_synthesis/PHASE_5_BATCH_1_INTEGRITY_REPORT.md`. This readiness report updates the current Phase 5 status after the provisional synthesis; it does not replace or rewrite earlier findings.
 
 Phase 5 remains open. No Phase 6 or Phase 7 work was started. No experiment was authorized.
+
+
+## Third within-person reassessment update (2026-12-27)
+
+A third 200-row human pass is now present at `human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv`. The same individual completed all three passes. H3 explicitly reports NOT_INDEPENDENT and prior exposure. It passed exact-ID, label, required-field, explanation and source-reference checks. H1-H3 and H2-H3 comparisons are within-person reassessment only; they do not provide independent inter-rater reliability. Exact results, per-criterion/condition tables, distributions and the record-level disagreement register are in `reconciliation/PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md` and `PHASE_5_THREE_HUMAN_PASS_DISAGREEMENT_REGISTER.csv`. AI streams remain advisory. PM03-C10/PM-C6 adjudication and 101 quarantine dispositions remain pending; Phase 5 stays OPEN.
+
+
+## Third within-person reassessment update (2026-12-27)
+
+A third 200-row human pass is present at `human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv`. The same individual completed all three passes. H3 explicitly reports NOT_INDEPENDENT and prior exposure. It passed exact-ID, label, required-field, explanation and source-reference checks. H1-H3 and H2-H3 comparisons are within-person reassessment only; no independent inter-rater reliability is claimed. Results and disagreement register are in `reconciliation/PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md` and `PHASE_5_THREE_HUMAN_PASS_DISAGREEMENT_REGISTER.csv`. AI streams remain advisory. PM03-C10/PM-C6 adjudication and all quarantine dispositions remain pending; Phase 5 stays OPEN.
+
+
+### Pass 3 change pattern
+
+Pass 3 distribution is 67 JUSTIFIED and 133 PARTIALLY_JUSTIFIED (+8 and -8 relative to H1; +9 and -9 relative to H2). Between H1 and H3, 32 cases moved from PARTIALLY_JUSTIFIED to JUSTIFIED and 24 moved from JUSTIFIED to PARTIALLY_JUSTIFIED; between H2 and H3, the counts are 32 and 23. Across all three passes, 56 cases have at least one differing label, including the prior H1/H2 case and 55 additional variable cases. These remain within-person reassessment differences and are not automatically adjudicated.
+
+
+**Clarification of earlier Reviewer 3 wording:** Pass 3 is complete as a third within-person reassessment by the same person who completed H1 and H2. It does not satisfy the independent-review requirement. No independent Reviewer 3 review has been completed.
