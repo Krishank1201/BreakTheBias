@@ -1,0 +1,11 @@
+﻿check_id,requirement,why_required,verification_method,status,evidence_reference,notes
+IR4-001,Genuinely different person from H1/H2/H3 participants,Required for independent inter-reviewer evaluation,Name/identity and participation check,NOT_VERIFIED,,
+IR4-002,Relevant product-management evaluation experience,Supports evidence and rubric assessment,Research-lead qualification review,NOT_VERIFIED,,
+IR4-003,Ability to assess evidence and reasoning,Required for semantic forensic review,Scope and exercise discussion,NOT_VERIFIED,,
+IR4-004,Familiarity with the PM rubric,Required to apply existing criterion anchors,Onboarding briefing and attestation,NOT_VERIFIED,,
+IR4-005,Conflict-of-interest declaration,Required to identify recusal concerns,Written declaration,NOT_VERIFIED,,
+IR4-006,Prior-involvement screening,Prevents hidden prior exposure or participation,Written prior-participation and exposure check,NOT_VERIFIED,,
+IR4-007,Independence attestation,Required to distinguish package blinding from person independence,Signed/dated attestation,NOT_VERIFIED,,
+IR4-008,Availability for all 200 records,Prevents partial or unrepresentative review,Capacity confirmation,NOT_VERIFIED,,
+IR4-009,Ability to provide substantive explanations,Required for every non-JUSTIFIED judgment,Written instructions acknowledgement,NOT_VERIFIED,,
+IR4-010,Agreement to confidentiality and data handling,Protects controlled package and submission,Written handling acknowledgement,NOT_VERIFIED,,
