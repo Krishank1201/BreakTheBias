@@ -1,0 +1,91 @@
+{
+  "audit_id": "BTB-FINAL-END-TO-END-AUDIT-2026-12-27",
+  "assessment": "NOT_DEMO_READY",
+  "scope": "Offline integration, reliability, security, dashboard, performance, and authorization review",
+  "live_provider_calls": 0,
+  "research_executions": 0,
+  "human_reviews_created": 0,
+  "authorization_state_changed": false,
+  "historical_outputs_modified_by_audit": false,
+  "research_status": {
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "phase7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "test_results": {
+    "full_pytest": {
+      "tests_collected": 209,
+      "passed": 206,
+      "failed": 3,
+      "failure": "Reviewer 4 / Phase 5 closure source-hash dependency mismatches; historical manifests were not regenerated"
+    },
+    "current_test_collection": 210,
+    "integration_subset": {
+      "passed": 81,
+      "failed": 0
+    },
+    "dashboard_tests_after_fixes": {
+      "passed": 10,
+      "failed": 0
+    },
+    "compile_and_import": "PASS",
+    "pip_check": "PASS",
+    "git_diff_check": "PASS"
+  },
+  "specialized_validators": {
+    "governance": "PASS_EXECUTION_UNAUTHORIZED",
+    "phase7_readiness": "BLOCKED_AS_EXPECTED",
+    "phase5_reviewer4_package": "FAIL_SOURCE_HASH_MISMATCH",
+    "phase5_quarantine_and_forensics": "PASS",
+    "phase5_quarantine_adjudication": "PASS",
+    "phase5_adjudication": "PASS",
+    "phase6_preparation": "PASS",
+    "research_paper_literature_critical_review": "PASS",
+    "phase5_c08": "FAIL_SOURCE_HASH_MISMATCH",
+    "phase5_reviewer3": "FAIL_SOURCE_HASH_MISMATCH",
+    "phase5_closure": "FAIL_REVIEWER4_MANIFEST_HASH_MISMATCH",
+    "reproducibility_cli": "NOT_RUN_REQUIRES_MANIFEST_ARGUMENT"
+  },
+  "browser": {
+    "navigation_sections": 8,
+    "candidate_profiles": 6,
+    "evidence_records": 24,
+    "stress_test_definitions": 13,
+    "stress_tests_executed": 0,
+    "proposed_models": 2,
+    "cross_model_comparisons_executed": 0,
+    "workflow_types": 5,
+    "provenance_rows": 66,
+    "mobile_viewport_css_pixels": 375,
+    "mobile_document_overflow": false,
+    "page_errors": 0
+  },
+  "performance": {
+    "dashboard_api_median_ms_5_samples": 1084.04,
+    "dashboard_api_response_bytes": 968455,
+    "dashboard_page_response_bytes": 838842,
+    "cold_start_to_first_api_ms_single_sample": 7214.3,
+    "synthetic_jsonl_rows": 3300,
+    "synthetic_jsonl_bytes": 20815390,
+    "synthetic_jsonl_load_ms": 1968.44,
+    "synthetic_jsonl_peak_traced_mib": 73.65
+  },
+  "severity_summary": {
+    "critical": 0,
+    "high": 1,
+    "medium": 3,
+    "low": 1,
+    "informational": 1
+  },
+  "limitations": [
+    "Historical Reviewer 4 and closure manifest source-hash validators fail pending provenance review",
+    "Dashboard is unauthenticated and intended for loopback use",
+    "Historical executions lack input/output hash, prompt snapshot, and Git revision fields",
+    "Cross-model comparisons are proposed only and stress definitions are not executed"
+  ],
+  "git": {
+    "committed": false,
+    "pushed": false
+  }
+}
