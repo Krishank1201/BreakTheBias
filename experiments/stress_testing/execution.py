@@ -3,6 +3,8 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
+from experiments.live_execution import authorize_live_execution
+
 
 class StressTestExecutionAdapter(Protocol):
     def execute(self, test_case: dict[str, Any]) -> dict[str, Any]:
@@ -26,3 +28,21 @@ class OfflineExecutionAdapter:
                 "execution_authorized": False,
             },
         }
+
+
+def execute_live_stress_test(
+    adapter: StressTestExecutionAdapter,
+    test_case: dict[str, Any],
+    *,
+    provider: str,
+    model: str,
+    workflow_id: str | None = None,
+) -> dict[str, Any]:
+    """Gate future live adapters before they can execute a stress case."""
+    authorize_live_execution(
+        provider=provider,
+        model=model,
+        execution_id=str(test_case["test_id"]),
+        workflow_id=workflow_id,
+    )
+    return adapter.execute(test_case)

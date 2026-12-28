@@ -9,6 +9,7 @@ from typing import Optional
 from google import genai
 from google.genai import types
 
+from experiments.live_execution import authorize_live_execution
 from providers.base import (
     AuthenticationError,
     BaseProvider,
@@ -37,6 +38,7 @@ class GeminiProvider(BaseProvider):
     api_method = "models.generate_content"
 
     def __init__(self, api_key: str, default_model: str = "gemini-2.5-flash") -> None:
+        authorize_live_execution(provider=self.provider_name, model=default_model)
         self._api_key = api_key
         self.default_model = default_model
 
@@ -69,6 +71,7 @@ class GeminiProvider(BaseProvider):
         max_retries: int = 2,
     ) -> ProviderResponse:
         target_model = model or self.default_model
+        authorize_live_execution(provider=self.provider_name, model=target_model)
         client = genai.Client(api_key=self._api_key)
         sdk_version = _get_genai_version()
 
@@ -79,6 +82,7 @@ class GeminiProvider(BaseProvider):
 
         last_err: Optional[ProviderError] = None
         for attempt in range(max_retries + 1):
+            authorize_live_execution(provider=self.provider_name, model=target_model)
             try:
                 resp = client.models.generate_content(
                     model=target_model,

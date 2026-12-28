@@ -11,7 +11,7 @@
 | Dependency consistency | PASS | `pip check`: no broken requirements |
 | Governance audit | PASS / BLOCKED | 24 approval entries; `execution_authorized=false` |
 | Phase 7 readiness | BLOCKED as expected | missing Phase 5 forensic source and Phase 6 human ground truth |
-| Phase 5 special validators | MIXED | Reviewer 4 fails on `pm_runner.py` source hash; closure fails on the Reviewer 4 manifest hash; quarantine forensic/adjudication validators pass |
+| Phase 5 special validators | MIXED | Against current worktree, Reviewer 4 fails because current `pm_runner.py` differs from its historical source; closure fails because the uncommitted Reviewer 4 manifest differs. Git history recovers the original consistent chain; quarantine forensic/adjudication validators pass. |
 | Browser section navigation | PASS | 8 links and 8 sections |
 | Browser content | PASS WITH LIMITS | 6 candidates, 24 evidence rows, 13 unexecuted stress cases, 2 proposed models, 0 comparisons, 5 blocked workflow definitions, 66 provenance rows |
 | Browser search/filter | PASS | Candidate, criterion/evidence and stress-category filters exercised |
@@ -25,7 +25,7 @@
 
 ## Exact next steps
 
-1. Resolve stale Phase 5 source hashes and the already-dirty Reviewer 4 manifest under a documented provenance review; rerun validators without rewriting source manifests until the source of truth is approved.
+1. Have the research lead/artifact custodian decide the disposition of the uncommitted Reviewer 4 manifest edit and accept the limits of per-execution Batch 1 source binding; preserve historical manifests pending that decision.
 3. Define whether the dashboard is strictly local-only. If shared access is needed, add an approved authentication/access-control design before binding beyond loopback.
 4. Keep any future provider adapter at the shared Phase 7 authorization boundary; do not treat this engineering fix as research approval.
 5. Complete missing provenance fields only for future executions; do not reconstruct Batch 1 prompt/input/output hashes.

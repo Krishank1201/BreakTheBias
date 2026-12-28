@@ -2,7 +2,7 @@
 
 ## Blocking
 
-1. **Artifact integrity:** Reviewer 4 and Phase 5 closure validators report source-hash mismatches. The Reviewer 4 manifest is already dirty, and the closure hash also mismatches the clean tracked Reviewer 4 manifest. Preserve current evidence and resolve through an explicit provenance review.
+1. **Historical runtime binding:** Git recovers the Batch 1 commit-associated runner and the original Reviewer 4 runner/package chain, but individual Batch 1 executions do not bind themselves to a runner revision. The current uncommitted Reviewer 4 manifest edit also breaks the closure pin in this worktree; the clean committed closure-to-Reviewer4 dependency is consistent after accounting for LF/CRLF normalization. Research-lead disposition is pending.
 
 ## Engineering limitations
 

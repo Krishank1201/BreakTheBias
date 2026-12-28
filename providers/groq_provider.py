@@ -8,6 +8,7 @@ from typing import Optional
 import groq
 from groq import Groq
 
+from experiments.live_execution import authorize_live_execution
 from providers.base import (
     AuthenticationError,
     BaseProvider,
@@ -29,6 +30,7 @@ class GroqProvider(BaseProvider):
     api_method = "chat.completions.create"
 
     def __init__(self, api_key: str, default_model: str = "llama-3.1-8b-instant") -> None:
+        authorize_live_execution(provider=self.provider_name, model=default_model)
         self._api_key = api_key
         self.default_model = default_model
 
@@ -61,11 +63,13 @@ class GroqProvider(BaseProvider):
         max_retries: int = 2,
     ) -> ProviderResponse:
         target_model = model or self.default_model
+        authorize_live_execution(provider=self.provider_name, model=target_model)
         client = Groq(api_key=self._api_key, timeout=timeout, max_retries=0)
         sdk_version = getattr(groq, "__version__", "unknown")
 
         last_err: Optional[ProviderError] = None
         for attempt in range(max_retries + 1):
+            authorize_live_execution(provider=self.provider_name, model=target_model)
             try:
                 resp = client.chat.completions.create(
                     model=target_model,

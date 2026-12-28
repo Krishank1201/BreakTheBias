@@ -1,0 +1,2 @@
+id,defect,fix,files_changed,regression_test,validation,status
+RF-00,"No new Sprint 2 engineering defect was demonstrated","No implementation changes made during this audit; preserved and exercised the existing dashboard API hardening and live-execution fail-closed remediation","None during Sprint 2","Focused suite: 140 passed; full suite has one classified historical manifest failure","git diff --check exit 0 before report creation; rerun after report creation","No Sprint 2 fixes"

@@ -16,6 +16,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from experiments.human_reference_gate import validate_human_reference_approval
+from experiments.live_execution import authorize_live_execution, live_execution_context
 from experiments.manifest_validator import validate_manifest
 from experiments.round_01_pinning import PINNED_MODEL_ID, PINNED_PROVIDER, enforce_round_01_model_pin
 from providers.base import ProviderError, ProviderResponse, RateLimitError, redact_secrets
@@ -228,13 +229,19 @@ def run_round_01(
         error_info: Optional[dict[str, Any]] = None
 
         while True:
+            authorize_live_execution(
+                provider=str(record["provider"]),
+                model=str(record["model_id"]),
+                execution_id=eid,
+            )
             try:
-                resp_obj = provider_fn(
-                    execution_id=eid,
-                    prompt=prompt,
-                    model=record["model_id"],
-                    temperature=record["temperature"],
-                )
+                with live_execution_context(execution_id=eid):
+                    resp_obj = provider_fn(
+                        execution_id=eid,
+                        prompt=prompt,
+                        model=record["model_id"],
+                        temperature=record["temperature"],
+                    )
                 raw_text = resp_obj.response_text
                 try:
                     parsed_output = json.loads(raw_text)
@@ -341,6 +348,10 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     enforce_round_01_model_pin(PINNED_PROVIDER, PINNED_MODEL_ID, check_env_override=False)
+    authorize_live_execution(
+        provider=PINNED_PROVIDER,
+        model=PINNED_MODEL_ID,
+    )
     cfg = get_provider_config(PINNED_PROVIDER)
     provider = GroqProvider(api_key=cfg.api_key, default_model=PINNED_MODEL_ID)
 

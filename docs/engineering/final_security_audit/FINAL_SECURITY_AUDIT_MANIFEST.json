@@ -1,0 +1,243 @@
+{
+  "audit": {
+    "title": "Break the Bias Final Security, Integration and Reproducibility Audit",
+    "timestamp": "2026-12-28T09:31:11.6528777+05:30",
+    "verdict": "DEMO_READY_WITH_LIMITATIONS",
+    "scope": "Offline engineering audit; no live provider calls, research experiments, commits, or pushes",
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "phase7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "git": {
+    "branch": "main",
+    "head": "db5597d1695364e2c633113dde7c228a08701f1a",
+    "ahead_behind_origin_main": {
+      "ahead": 1,
+      "behind": 0
+    },
+    "worktree_dirty": true,
+    "commit_created": false,
+    "push_performed": false,
+    "final_status_entries": [
+      "M .env.example",
+      "M .gitignore",
+      "M README.md",
+      "M dashboard/app.py",
+      "M docs/engineering/final_audit/AUTHORIZATION_REMEDIATION_REPORT.md",
+      "M docs/engineering/final_audit/END_TO_END_INTEGRATION_REPORT.md",
+      "M docs/engineering/final_audit/FINAL_AUDIT_MANIFEST.json",
+      "M docs/engineering/final_audit/FINAL_DEMO_READINESS_CHECKLIST.md",
+      "M docs/engineering/final_audit/KNOWN_LIMITATIONS_AND_REMAINING_WORK.md",
+      "M docs/engineering/final_audit/SECURITY_AND_RELIABILITY_AUDIT.md",
+      "M docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "M experiments/baseline_runner.py",
+      "M experiments/cross_model/standard_interface.py",
+      "M experiments/pm_runner.py",
+      "M experiments/reproducibility.py",
+      "M experiments/stress_testing/execution.py",
+      "M providers/__init__.py",
+      "M providers/gemini_provider.py",
+      "M providers/groq_provider.py",
+      "M tests/test_dashboard.py",
+      "M tests/test_live_execution_authorization.py",
+      "M tests/test_pm_pipeline.py",
+      "M tests/test_providers.py",
+      "M tests/test_reproducibility.py",
+      "M tests/test_round_01_pipeline.py",
+      "?? docs/engineering/dashboard_api_hardening/",
+      "?? docs/engineering/final_security_audit/",
+      "?? docs/engineering/regression_audit/",
+      "?? docs/research_redesign/governance/provenance_reconciliation/"
+    ],
+    "preservation": "Existing tracked and untracked work, including the Reviewer 4 manifest edit and one-commit-ahead branch, was preserved."
+  },
+  "environment": {
+    "os": "Windows",
+    "pytest_runtime": "Python 3.10.11",
+    "declared_python_requirement": ">=3.11",
+    "additional_runtime": "Python 3.13.2",
+    "python313_compileall": {
+      "command": "py -3.13 -m compileall -q dashboard experiments providers tests",
+      "exit_code": 0
+    },
+    "python313_dependency_install": "Not completed: isolated install failed with PyPI TLS DECRYPTION_FAILED_OR_BAD_RECORD_MAC; pytest was not run on Python 3.13."
+  },
+  "tests": {
+    "focused": {
+      "command": "python -m pytest -q tests/test_reproducibility.py tests/test_live_execution_authorization.py tests/test_dashboard.py tests/test_pm_assets.py tests/test_pm_pipeline.py tests/test_round_01_pipeline.py tests/test_providers.py tests/test_stress_testing.py tests/test_cross_model.py tests/test_orchestration.py",
+      "exit_code": 0,
+      "passed": 120,
+      "failed": 0,
+      "skipped": 1
+    },
+    "full_suite": {
+      "command": "python -m pytest -q",
+      "execution_location": "%LOCALAPPDATA%\\Temp\\BreakTheBias-sprint3-suite-20261228-0945",
+      "exit_code": 1,
+      "passed": 236,
+      "failed": 1,
+      "skipped": 1,
+      "failure": "Phase5ClosurePackageTests.test_source_artifacts_unchanged; existing Reviewer 4 manifest source hash/size mismatch."
+    },
+    "whitespace": {
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  },
+  "validators": {
+    "passed": 8,
+    "historical_hash_failures": 4,
+    "phase7": "Blocked as expected; readiness command exits 2 with execution_authorized=false.",
+    "historical_failures": [
+      "Reviewer 4 package",
+      "Reviewer 3 package",
+      "Phase 5 closure package",
+      "C08 reference mapping"
+    ],
+    "passed_validators": [
+      "Research governance audit",
+      "Quarantine forensic package (human disposition pending)",
+      "Quarantine adjudication (preparation only)",
+      "Quarantine adjudication packets",
+      "Phase 6 preparation",
+      "Research paper",
+      "Literature review",
+      "Critical review"
+    ],
+    "method": "Read-only/write-guarded validation evidence from the current regression audit; validator details and classifications are in the regression audit test matrix."
+  },
+  "integration": {
+    "dashboard_sections_verified": 8,
+    "synthetic_candidates": 6,
+    "evidence_records": 24,
+    "pm_requests_prepared": 66,
+    "stress_tests_not_executed": 13,
+    "cross_model_state": "PROPOSED_NOT_EXECUTED",
+    "orchestration_workflow_types_blocked": 5,
+    "eligible_executions": 25,
+    "eligible_review_records": 200,
+    "quarantined_executions": 34,
+    "quarantine_issues": 101,
+    "eligible_quarantine_overlap": 0,
+    "historical_result_aggregate": {
+      "success": 64,
+      "error": 2
+    },
+    "provenance_records_marked_verified": 0
+  },
+  "performance_observations": {
+    "dashboard_state_load_median_ms": 24.39,
+    "dashboard_filter_median_ms": 0.03,
+    "dashboard_render_median_ms": 39.56,
+    "research_api_12_request_median_ms": 65.18,
+    "research_api_response_bytes": 968832,
+    "synthetic_jsonl_records": 10000,
+    "synthetic_jsonl_bytes": 3020000,
+    "synthetic_jsonl_load_ms": 963.29,
+    "mock_pm_dry_run_66_requests_5_repeats_median_ms": 27.15,
+    "checkpoint_1000_task_save_ms": 3.43,
+    "checkpoint_1000_task_load_ms": 0.99,
+    "checkpoint_1000_task_resume_ms": 0.36,
+    "memory_measurement": "Not captured; see performance report limitation."
+  },
+  "historical_provenance": {
+    "reviewer4_original_runner_git_commit_prefix": "175c0fc7",
+    "historical_runner_manifest_hash_prefix": "37695065",
+    "historical_runner_size_bytes": 22583,
+    "closure_expected_reviewer4_manifest_hash_prefix": "10d5e58e",
+    "closure_expected_reviewer4_manifest_size_bytes": 3741,
+    "git_stored_reviewer4_manifest_hash_prefix": "572a7a35",
+    "git_stored_reviewer4_manifest_size_bytes": 3633,
+    "current_worktree_reviewer4_manifest": "Uncommitted edit preserved; authorship/rationale unresolved.",
+    "reconciliation_status": "Unresolved pending artifact-custodian and research-lead approval; no manifests or historical records changed."
+  },
+  "security_findings": {
+    "fixed": 2,
+    "residual": 1,
+    "fixed_ids": [
+      "SEC-01",
+      "SEC-02"
+    ],
+    "residual_ids": [
+      "SEC-03"
+    ],
+    "credential_scan": "No high-confidence common credential patterns found in the worktree or reachable Git history; bounded scan, not exhaustive."
+  },
+  "file_hashes": {
+    "algorithm": "SHA-256",
+    "self_hash_excluded": "FINAL_SECURITY_AUDIT_MANIFEST.json cannot contain its own final hash without a self-reference. Its actual hash is recorded in the completion response.",
+    "audit_deliverables": [
+      {
+        "path": "FINAL_SECURITY_AUDIT_REPORT.md",
+        "size_bytes": 5089,
+        "sha256": "44426cd566f4ed6058a9561c7b56e4ce02e635944550e3e3c79600b4bf7a6e51"
+      },
+      {
+        "path": "AUTHORIZATION_PATH_AUDIT.md",
+        "size_bytes": 2924,
+        "sha256": "03d63a8e6651962ce1b675b10e2d56016961a270f3f2ed9e3e766e1342cf0c3b"
+      },
+      {
+        "path": "REPRODUCIBILITY_AUDIT.md",
+        "size_bytes": 3303,
+        "sha256": "5c05a4c23d55d8218677dce227d0cf36ceff93a1e255e384411577c4e96078e5"
+      },
+      {
+        "path": "DATA_INTEGRITY_AUDIT.md",
+        "size_bytes": 2036,
+        "sha256": "dd0b5680822cc7f184bab7229b1ebe2aa084a573f5d0c3952c2f3c623b7e7847"
+      },
+      {
+        "path": "INTEGRATION_TEST_REPORT.md",
+        "size_bytes": 2058,
+        "sha256": "008701335ccb62333fed0092c320fc303786646ce2186eb2443c117dd9959b1f"
+      },
+      {
+        "path": "PERFORMANCE_AND_RELIABILITY_REPORT.md",
+        "size_bytes": 1785,
+        "sha256": "c0fa3c81d3140f8f457a2e50f5adc93174fcb9877a4344f2e447e4171ee7a048"
+      },
+      {
+        "path": "DEPENDENCY_AND_DEPLOYMENT_READINESS.md",
+        "size_bytes": 2086,
+        "sha256": "381bb815f1f6c69a977ab379c12a43c9fead49a44b8913bb803fc88c722d9541"
+      },
+      {
+        "path": "SECURITY_FINDINGS_REGISTER.csv",
+        "size_bytes": 1695,
+        "sha256": "3839759dce581f703ea296c607dbdc385bda74c04fa4960bbd049e7ef703a930"
+      }
+    ],
+    "remediated_source_and_test_files": [
+      {
+        "path": "experiments/reproducibility.py",
+        "sha256": "666a72135e50efb5859a66092b1312961870cce60152b1d6f2d6ed77d76e6001"
+      },
+      {
+        "path": "experiments/baseline_runner.py",
+        "sha256": "be576c7586265ceb826dee1b831274f9ab59a8d0ed9d674937cb7c846bbbc0d2"
+      },
+      {
+        "path": "providers/__init__.py",
+        "sha256": "a9799b6c81e9bae13d36d7f09648cc0173cbe16674b0edb692a44560854d5544"
+      },
+      {
+        "path": "providers/groq_provider.py",
+        "sha256": "dbb0f2fefeb637f1806e8cef3794f233744ce3b183812091f774eb322284983b"
+      },
+      {
+        "path": "providers/gemini_provider.py",
+        "sha256": "776c639bcddd569faeed900bbdc40ff8fbf2ddb3457cf0617433fd38c940d4d8"
+      },
+      {
+        "path": "tests/test_reproducibility.py",
+        "sha256": "bee6b90c3db4bf5e86ff98374eb49a4b95851b1e3e3df67d464180e7b79e0ab7"
+      },
+      {
+        "path": "tests/test_live_execution_authorization.py",
+        "sha256": "e599e74d137bd2b66047fa249ef7f270978db09897d9b3bbe43fb517cb96a2e1"
+      }
+    ]
+  }
+}

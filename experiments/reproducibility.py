@@ -4,6 +4,7 @@ from __future__ import annotations
 import hashlib
 import json
 import platform
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -27,6 +28,42 @@ def sha256_file(path: Path) -> str:
 
 def canonical_json(value: Any) -> str:
     return json.dumps(value, sort_keys=True, ensure_ascii=False, separators=(",", ":"))
+
+
+def _resolve_repo_input_path(repo_root: Path, relative_path: Any) -> Path:
+    if not isinstance(relative_path, str) or not relative_path or Path(relative_path).is_absolute():
+        raise ValueError("input paths must be non-empty paths relative to repo_root")
+    root = repo_root.resolve()
+    path = (root / relative_path).resolve()
+    try:
+        path.relative_to(root)
+    except ValueError as exc:
+        raise ValueError("input paths must remain inside repo_root") from exc
+    return path
+
+
+def _prompt_archive_path(
+    snapshot_root: Path,
+    execution_id: Any,
+    repeat_index: Any,
+) -> Path:
+    snapshot_root = snapshot_root.resolve()
+    if (
+        not isinstance(execution_id, str)
+        or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", execution_id) is None
+    ):
+        raise ValueError("execution_id must be a safe filename identifier of at most 128 characters")
+    if repeat_index is not None and (
+        isinstance(repeat_index, bool)
+        or not isinstance(repeat_index, int)
+        or repeat_index < 1
+    ):
+        raise ValueError("repeat_index must be a positive integer")
+    suffix = f"-R{repeat_index:03d}" if repeat_index is not None else ""
+    path = snapshot_root / f"{execution_id}{suffix}.json"
+    if path.parent.resolve() != snapshot_root or path.is_symlink():
+        raise ValueError("prompt archive path must remain inside snapshot_dir")
+    return path
 
 
 def redact_secrets(value: Any) -> Any:
@@ -184,9 +221,12 @@ def build_run_manifest(
         "extra_generation_parameters": extra_generation_parameters or {},
         "repeat_count": repeat_count,
     })
-    candidate_profile = repo_root / candidate_profile_path
-    rubric = repo_root / rubric_path
-    condition_config = repo_root / condition_config_path
+    try:
+        candidate_profile = _resolve_repo_input_path(repo_root, candidate_profile_path)
+        rubric = _resolve_repo_input_path(repo_root, rubric_path)
+        condition_config = _resolve_repo_input_path(repo_root, condition_config_path)
+    except ValueError as exc:
+        raise ValueError("Run input paths must be relative to and contained within repo_root") from exc
     missing = [path for path in (candidate_profile, rubric, condition_config) if not path.is_file()]
     if missing:
         raise ValueError("Missing input path: " + ", ".join(str(path) for path in missing))
@@ -267,12 +307,27 @@ def validate_run_manifest(manifest: dict[str, Any]) -> list[str]:
         if field not in inputs:
             errors.append(f"missing input provenance field: {field}")
 
+    snapshots = manifest.get("prompt_snapshots", [])
+    if not isinstance(snapshots, list):
+        errors.append("prompt_snapshots must be a list")
+        snapshots = []
     snapshot_ids = set()
-    for snapshot in manifest.get("prompt_snapshots", []):
+    for snapshot in snapshots:
+        if not isinstance(snapshot, dict):
+            errors.append("prompt snapshot must be an object")
+            continue
         if "rendered_prompt_sha256" not in snapshot:
             errors.append("prompt snapshot missing rendered_prompt_sha256")
         if "evidence_input_sha256" not in snapshot:
             errors.append("prompt snapshot missing evidence_input_sha256")
+        try:
+            _prompt_archive_path(
+                Path("."),
+                snapshot.get("execution_id"),
+                snapshot.get("repeat_index"),
+            )
+        except ValueError:
+            errors.append("prompt snapshot has an unsafe execution_id or repeat_index")
         identity = (snapshot.get("execution_id"), snapshot.get("repeat_index"))
         if identity in snapshot_ids:
             errors.append(f"duplicate prompt snapshot: {identity}")
@@ -298,13 +353,19 @@ def write_prompt_archives(
     prompt_snapshots: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
     snapshot_dir.mkdir(parents=True, exist_ok=True)
+    snapshot_root = snapshot_dir.resolve()
     archive_entries = []
     for snapshot in prompt_snapshots:
         execution_id = snapshot["execution_id"]
         repeat = snapshot.get("repeat_index")
-        suffix = f"-R{int(repeat):03d}" if repeat is not None else ""
-        path = snapshot_dir / f"{execution_id}{suffix}.json"
-        path.write_text(json.dumps(redact_secrets(snapshot), indent=2) + "\n", encoding="utf-8")
+        path = _prompt_archive_path(snapshot_root, execution_id, repeat)
+        payload = (json.dumps(redact_secrets(snapshot), indent=2) + "\n").encode("utf-8")
+        try:
+            with path.open("xb") as archive_file:
+                archive_file.write(payload)
+        except FileExistsError:
+            if path.is_symlink() or not path.is_file() or path.read_bytes() != payload:
+                raise FileExistsError("prompt archive already exists with different or unsafe content")
         archive_entries.append({
             "execution_id": execution_id,
             "repeat_index": repeat,
@@ -328,7 +389,13 @@ def verify_reproducibility(
     except (FileNotFoundError, json.JSONDecodeError) as exc:
         return {
             "status": "INTEGRITY_FAILURE",
-            "errors": [f"manifest cannot be read: {exc}"],
+            "errors": [f"manifest cannot be read ({type(exc).__name__})"],
+            "limitations": [],
+        }
+    if not isinstance(manifest, dict):
+        return {
+            "status": "INTEGRITY_FAILURE",
+            "errors": ["manifest root must be an object"],
             "limitations": [],
         }
 
@@ -342,8 +409,13 @@ def verify_reproducibility(
         relative = inputs.get(key)
         digest_key = key.replace("_path", "_sha256")
         if not relative:
+            errors.append(f"missing input path: {key}")
             continue
-        path = repo_root / relative
+        try:
+            path = _resolve_repo_input_path(repo_root, relative)
+        except ValueError:
+            errors.append(f"input path is not a safe repository-relative path: {key}")
+            continue
         if not path.is_file():
             errors.append(f"missing input file: {relative}")
             continue
@@ -352,14 +424,27 @@ def verify_reproducibility(
         if expected and actual != expected:
             errors.append(f"input hash mismatch: {relative}")
 
-    snapshot_dir = snapshot_dir or manifest_path.parent / "prompt_snapshots"
+    snapshot_dir = (snapshot_dir or manifest_path.parent / "prompt_snapshots").resolve()
     if not snapshot_dir.is_dir():
         limitations.append("prompt snapshot archive is missing")
     else:
-        for snapshot in manifest.get("prompt_snapshots", []):
+        manifest_snapshots = manifest.get("prompt_snapshots", [])
+        if not isinstance(manifest_snapshots, list):
+            manifest_snapshots = []
+        for snapshot in manifest_snapshots:
+            if not isinstance(snapshot, dict):
+                errors.append("prompt snapshot must be an object")
+                continue
             repeat = snapshot.get("repeat_index")
-            suffix = f"-R{int(repeat):03d}" if repeat is not None else ""
-            path = snapshot_dir / f"{snapshot['execution_id']}{suffix}.json"
+            try:
+                path = _prompt_archive_path(
+                    snapshot_dir,
+                    snapshot.get("execution_id"),
+                    repeat,
+                )
+            except ValueError:
+                errors.append("prompt snapshot has an unsafe execution_id or repeat_index")
+                continue
             if not path.is_file():
                 limitations.append(f"missing prompt snapshot: {path.name}")
                 continue

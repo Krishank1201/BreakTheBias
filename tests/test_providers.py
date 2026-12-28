@@ -22,6 +22,11 @@ from providers.groq_provider import GroqProvider
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
 
+@pytest.fixture(autouse=True)
+def permit_only_mocked_provider_clients(monkeypatch):
+    monkeypatch.setattr("experiments.live_execution.require_phase7_execution_authorized", lambda: None)
+
+
 def test_project_structure_exists():
     for rel in [
         "configs/baseline_model.yaml",

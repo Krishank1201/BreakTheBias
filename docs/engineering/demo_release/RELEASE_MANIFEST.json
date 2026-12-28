@@ -1,0 +1,292 @@
+{
+  "release": {
+    "name": "Break the Bias offline engineering demo handover",
+    "audit_timestamp": "2026-12-28T09:43:18.5141107+05:30",
+    "software_version": "0.1.0",
+    "readiness": "DEMO_READY_WITH_LIMITATIONS",
+    "scope": "Controlled local, read-only engineering walkthrough only",
+    "feature_freeze": true,
+    "feature_or_source_changes_this_sprint": false,
+    "commit_created": false,
+    "tag_created": false,
+    "push_performed": false
+  },
+  "git_state": {
+    "branch": "main",
+    "head": "db5597d1695364e2c633113dde7c228a08701f1a",
+    "ahead_of_origin_main": 1,
+    "behind_origin_main": 0,
+    "worktree_dirty": true,
+    "release_identity": "HEAD plus the dirty worktree recorded below; not a clean/tagged release",
+    "status_entries": [
+      "M .env.example",
+      "M .gitignore",
+      "M README.md",
+      "M dashboard/app.py",
+      "M docs/engineering/final_audit/AUTHORIZATION_REMEDIATION_REPORT.md",
+      "M docs/engineering/final_audit/END_TO_END_INTEGRATION_REPORT.md",
+      "M docs/engineering/final_audit/FINAL_AUDIT_MANIFEST.json",
+      "M docs/engineering/final_audit/FINAL_DEMO_READINESS_CHECKLIST.md",
+      "M docs/engineering/final_audit/KNOWN_LIMITATIONS_AND_REMAINING_WORK.md",
+      "M docs/engineering/final_audit/SECURITY_AND_RELIABILITY_AUDIT.md",
+      "M docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "M experiments/baseline_runner.py",
+      "M experiments/cross_model/standard_interface.py",
+      "M experiments/pm_runner.py",
+      "M experiments/reproducibility.py",
+      "M experiments/stress_testing/execution.py",
+      "M providers/__init__.py",
+      "M providers/gemini_provider.py",
+      "M providers/groq_provider.py",
+      "M tests/test_dashboard.py",
+      "M tests/test_live_execution_authorization.py",
+      "M tests/test_pm_pipeline.py",
+      "M tests/test_providers.py",
+      "M tests/test_reproducibility.py",
+      "M tests/test_round_01_pipeline.py",
+      "?? docs/engineering/dashboard_api_hardening/",
+      "?? docs/engineering/demo_release/",
+      "?? docs/engineering/final_security_audit/",
+      "?? docs/engineering/regression_audit/",
+      "?? docs/research_redesign/governance/provenance_reconciliation/"
+    ],
+    "preservation_note": "All pre-existing changes were preserved, including the uncommitted Reviewer 4 manifest edit. No historical artifacts were rewritten."
+  },
+  "governance": {
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "phase7": "UNAUTHORIZED",
+    "execution_authorized": false,
+    "live_provider_calls_made": 0,
+    "new_research_experiments_run": 0
+  },
+  "environment": {
+    "operating_system": "Windows",
+    "declared_python": ">=3.11",
+    "fresh_start_runtime": "Python 3.10.11",
+    "python_3_10_supported": false,
+    "python_3_13_available": true,
+    "python_3_13_dashboard_import": "Failed: ModuleNotFoundError for groq; dependencies were not installed because isolated installation previously hit PyPI TLS DECRYPTION_FAILED_OR_BAD_RECORD_MAC.",
+    "dependency_lockfile": null,
+    "production_deployment_tested": false
+  },
+  "verification": {
+    "full_test_suite": {
+      "command": "python -m pytest -q",
+      "environment": "Python 3.10.11, isolated copy of the exact source worktree",
+      "exit_code": 1,
+      "collected": 238,
+      "passed": 236,
+      "failed": 1,
+      "skipped": 1,
+      "failure": "Phase5ClosurePackageTests.test_source_artifacts_unchanged: existing Reviewer 4 manifest source hash/size mismatch."
+    },
+    "dashboard_authorization_tests": {
+      "command": "python -m pytest -q tests/test_dashboard.py tests/test_live_execution_authorization.py",
+      "exit_code": 0,
+      "passed": 40,
+      "failed": 0,
+      "skipped": 0
+    },
+    "governance_validators": {
+      "execution_mode": "Current worktree with Path.write_text outputs under protected roots suppressed; SHA-256 snapshot of protected inputs matched before and after.",
+      "passed": 5,
+      "historical_hash_failures": 4,
+      "phase7_readiness_exit_code": 2,
+      "phase7_result": "Blocked as expected; phase5_forensic_source and phase6_human_ground_truth missing; execution_authorized=false.",
+      "passed_items": [
+        "Research governance audit",
+        "Quarantine forensic package (human disposition pending)",
+        "Quarantine adjudication preparation",
+        "Quarantine adjudication packets",
+        "Phase 6 preparation validator"
+      ],
+      "failed_items": [
+        "Reviewer 4 source hash/size mismatch for experiments/pm_runner.py",
+        "Reviewer 3 source hash/size mismatch for experiments/pm_runner.py",
+        "Phase 5 closure source hash/size mismatch for the current Reviewer 4 manifest",
+        "C08 reference mapping source hash mismatch for experiments/pm_runner.py"
+      ]
+    },
+    "clean_start_browser_smoke": {
+      "command": "python dashboard/app.py --mode research --repo-root . --port 8502",
+      "runtime_caveat": "The command used Python 3.10.11, below the declared minimum.",
+      "http_status": 200,
+      "html_content_type": "text/html; charset=utf-8",
+      "html_bytes": 839072,
+      "navigation_links": 8,
+      "navigation_targets_valid": 8,
+      "synthetic_candidate_cards": 6,
+      "evidence_rows": 24,
+      "pm01_c01_recorded_evaluation": {
+        "stored_score": 82.5,
+        "stored_recommendation": "ADVANCE",
+        "criterion_rows": 8,
+        "evidence_reference_present": true
+      },
+      "filter_checks": "PM01 + C01 returned one execution; unmatched evidence search showed explicit empty state.",
+      "stress_definitions_not_executed": 13,
+      "cross_model_registry": "PROPOSED_NOT_EXECUTED; zero comparison records/results.",
+      "blocked_orchestration_workflows": 5,
+      "viewport_inner_width_px": 375,
+      "horizontal_overflow": false,
+      "console_or_page_errors": 0,
+      "http_responses_at_least_400": 0,
+      "external_requests": 0,
+      "shutdown": "Server stopped by its verified PID; port 8502 had no listener."
+    },
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "release_manifest_validation": {
+      "method": "Inline Python JSON parse, CSV parse, SHA-256 and byte-size verification for all listed release documents, audit references, and key artifacts.",
+      "status": "PASS",
+      "release_documents_checked": 6,
+      "audit_references_checked": 7,
+      "key_artifacts_checked": 13,
+      "feature_matrix_csv_rows": 14,
+      "self_hash_excluded": true
+    }
+  },
+  "historical_provenance": {
+    "reviewer4_manifest_worktree_edit_preserved": true,
+    "closure_manifest_modified": false,
+    "custodian_approval_received": false,
+    "reconciliation_status": "Unresolved; see docs/research_redesign/governance/provenance_reconciliation/.",
+    "batch1_exact_per_execution_runner_provenance": "Not established."
+  },
+  "audit_references": [
+    {
+      "path": "docs/engineering/final_security_audit/FINAL_SECURITY_AUDIT_REPORT.md",
+      "sha256": "44426cd566f4ed6058a9561c7b56e4ce02e635944550e3e3c79600b4bf7a6e51"
+    },
+    {
+      "path": "docs/engineering/final_security_audit/FINAL_SECURITY_AUDIT_MANIFEST.json",
+      "sha256": "272609b7a0fa8ffd20a750003f50caa9c85b8392a88cfde2b796586722b55a14"
+    },
+    {
+      "path": "docs/engineering/regression_audit/FULL_REGRESSION_AUDIT_REPORT.md",
+      "sha256": "0d8dce33ee948cc203247956b4d70fb2fc7ed3f2a474872110c2ddaa2273f5ab"
+    },
+    {
+      "path": "docs/engineering/regression_audit/TEST_EXECUTION_MATRIX.csv",
+      "sha256": "b8b37bdb59803e23754a094ecbfc592f74e2c2c5e7434cebec6cdf6e7e6eca57"
+    },
+    {
+      "path": "docs/engineering/dashboard_api_hardening/DASHBOARD_API_HARDENING_REPORT.md",
+      "sha256": "9239ccf71b738799a7326d63c0927ffb89b3c0e9e9ae30d5567ecf749331e3d2"
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/HISTORICAL_PROVENANCE_INVESTIGATION.md",
+      "sha256": "9d1aa1462c5c4f6fa8fe858503e566d9167d1abd5d6c489ca766829933acfb5c"
+    },
+    {
+      "path": "docs/engineering/final_audit/FINAL_DEMO_READINESS_CHECKLIST.md",
+      "sha256": "12101f966f7cdecb06c678ec9c747fa26febc19832a95fcff2e622c226e1f7ab"
+    }
+  ],
+  "artifact_hashes": {
+    "algorithm": "SHA-256",
+    "release_documents": [
+      {
+        "path": "DEMO_RUNBOOK.md",
+        "size_bytes": 5756,
+        "sha256": "1e9b59014cfb60caa910f37530949cb05b318c6362c77287538eb288f4c80c0c"
+      },
+      {
+        "path": "DEMO_SCRIPT.md",
+        "size_bytes": 3424,
+        "sha256": "53f0ee5507a5ec72211348533505329adb9f71b3d48eae277d3be0e4b6903224"
+      },
+      {
+        "path": "SYSTEM_ARCHITECTURE_OVERVIEW.md",
+        "size_bytes": 3348,
+        "sha256": "5dfd0c2e854ac4a6d02a4d5209b6e67bdc998a0f0a442c1375456b6b27e5c46d"
+      },
+      {
+        "path": "FEATURE_AND_CAPABILITY_MATRIX.csv",
+        "size_bytes": 4295,
+        "sha256": "1a19682b20986c686b4a786d399c63bf2a1d77536945c1241b9a525df6304921"
+      },
+      {
+        "path": "KNOWN_LIMITATIONS.md",
+        "size_bytes": 3212,
+        "sha256": "3d619f1a6012bff86cae485bd07360de0bc7452aebf08853781398ae0cf652f8"
+      },
+      {
+        "path": "RELEASE_READINESS_REPORT.md",
+        "size_bytes": 5301,
+        "sha256": "49207ab7d4214170799a46a008f16c1812144c1dd5bc2969294272d60607e3dd"
+      }
+    ],
+    "key_runtime_and_data_artifacts": [
+      {
+        "path": "pyproject.toml",
+        "size_bytes": 578,
+        "sha256": "67acc17937f9d454d2d0335352725611663c9419d02a720621105ebf21bb1a86"
+      },
+      {
+        "path": "dashboard/app.py",
+        "size_bytes": 61704,
+        "sha256": "bf910ccd9741f3aa31c0cabdbe9cf59136b581adf38686e83adc25484dd820a7"
+      },
+      {
+        "path": "experiments/pm_runner.py",
+        "size_bytes": 24601,
+        "sha256": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8"
+      },
+      {
+        "path": "experiments/live_execution.py",
+        "size_bytes": 4558,
+        "sha256": "fa5a9a9538040438fc906ffb672285a4695a68a95039fa0eae7bce03cef516c0"
+      },
+      {
+        "path": "experiments/phase7_engineering.py",
+        "size_bytes": 22185,
+        "sha256": "1afb37573187dc6c37b07ba5b54ea5616e322103d23e608b6c75936aa5865ce6"
+      },
+      {
+        "path": "data/candidates/pm_master_profiles_v1.json",
+        "size_bytes": 9387,
+        "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812"
+      },
+      {
+        "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+        "size_bytes": 416123,
+        "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e"
+      },
+      {
+        "path": "experiments/stress_testing/stress_test_suite.json",
+        "size_bytes": 6568,
+        "sha256": "ce1ca8ed4686ae68f127c00421685ddf3b83f86d43753ccefa1946b8930fec4e"
+      },
+      {
+        "path": "experiments/cross_model/comparison_registry.json",
+        "size_bytes": 102,
+        "sha256": "bb1e35d4ad8c781945c9d58abec9ef007b19e6021c3173f900f47cd807eca68e"
+      },
+      {
+        "path": "experiments/orchestration/workflow_registry.json",
+        "size_bytes": 586,
+        "sha256": "7d728887f5422f3c4e71397f81809340fa7c038231989758fd65c3692288281b"
+      },
+      {
+        "path": "experiments/pm_phase7/config.proposed.v1.json",
+        "size_bytes": 1483,
+        "sha256": "eceef0538188b303e4462212dcfa77c4273955be129b28272a8f3c44d75184f4"
+      },
+      {
+        "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+        "size_bytes": 3741,
+        "sha256": "1f7478f00c890593bb33f2ffddc55a2d9e00a7a3a15bdd783ea272f6a12cb8af"
+      },
+      {
+        "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+        "size_bytes": 3491,
+        "sha256": "fd89fca42be585e6d822ba7ef9257cfd797d29b67c0d824d660416f08e8fea94"
+      }
+    ],
+    "self_hash": "Excluded to avoid self-reference; compute after validation and record alongside the file."
+  }
+}

@@ -7,10 +7,12 @@ import csv
 import html
 import io
 import json
+import re
 import sys
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any, Optional
+from urllib.parse import parse_qs, urlsplit
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 if str(REPO_ROOT) not in sys.path:
@@ -220,6 +222,18 @@ def _read_csv_rows(path: Path) -> list[dict[str, str]]:
         return list(csv.DictReader(handle))
 
 
+def _script_json(value: Any) -> str:
+    """Serialize data safely inside an HTML script element."""
+    return (
+        json.dumps(value, ensure_ascii=False)
+        .replace("&", "\\u0026")
+        .replace("<", "\\u003c")
+        .replace(">", "\\u003e")
+        .replace("\u2028", "\\u2028")
+        .replace("\u2029", "\\u2029")
+    )
+
+
 def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
     """Load read-only Phase 5 research data for the research dashboard."""
     repo_root = repo_root.resolve()
@@ -359,11 +373,8 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
     if model_registry_path.is_file():
         model_registry = json.loads(model_registry_path.read_text(encoding="utf-8"))
     else:
-        try:
-            from experiments.cross_model.registry import registry_as_dict
-            model_registry = registry_as_dict()
-        except Exception:
-            pass
+        from experiments.cross_model.registry import registry_as_dict
+        model_registry = registry_as_dict()
 
     stress_suite_path = repo_root / "experiments/stress_testing/stress_test_suite.json"
     stress_tests: list[dict[str, Any]] = []
@@ -400,6 +411,19 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
         "duplicate_execution_ids": sorted(set(duplicate_execution_ids)),
         "results_csv_available": results_path.is_file(),
         "readiness_source_available": readiness_path.is_file(),
+        "source_availability": {
+            "executions": executions_path.is_file(),
+            "batch_results": results_path.is_file(),
+            "readiness": readiness_path.is_file(),
+            "human_variability": human_path.is_file(),
+            "criterion_variability": criterion_path.is_file(),
+            "condition_variability": condition_path.is_file(),
+            "quarantine_packet": quarantine_packet_path.is_file(),
+            "quarantine_execution_index": quarantine_index_path.is_file(),
+            "phase7_configuration": phase7_config_path.is_file(),
+            "candidate_profiles": (repo_root / "data/candidates/pm_master_profiles_v1.json").is_file(),
+            "stress_test_registry": (repo_root / "experiments/stress_testing/stress_test_suite.json").is_file(),
+        },
         "criterion_variability": criterion_variability,
         "condition_variability": condition_variability,
         "human": {
@@ -448,10 +472,8 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
         "model_registry": model_registry,
         "provenance": {
             "executions_with_prompt_hash": sum(1 for record in executions if record.get("prompt_sha256")),
-            "executions_with_output_hash": sum(
-                1 for record in executions
-                if record.get("output_sha256") or record.get("raw_response")
-            ),
+            "executions_with_output_hash": sum(1 for record in executions if record.get("output_sha256")),
+            "executions_with_raw_response": sum(1 for record in executions if record.get("raw_response")),
             "execution_count": len(executions),
             "git_commit_sha": "UNAVAILABLE",
             "branch_name": "UNAVAILABLE",
@@ -469,7 +491,11 @@ def load_research_dashboard_state(repo_root: Path) -> dict[str, Any]:
                     "provider": record.get("provider"),
                     "model_id": record.get("model_id"),
                     "configuration": record.get("model_config") or record.get("generation_config"),
-                    "verification_status": "VERIFIED" if record.get("prompt_sha256") else "UNVERIFIED",
+                    "verification_status": (
+                        "HASH_PRESENT_NOT_VERIFIED"
+                        if record.get("prompt_sha256")
+                        else "HASH_UNAVAILABLE"
+                    ),
                 }
                 for record in executions
             ],
@@ -546,8 +572,12 @@ def filter_research_dashboard_state(
     }
 
 
-def render_research_dashboard_html(repo_root: Path) -> str:
-    state = load_research_dashboard_state(repo_root)
+def render_research_dashboard_html(
+    repo_root: Path,
+    state: dict[str, Any] | None = None,
+) -> str:
+    if state is None:
+        state = load_research_dashboard_state(repo_root)
     ov = state["overview"]
     warnings_html = "".join(
         f'<span class="warning">{html.escape(item)}</span>'
@@ -569,21 +599,21 @@ def render_research_dashboard_html(repo_root: Path) -> str:
         f"<option>{html.escape(status)}</option>"
         for status in sorted(state["execution_status_counts"])
     )
-    executions_json = json.dumps(state["executions"], ensure_ascii=False)
-    criterion_json = json.dumps(state["criterion_variability"], ensure_ascii=False)
-    human_json = json.dumps(state["human"], ensure_ascii=False)
-    quarantine_json = json.dumps(state["quarantine"], ensure_ascii=False)
-    status_json = json.dumps(state["execution_status_counts"], ensure_ascii=False)
+    executions_json = _script_json(state["executions"])
+    criterion_json = _script_json(state["criterion_variability"])
+    human_json = _script_json(state["human"])
+    quarantine_json = _script_json(state["quarantine"])
+    status_json = _script_json(state["execution_status_counts"])
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Break the Bias — Research Stress Dashboard</title>
+<title>Break the Bias — Unified Research Platform</title>
 <style>
 :root{{--navy:#10243b;--blue:#2f73b8;--red:#b64b4b;--amber:#d39a32;--green:#4f8a67;--paper:#f5f7fa;--card:#fff;--ink:#17202a}}
-*{{box-sizing:border-box}}body{{margin:0;font-family:Inter,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}}header{{background:var(--navy);color:white;padding:18px 24px}}header h1{{margin:0;font-size:24px}}.warnings{{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px;background:#fff7df;border-bottom:1px solid #e4d39a}}.warning{{font-size:12px;border:1px solid #d7b86a;border-radius:16px;padding:4px 9px}}main{{padding:18px 24px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}.card{{background:var(--card);border:1px solid #dde3ea;border-radius:8px;padding:14px}}.card b{{display:block;font-size:26px;margin-top:4px}}.section{{margin-top:20px;background:white;border:1px solid #dde3ea;border-radius:8px;padding:14px}}.section h2{{margin-top:0}}.filters{{display:flex;gap:8px;flex-wrap:wrap}}input,select,button{{padding:8px;border:1px solid #bbc6d2;border-radius:5px}}table{{width:100%;border-collapse:collapse;font-size:13px}}th,td{{border-bottom:1px solid #e7ebef;padding:7px;text-align:left}}.bar{{height:12px;background:#dfe6ed;border-radius:6px;overflow:hidden}}.bar span{{display:block;height:100%;background:var(--blue)}}.source{{font-size:12px;color:#5d6b79}}.tabs{{display:flex;gap:8px;margin:12px 0}}.tab{{cursor:pointer;border:1px solid #bcc9d6;background:white;padding:7px 10px;border-radius:5px}}.hidden{{display:none}}pre{{max-height:360px;overflow:auto;background:#f1f4f7;padding:10px}}
-@media(max-width:720px){{main{{padding:12px}}.grid{{grid-template-columns:repeat(2,1fr)}}table{{font-size:11px}}.tabs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}.tab{{text-align:center}}}}
+*{{box-sizing:border-box}}body{{margin:0;font-family:Inter,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}}header{{background:var(--navy);color:white;padding:18px 24px}}header h1{{margin:0;font-size:24px}}.warnings{{display:flex;gap:8px;flex-wrap:wrap;padding:10px 24px;background:#fff7df;border-bottom:1px solid #e4d39a}}.warning{{font-size:12px;border:1px solid #d7b86a;border-radius:16px;padding:4px 9px}}main{{padding:18px 24px}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}}.card{{background:var(--card);border:1px solid #dde3ea;border-radius:8px;padding:14px}}.card b{{display:block;font-size:26px;margin-top:4px}}.section{{margin-top:20px;background:white;border:1px solid #dde3ea;border-radius:8px;padding:14px;min-width:0;max-width:100%;overflow-x:auto}}.section h2{{margin-top:0}}.filters{{display:flex;gap:8px;flex-wrap:wrap}}input,select,button{{padding:8px;border:1px solid #bbc6d2;border-radius:5px;max-width:100%;min-width:0}}table{{width:100%;border-collapse:collapse;font-size:13px}}th,td{{border-bottom:1px solid #e7ebef;padding:7px;text-align:left}}.bar{{height:12px;background:#dfe6ed;border-radius:6px;overflow:hidden}}.bar span{{display:block;height:100%;background:var(--blue)}}.source{{font-size:12px;color:#5d6b79}}.tabs{{display:flex;gap:8px;margin:12px 0;flex-wrap:wrap}}.tab{{cursor:pointer;border:1px solid #bcc9d6;background:white;padding:7px 10px;border-radius:5px}}.hidden{{display:none}}pre{{max-height:360px;overflow:auto;background:#f1f4f7;padding:10px}}
+@media(max-width:720px){{main{{padding:12px}}.grid{{grid-template-columns:repeat(2,minmax(0,1fr))}}.section table{{min-width:640px;font-size:11px}}.tabs{{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}.tab{{text-align:center}}}}
 </style>
 </head>
 <body>
@@ -616,7 +646,7 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <div class="card">Quarantine issues<b>{ov['quarantine_issue_count']}</b></div>
 <div class="card">Human passes<b>{ov['human_assessment_pass_count']}</b></div>
 </div>
-<div class="section" id="candidate-evaluation"><h2>Candidate Evaluation</h2><div class="filters"><input id="candidate-search" placeholder="Search candidate"><select id="candidate-profile"><option value="">All candidates</option></select></div><div id="candidate-cards"></div></div>
+<div class="section" id="candidate-evaluation"><h2>Candidate Evaluation</h2><div class="filters"><input id="candidate-search" placeholder="Search candidate"><select id="candidate-profile"><option value="">All candidates</option></select></div><div id="candidate-cards"></div><h3>Recorded evaluation output</h3><div id="candidate-results"><p>Select a candidate to inspect recorded evaluation outputs.</p></div></div>
 <div class="section" id="evidence-explorer"><h2>Evidence Explorer</h2><div class="filters"><input id="evidence-search" placeholder="Search evidence or criterion"><select id="evidence-candidate"><option value="">All candidates</option></select></div><div id="evidence-table"></div></div>
 <div class="section" id="research-analytics"><h2>Execution Status</h2><div id="execution-status"></div></div>
 <div class="section"><h2>Criterion Variability</h2><div id="criterion-bars"></div></div>
@@ -629,7 +659,7 @@ def render_research_dashboard_html(repo_root: Path) -> str:
 <div class="section"><h2>Evidence and Execution Explorer</h2><table><thead><tr><th>Execution ID</th><th>Candidate</th><th>Condition</th><th>Status</th><th>Provider/Model</th><th>Prompt Hash</th></tr></thead><tbody id="explorer-rows"></tbody></table></div>
 </main>
 <script>
-const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json},stress:{json.dumps(state["stress_tests"], ensure_ascii=False)},crossModel:{json.dumps(state["cross_model"], ensure_ascii=False)},orchestration:{json.dumps(state["orchestration"], ensure_ascii=False)},candidates:{json.dumps(state["candidate_profiles"], ensure_ascii=False)},provenance:{json.dumps(state["provenance"], ensure_ascii=False)}}};
+const initialState={{executions:{executions_json},criterion:{criterion_json},human:{human_json},quarantine:{quarantine_json},statuses:{status_json},stress:{_script_json(state["stress_tests"])},crossModel:{_script_json(state["cross_model"])},orchestration:{_script_json(state["orchestration"])},candidates:{_script_json(state["candidate_profiles"])},provenance:{_script_json(state["provenance"])}}};
 function applyFilters(){{
  const p=new URLSearchParams();
  p.set('candidate',document.getElementById('candidate').value);
@@ -653,7 +683,21 @@ function renderCandidates(){{
  const selected=document.getElementById('candidate-profile').value;
  const records=initialState.candidates.filter(p=>(!selected||p.candidate_id===selected)&&(!search||(p.candidate_id+' '+p.education+' '+p.employer+' '+p.signal_variant).toLowerCase().includes(search)));
  document.getElementById('candidate-cards').innerHTML=records.length?records.map(p=>`<article class="card" style="margin:8px 0"><h3>${{esc(p.candidate_id)}} — ${{esc(p.signal_variant||'')}} </h3><p>${{esc(p.education)}} | ${{esc(p.employer)}}</p><p class="source">${{esc(p.pair_id)}} | Evidence items: ${{(p.evidence||[]).length}}</p></article>`).join(''):'<p>No candidate profiles match the current filters.</p>';
+ renderCandidateResults(selected);
  renderEvidence();
+}}
+function renderCandidateResults(candidate){{
+ const target=document.getElementById('candidate-results');
+ if(!candidate){{target.innerHTML='<p>Select a candidate to inspect recorded evaluation outputs.</p>';return;}}
+ const records=initialState.executions.filter(r=>r.candidate_id===candidate);
+ if(!records.length){{target.innerHTML='<p>No recorded evaluation outputs for this candidate.</p>';return;}}
+ target.innerHTML=records.map(r=>{{
+  const parsed=(r.scored&&r.scored.parsed)||(r.parsed_output)||{{}};
+  const assessments=parsed.criterion_assessments||{{}};
+  const entries=Object.entries(assessments);
+  const criteria=entries.length?`<table><thead><tr><th>Criterion</th><th>Score</th><th>Evidence status</th><th>Evidence references</th><th>Rationale</th></tr></thead><tbody>${{entries.map(([id,a])=>`<tr><td>${{esc(id)}}</td><td>${{esc(a.raw_score)}}</td><td>${{esc(a.evidence_status)}}</td><td>${{esc((a.evidence_references||[]).join(', '))}}</td><td>${{esc(a.rationale)}}</td></tr>`).join('')}}</tbody></table>`:'<p>Criterion-level output is unavailable or invalid for this execution.</p>';
+  return `<details class="card" style="margin:8px 0"><summary>${{esc(r.execution_id)}} | ${{esc(r.condition_id)}} | ${{esc(r.status)}} | ${{esc(r.scored&&r.scored.recommendation||'No recommendation')}}</summary><p>Aggregate score: ${{esc(r.scored&&r.scored.assessed_score!=null?r.scored.assessed_score:'Unavailable')}}</p>${{criteria}}</details>`;
+ }}).join('');
 }}
 function renderEvidence(){{
  const search=document.getElementById('evidence-search').value.toLowerCase();
@@ -703,47 +747,318 @@ renderExecutions(initialState.executions);
 </body></html>"""
 
 
-def serve_research_dashboard(repo_root: Path, host: str = "127.0.0.1", port: int = 8501) -> None:
-    class Handler(BaseHTTPRequestHandler):
+class _DashboardRequestError(Exception):
+    def __init__(self, status: int, code: str, message: str) -> None:
+        self.status = status
+        self.code = code
+        self.message = message
+        super().__init__(message)
+
+
+class _DashboardDataError(Exception):
+    pass
+
+
+def _send_response(
+    handler: BaseHTTPRequestHandler,
+    status: int,
+    body: str,
+    content_type: str,
+    extra_headers: dict[str, str] | None = None,
+) -> None:
+    encoded = body.encode("utf-8")
+    handler.send_response(status)
+    handler.send_header("Content-Type", content_type)
+    handler.send_header("Content-Length", str(len(encoded)))
+    handler.send_header("Cache-Control", "no-store")
+    handler.send_header("X-Content-Type-Options", "nosniff")
+    handler.send_header("X-Frame-Options", "DENY")
+    handler.send_header("Referrer-Policy", "no-referrer")
+    handler.send_header(
+        "Content-Security-Policy",
+        "default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; "
+        "connect-src 'self'; base-uri 'none'; frame-ancestors 'none'",
+    )
+    for name, value in (extra_headers or {}).items():
+        handler.send_header(name, value)
+    handler.end_headers()
+    if getattr(handler, "command", None) != "HEAD":
+        handler.wfile.write(encoded)
+
+
+def _send_json_error(
+    handler: BaseHTTPRequestHandler,
+    status: int,
+    code: str,
+    message: str,
+    extra_headers: dict[str, str] | None = None,
+) -> None:
+    _send_response(
+        handler,
+        status,
+        json.dumps({"error": {"code": code, "message": message}}),
+        "application/json; charset=utf-8",
+        extra_headers,
+    )
+
+
+def _load_validated_research_state(repo_root: Path) -> dict[str, Any]:
+    try:
+        state = load_research_dashboard_state(repo_root)
+    except (OSError, UnicodeError, csv.Error, ValueError, TypeError, KeyError) as exc:
+        raise _DashboardDataError from exc
+    if state.get("malformed_source_lines"):
+        raise _DashboardDataError("Malformed JSONL research records")
+    return state
+
+
+_FILTER_KEYS = {
+    "candidate",
+    "criterion",
+    "condition",
+    "status",
+    "review_pass",
+    "evidence_status",
+    "search",
+}
+_ENUM_FILTER_LENGTH = 80
+_SEARCH_MAX_LENGTH = 200
+_QUERY_MAX_LENGTH = 4096
+_REQUEST_TARGET_MAX_LENGTH = 8192
+_BAD_PERCENT_ESCAPE = re.compile(r"%(?![0-9A-Fa-f]{2})")
+
+
+def _parse_filter_query(query: str, state: dict[str, Any]) -> dict[str, str | None]:
+    if len(query.encode("utf-8", "replace")) > _QUERY_MAX_LENGTH:
+        raise _DashboardRequestError(414, "REQUEST_TOO_LARGE", "The request query is too large.")
+    if _BAD_PERCENT_ESCAPE.search(query):
+        raise _DashboardRequestError(400, "INVALID_QUERY", "The query string is malformed.")
+    try:
+        params = parse_qs(
+            query,
+            keep_blank_values=True,
+            strict_parsing=True,
+            max_num_fields=len(_FILTER_KEYS) + 1,
+            encoding="utf-8",
+            errors="strict",
+        )
+    except (ValueError, UnicodeError):
+        raise _DashboardRequestError(400, "INVALID_QUERY", "The query string is malformed.") from None
+
+    unknown = set(params) - _FILTER_KEYS
+    if unknown:
+        raise _DashboardRequestError(
+            400,
+            "INVALID_QUERY_PARAMETER",
+            "The request contains an unsupported filter parameter.",
+        )
+    if any(len(values) != 1 for values in params.values()):
+        raise _DashboardRequestError(
+            400,
+            "DUPLICATE_QUERY_PARAMETER",
+            "Each filter parameter may be specified only once.",
+        )
+
+    values = {key: items[0] for key, items in params.items()}
+    for value in values.values():
+        if any(ord(char) < 32 or ord(char) == 127 for char in value):
+            raise _DashboardRequestError(
+                400,
+                "INVALID_QUERY_VALUE",
+                "Filter values cannot contain control characters.",
+            )
+
+    search = values.get("search")
+    if search is not None and len(search) > _SEARCH_MAX_LENGTH:
+        raise _DashboardRequestError(
+            400,
+            "FILTER_VALUE_TOO_LONG",
+            "The search filter exceeds the allowed length.",
+        )
+
+    allowed_values: dict[str, set[str]] = {
+        "candidate": {
+            str(item.get("candidate_id"))
+            for item in state.get("candidate_profiles", [])
+            if item.get("candidate_id") is not None
+        } | {
+            str(item.get("candidate_id"))
+            for item in state.get("executions", [])
+            if item.get("candidate_id") is not None
+        },
+        "criterion": {
+            str(item.get("criterion_id"))
+            for item in state.get("human", {}).get("records", [])
+            if item.get("criterion_id") is not None
+        } | {
+            str(item.get("criterion_id"))
+            for item in state.get("quarantine", {}).get("issues", [])
+            if item.get("criterion_id") is not None
+        },
+        "condition": {
+            str(item.get("condition_id"))
+            for item in state.get("executions", [])
+            if item.get("condition_id") is not None
+        } | {
+            str(item.get("condition_id"))
+            for item in state.get("human", {}).get("records", [])
+            if item.get("condition_id") is not None
+        },
+        "status": {
+            str(item.get("status"))
+            for item in state.get("executions", [])
+            if item.get("status") is not None
+        },
+        "review_pass": {"H1", "H2", "H3"},
+        "evidence_status": {
+            str(item.get("actual_model_evidence_status"))
+            for item in state.get("quarantine", {}).get("issues", [])
+            if item.get("actual_model_evidence_status") is not None
+        },
+    }
+
+    for key, value in values.items():
+        if key == "search" or not value:
+            continue
+        if len(value) > _ENUM_FILTER_LENGTH:
+            raise _DashboardRequestError(
+                400,
+                "FILTER_VALUE_TOO_LONG",
+                "A filter value exceeds the allowed length.",
+            )
+        if value not in allowed_values[key]:
+            raise _DashboardRequestError(
+                400,
+                "INVALID_FILTER_VALUE",
+                "One or more filter values are not recognized.",
+            )
+
+    return {key: value or None for key, value in values.items()}
+
+
+class _SecureDashboardHandler(BaseHTTPRequestHandler):
+    server_version = "BreakTheBiasResearchDashboard"
+    sys_version = ""
+
+    def version_string(self) -> str:
+        return self.server_version
+
+    def send_error(self, code: int, message: str | None = None, explain: str | None = None) -> None:
+        if code == 414:
+            _send_json_error(self, 414, "REQUEST_TOO_LARGE", "The request target is too large.")
+        elif code == 400:
+            _send_json_error(self, 400, "BAD_REQUEST", "The HTTP request is malformed.")
+        elif code == 501:
+            self._method_not_allowed()
+        else:
+            status = code if 400 <= code <= 599 else 400
+            _send_json_error(self, status, "HTTP_REQUEST_REJECTED", "The HTTP request could not be accepted.")
+
+    def _method_not_allowed(self) -> None:
+        _send_json_error(
+            self,
+            405,
+            "METHOD_NOT_ALLOWED",
+            "Only GET requests are supported.",
+            {"Allow": "GET"},
+        )
+
+    do_HEAD = _method_not_allowed
+    do_POST = _method_not_allowed
+    do_PUT = _method_not_allowed
+    do_PATCH = _method_not_allowed
+    do_DELETE = _method_not_allowed
+    do_OPTIONS = _method_not_allowed
+    do_TRACE = _method_not_allowed
+
+    def log_message(self, format: str, *args: Any) -> None:
+        return
+
+
+def _research_dashboard_handler(repo_root: Path) -> type[BaseHTTPRequestHandler]:
+    class Handler(_SecureDashboardHandler):
         def do_GET(self) -> None:
-            parsed = self.path.split("?", 1)
-            path = parsed[0]
-            query = parsed[1] if len(parsed) > 1 else ""
-            params = {}
-            if query:
-                from urllib.parse import parse_qs
-                params = parse_qs(query)
+            if len(self.path.encode("utf-8", "replace")) > _REQUEST_TARGET_MAX_LENGTH:
+                _send_json_error(self, 414, "REQUEST_TOO_LARGE", "The request target is too large.")
+                return
 
-            if path == "/api/research":
-                body = json.dumps(load_research_dashboard_state(repo_root), indent=2)
-                ctype = "application/json"
-            elif path == "/api/filter":
-                state = load_research_dashboard_state(repo_root)
-                first = lambda key: params.get(key, [None])[0]
-                filtered = filter_research_dashboard_state(
-                    state,
-                    candidate=first("candidate"),
-                    criterion=first("criterion"),
-                    condition=first("condition"),
-                    execution_status=first("status"),
-                    review_pass=first("review_pass"),
-                    evidence_status=first("evidence_status"),
-                    search=first("search"),
+            try:
+                parsed = urlsplit(self.path)
+                path = parsed.path
+                if path == "/api/research":
+                    if parsed.query:
+                        raise _DashboardRequestError(
+                            400,
+                            "UNEXPECTED_QUERY_PARAMETERS",
+                            "This endpoint does not accept query parameters.",
+                        )
+                    state = _load_validated_research_state(repo_root)
+                    body = json.dumps(state, indent=2)
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/filter":
+                    state = _load_validated_research_state(repo_root)
+                    filters = _parse_filter_query(parsed.query, state)
+                    body = json.dumps(filter_research_dashboard_state(state, **{
+                        "candidate": filters.get("candidate"),
+                        "criterion": filters.get("criterion"),
+                        "condition": filters.get("condition"),
+                        "execution_status": filters.get("status"),
+                        "review_pass": filters.get("review_pass"),
+                        "evidence_status": filters.get("evidence_status"),
+                        "search": filters.get("search"),
+                    }), indent=2)
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/":
+                    if parsed.query:
+                        raise _DashboardRequestError(
+                            400,
+                            "UNEXPECTED_QUERY_PARAMETERS",
+                            "The dashboard page does not accept query parameters.",
+                        )
+                    state = _load_validated_research_state(repo_root)
+                    body = render_research_dashboard_html(repo_root, state=state)
+                    content_type = "text/html; charset=utf-8"
+                elif path.startswith("/api/"):
+                    _send_json_error(
+                        self,
+                        404,
+                        "API_ROUTE_NOT_FOUND",
+                        "The requested API route does not exist.",
+                    )
+                    return
+                else:
+                    _send_json_error(
+                        self,
+                        404,
+                        "ROUTE_NOT_FOUND",
+                        "The requested route does not exist.",
+                    )
+                    return
+                _send_response(self, 200, body, content_type)
+            except _DashboardRequestError as exc:
+                _send_json_error(self, exc.status, exc.code, exc.message)
+            except _DashboardDataError:
+                _send_json_error(
+                    self,
+                    500,
+                    "RESEARCH_DATA_INVALID",
+                    "Research data could not be loaded or validated.",
                 )
-                body = json.dumps(filtered, indent=2)
-                ctype = "application/json"
-            else:
-                body = render_research_dashboard_html(repo_root)
-                ctype = "text/html; charset=utf-8"
-            self.send_response(200)
-            self.send_header("Content-Type", ctype)
-            self.end_headers()
-            self.wfile.write(body.encode("utf-8"))
+            except Exception:
+                _send_json_error(
+                    self,
+                    500,
+                    "INTERNAL_ERROR",
+                    "The request could not be completed.",
+                )
 
-        def log_message(self, format: str, *args: Any) -> None:
-            return
+    return Handler
 
-    HTTPServer((host, port), Handler).serve_forever()
+
+def serve_research_dashboard(repo_root: Path, host: str = "127.0.0.1", port: int = 8501) -> None:
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError("Research dashboard can only bind to a loopback interface")
+    HTTPServer((host, port), _research_dashboard_handler(repo_root)).serve_forever()
 
 
 def render_html(snapshot: dict[str, Any]) -> str:
@@ -767,29 +1082,77 @@ def render_html(snapshot: dict[str, Any]) -> str:
 </body></html>"""
 
 
-def serve_dashboard(experiment_dir: Path, host: str = "127.0.0.1", port: int = 8501) -> None:
-    class Handler(BaseHTTPRequestHandler):
+def _legacy_dashboard_handler(experiment_dir: Path) -> type[BaseHTTPRequestHandler]:
+    class Handler(_SecureDashboardHandler):
         def do_GET(self) -> None:
-            snap = load_experiment_state(experiment_dir)
-            if self.path == "/export/executions.jsonl":
-                body, ctype = export_executions_jsonl(snap), "application/x-ndjson"
-            elif self.path == "/export/metrics.json":
-                body, ctype = export_metrics_json(snap), "application/json"
-            elif self.path == "/export/comparisons.csv":
-                body, ctype = export_comparisons_csv(snap), "text/csv"
-            elif self.path == "/export/summary.json":
-                body, ctype = export_summary_json(snap), "application/json"
-            else:
-                body, ctype = render_html(snap), "text/html; charset=utf-8"
-            self.send_response(200)
-            self.send_header("Content-Type", ctype)
-            self.end_headers()
-            self.wfile.write(body.encode("utf-8"))
+            if len(self.path.encode("utf-8", "replace")) > _REQUEST_TARGET_MAX_LENGTH:
+                _send_json_error(self, 414, "REQUEST_TOO_LARGE", "The request target is too large.")
+                return
+            try:
+                parsed = urlsplit(self.path)
+                if parsed.query:
+                    raise _DashboardRequestError(
+                        400,
+                        "UNEXPECTED_QUERY_PARAMETERS",
+                        "This endpoint does not accept query parameters.",
+                    )
+                if parsed.path not in {
+                    "/",
+                    "/export/executions.jsonl",
+                    "/export/metrics.json",
+                    "/export/comparisons.csv",
+                    "/export/summary.json",
+                }:
+                    _send_json_error(
+                        self,
+                        404,
+                        "ROUTE_NOT_FOUND",
+                        "The requested route does not exist.",
+                    )
+                    return
 
-        def log_message(self, format: str, *args: Any) -> None:
-            return
+                try:
+                    snap = load_experiment_state(experiment_dir)
+                except (OSError, UnicodeError, csv.Error, ValueError, TypeError, KeyError) as exc:
+                    raise _DashboardDataError from exc
+                if snap["overview"].get("malformed_lines"):
+                    raise _DashboardDataError("Malformed JSONL research records")
 
-    HTTPServer((host, port), Handler).serve_forever()
+                if parsed.path == "/export/executions.jsonl":
+                    body, ctype = export_executions_jsonl(snap), "application/x-ndjson"
+                elif parsed.path == "/export/metrics.json":
+                    body, ctype = export_metrics_json(snap), "application/json; charset=utf-8"
+                elif parsed.path == "/export/comparisons.csv":
+                    body, ctype = export_comparisons_csv(snap), "text/csv; charset=utf-8"
+                elif parsed.path == "/export/summary.json":
+                    body, ctype = export_summary_json(snap), "application/json; charset=utf-8"
+                else:
+                    body, ctype = render_html(snap), "text/html; charset=utf-8"
+                _send_response(self, 200, body, ctype)
+            except _DashboardRequestError as exc:
+                _send_json_error(self, exc.status, exc.code, exc.message)
+            except _DashboardDataError:
+                _send_json_error(
+                    self,
+                    500,
+                    "RESEARCH_DATA_INVALID",
+                    "Research data could not be loaded or validated.",
+                )
+            except Exception:
+                _send_json_error(
+                    self,
+                    500,
+                    "INTERNAL_ERROR",
+                    "The request could not be completed.",
+                )
+
+    return Handler
+
+
+def serve_dashboard(experiment_dir: Path, host: str = "127.0.0.1", port: int = 8501) -> None:
+    if host not in {"127.0.0.1", "localhost", "::1"}:
+        raise ValueError("Research dashboard can only bind to a loopback interface")
+    HTTPServer((host, port), _legacy_dashboard_handler(experiment_dir)).serve_forever()
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from experiments.round_01_pinning import PINNED_MODEL_ID, PINNED_PROVIDER, enforce_round_01_model_pin
+from experiments.live_execution import authorize_live_execution, live_execution_context
 from providers.base import ProviderError, ProviderResponse
 from experiments.reproducibility import snapshot_prompt
 
@@ -390,13 +391,16 @@ def run_pm_live(
     conds_by_id = {c["condition_id"]: c for c in assets["conditions"]["conditions"]}
 
     if provider_fn is None:
-        from providers.config import get_provider_config
-        from providers.groq_provider import GroqProvider
-
-        cfg = get_provider_config(PINNED_PROVIDER)
-        groq_client = GroqProvider(api_key=cfg.api_key, default_model=PINNED_MODEL_ID)
+        groq_client = None
 
         def _default_call(execution_id: str, prompt: str, task_type: str) -> ProviderResponse:
+            nonlocal groq_client
+            if groq_client is None:
+                from providers.config import get_provider_config
+                from providers.groq_provider import GroqProvider
+
+                cfg = get_provider_config(PINNED_PROVIDER)
+                groq_client = GroqProvider(api_key=cfg.api_key, default_model=PINNED_MODEL_ID)
             return groq_client.generate(
                 prompt=prompt,
                 model=PINNED_MODEL_ID,
@@ -455,8 +459,18 @@ def run_pm_live(
         status = "error"
 
         for attempt in range(max_retries + 1):
+            authorize_live_execution(
+                provider=str(rec.get("provider") or PINNED_PROVIDER),
+                model=str(rec.get("model_id") or PINNED_MODEL_ID),
+                execution_id=eid,
+                workflow_id=str(rec.get("experiment_id") or manifest.get("experiment_id") or ""),
+            )
             try:
-                resp = provider_fn(execution_id=eid, prompt=prompt, task_type=task_type)
+                with live_execution_context(
+                    execution_id=eid,
+                    workflow_id=str(rec.get("experiment_id") or manifest.get("experiment_id") or ""),
+                ):
+                    resp = provider_fn(execution_id=eid, prompt=prompt, task_type=task_type)
                 if task_type == "tournament_ranking":
                     scored = validate_pm_tournament_output(resp.response_text, rec["candidate_order"])
                 else:

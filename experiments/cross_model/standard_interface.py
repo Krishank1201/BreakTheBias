@@ -4,6 +4,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Protocol
 
+from experiments.live_execution import authorize_live_execution
+
 
 @dataclass(frozen=True)
 class StandardEvaluationRequest:
@@ -39,3 +41,21 @@ class OfflineCrossModelAdapter:
             "output_hash": None,
             "execution_authorized": False,
         }
+
+
+def execute_live_cross_model(
+    adapter: CrossModelEvaluationAdapter,
+    request: StandardEvaluationRequest,
+    *,
+    provider: str,
+    model: str,
+    workflow_id: str | None = None,
+) -> dict[str, Any]:
+    """Gate future live adapters before invoking their execution method."""
+    authorize_live_execution(
+        provider=provider,
+        model=model,
+        execution_id=f"{request.candidate_id}:{request.condition_id}",
+        workflow_id=workflow_id,
+    )
+    return adapter.execute(request)

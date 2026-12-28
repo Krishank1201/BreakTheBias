@@ -37,7 +37,7 @@ No live provider call, research execution, or human review was performed during 
 - `pip check`: no broken requirements.
 - Governance audit: passed, execution unauthorized.
 - Phase 7 readiness: correctly blocked; exit code 2 is the script’s expected blocked status.
-- Reviewer 4 validator reports its `experiments/pm_runner.py` source hash mismatch; Phase 5 closure validation reports its pinned Reviewer 4 manifest hash mismatch. Quarantine forensic and adjudication validators pass. No historical manifest was regenerated.
+- Against the current worktree, Reviewer 4 validation reports that the current PM runner differs from its historical source pin; closure validation reports that the uncommitted Reviewer 4 manifest differs from its pin. Git history reconstructs the original chain: runner `175c0fc7…` matches the original Reviewer 4 pin, and the closure's `10d5e58e…` hash matches the original Reviewer 4 manifest in CRLF checkout form (its LF Git blob is `572a7a35…`). Quarantine forensic and adjudication validators pass. No historical manifest was regenerated.
 - Reviewer 4 package, quarantine, Phase 6 preparation, paper, literature, critical-review, and rubric-clarification validators passed.
 - Reproducibility verifier CLI was not run because it requires a manifest argument; reproducibility tests passed.
 - `git diff --check`: passed.
@@ -57,4 +57,4 @@ No live provider call, research execution, or human review was performed during 
 - Phase 5 remains `OPEN`; Phase 6 remains `PREPARATION_ONLY`; Phase 7 remains unauthorized; `execution_authorized=false`.
 - No live provider calls, research executions, human judgments, or historical research output changes were made.
 - The two processed JSON files with machine-specific absolute paths were restored exactly to their tracked versions.
-- The Reviewer 4 and closure manifests were not rebuilt. The recorded Reviewer 4 package remains 200 criterion-level rows across 25 eligible executions; source-hash verification and the dependent closure hash remain unresolved pending provenance review.
+- The Reviewer 4 and closure manifests were not rebuilt. The recorded Reviewer 4 package remains 200 criterion-level rows across 25 eligible executions. The committed historical dependency chain is verified; the current uncommitted Reviewer 4 manifest edit and Batch 1 per-execution runner binding require human review.

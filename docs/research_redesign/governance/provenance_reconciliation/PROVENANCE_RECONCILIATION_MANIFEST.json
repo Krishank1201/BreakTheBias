@@ -1,0 +1,68 @@
+{
+  "manifest_type": "HISTORICAL_PROVENANCE_RECONCILIATION",
+  "manifest_version": "1.0",
+  "status": "INVESTIGATION_COMPLETE_HUMAN_DECISION_PENDING",
+  "assessment": {
+    "reviewer4_runner_pin_recovered": true,
+    "batch1_commit_associated_runner_recovered": true,
+    "batch1_per_execution_runner_binding_verified": false,
+    "closure_to_committed_reviewer4_manifest_verified": true,
+    "dirty_reviewer4_manifest_intent_resolved": false,
+    "historical_manifests_modified": false,
+    "historical_packages_regenerated": false,
+    "research_results_modified": false
+  },
+  "research_status": {
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "phase7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "key_hashes": {
+    "batch1_commit_runner_crlf_sha256": "2174a8ac622660a61c4d45887988aa34b504b349a64cccd268c6e8dd23c3e9a6",
+    "reviewer4_historical_runner_crlf_sha256": "37695065385d1e95af0665a4c08b6bf3b75d7ac5e51add13b70eb3a347146a35",
+    "reviewer4_manifest_committed_lf_sha256": "572a7a353c83371e12758d869fcc93219d98886eaed98beae34e2529baef5cf6",
+    "reviewer4_manifest_committed_crlf_sha256": "10d5e58e5335f1fdc4c75af063f00232134dee97b20146324beb2c9696993bcf",
+    "reviewer4_manifest_current_worktree_sha256": "1f7478f00c890593bb33f2ffddc55a2d9e00a7a3a15bdd783ea272f6a12cb8af",
+    "reviewer4_updated_runner_pin_crlf_sha256": "3224842e98d307975546e8a8a6e4504903e3a36f9399634a23c62a1c058407ff",
+    "current_pm_runner_worktree_sha256": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8"
+  },
+  "git_references": {
+    "batch1_result_commit": "a2b6e687846cbcd5a44961f04d8c2a170b339476",
+    "reviewer4_runner_commit": "175c0fc7a6d9e02172f5006f2a3fa0ab9a9f07fa",
+    "reviewer4_package_commit": "b481e38a55c4079945299cb15fb61f7d1781bb94",
+    "closure_package_commit": "8bae0a6ea2df5e034e504b5c053af6bc9e01a896",
+    "updated_runner_commit": "5e6c4622f79e08dd9865a6ad8adb8bbd83100455",
+    "current_head": "db5597d1695364e2c633113dde7c228a08701f1a"
+  },
+  "validation": {
+    "reviewer4_package_validator": "FAIL_CURRENT_RUNNER_SOURCE_MISMATCH",
+    "phase5_closure_validator": "FAIL_CURRENT_REVIEWER4_MANIFEST_MISMATCH",
+    "quarantine_forensic_validator": "PASS_WITH_HUMAN_DISPOSITION_PENDING",
+    "quarantine_adjudication_validator": "PASS_PREPARATION_ONLY",
+    "quarantine_adjudication_packet_validator": "PASS",
+    "focused_provenance_regression_tests": "12_PASSED",
+    "manifest_validator_writes": "SUPPRESSED",
+    "full_python_suite": "NOT_RUN_FOR_THIS_INVESTIGATION"
+  },
+  "counts_preserved": {
+    "reviewer4_rows": 200,
+    "reviewer4_eligible_executions": 25,
+    "quarantine_issues": 101,
+    "quarantine_executions": 34,
+    "quarantine_overlap_with_eligible_rows": 0
+  },
+  "decision_required": [
+    "Research lead/artifact custodian to classify the uncommitted Reviewer 4 manifest edit",
+    "Research lead to accept the limits of Batch 1 per-execution runner provenance",
+    "Engineering owner approval for any future historical-revision validator changes"
+  ],
+  "deliverables": [
+    "HISTORICAL_PROVENANCE_INVESTIGATION.md",
+    "PROVENANCE_HASH_RECONCILIATION.csv",
+    "PROVENANCE_DEPENDENCY_GRAPH.md",
+    "HISTORICAL_ARTIFACT_RECOVERY_REPORT.md",
+    "PROVENANCE_RECONCILIATION_DECISION_BRIEF.md"
+  ],
+  "manifest_self_hash": "excluded"
+}

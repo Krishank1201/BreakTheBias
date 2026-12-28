@@ -190,6 +190,171 @@ def test_prompt_archives_output_hashes_and_verification(tmp_path):
     assert result["status"] == "INTEGRITY_FAILURE"
 
 
+@pytest.mark.parametrize(
+    "execution_id",
+    [
+        "../outside",
+        r"..\outside",
+        "nested/name",
+        "PM01:condition",
+        "x" * 129,
+        "",
+    ],
+)
+def test_prompt_archive_rejects_unsafe_execution_ids(tmp_path, execution_id):
+    outside = tmp_path / "outside.json"
+    outside.write_text("preserve", encoding="utf-8")
+    snapshot = snapshot_prompt(
+        experiment_id="EXP",
+        run_id="RUN",
+        execution_id=execution_id,
+        repeat_index=None,
+        prompt_template_id="PM_PROMPT",
+        prompt_template_version="1",
+        system_prompt="SYSTEM",
+        user_prompt="USER",
+        rendered_prompt="SYSTEM\nUSER",
+        evidence_input={"evidence_id": "E1"},
+    )
+
+    with pytest.raises(ValueError, match="safe filename identifier"):
+        write_prompt_archives(tmp_path / "snapshots", [snapshot])
+
+    assert outside.read_text(encoding="utf-8") == "preserve"
+
+
+def test_prompt_archives_are_immutable_and_idempotent(tmp_path):
+    snapshot_dir = tmp_path / "prompt_snapshots"
+    snapshot = snapshot_prompt(
+        experiment_id="EXP",
+        run_id="RUN",
+        execution_id="E1",
+        repeat_index=None,
+        prompt_template_id="PM_PROMPT",
+        prompt_template_version="1",
+        system_prompt="SYSTEM",
+        user_prompt="USER",
+        rendered_prompt="SYSTEM\nUSER",
+        evidence_input={"evidence_id": "E1"},
+    )
+
+    first = write_prompt_archives(snapshot_dir, [snapshot])
+    archive_path = snapshot_dir / "E1.json"
+    original_bytes = archive_path.read_bytes()
+
+    assert write_prompt_archives(snapshot_dir, [snapshot]) == first
+
+    changed_snapshot = {**snapshot, "rendered_prompt": "changed prompt"}
+    with pytest.raises(FileExistsError, match="different or unsafe content"):
+        write_prompt_archives(snapshot_dir, [changed_snapshot])
+    assert archive_path.read_bytes() == original_bytes
+
+
+def test_reproducibility_paths_must_remain_within_their_roots(tmp_path):
+    snapshot = snapshot_prompt(
+        experiment_id="EXP",
+        run_id="RUN",
+        execution_id="E1",
+        repeat_index=None,
+        prompt_template_id="PM_PROMPT",
+        prompt_template_version="1",
+        system_prompt="SYSTEM",
+        user_prompt="USER",
+        rendered_prompt="SYSTEM\nUSER",
+        evidence_input={"evidence_id": "E1"},
+    )
+    manifest = build_run_manifest(
+        repo_root=ROOT,
+        experiment_id="EXP",
+        run_id="RUN",
+        prompt_template_id="PM_PROMPT",
+        prompt_template_version="1",
+        provider="groq",
+        model_id="openai/gpt-oss-20b",
+        model_version=None,
+        api_endpoint_id="chat_completions",
+        temperature=0.0,
+        top_p=None,
+        max_output_tokens=2048,
+        extra_generation_parameters=None,
+        candidate_profile_path="data/candidates/pm_master_profiles_v1.json",
+        rubric_path="configs/pm_rubric_v1.json",
+        condition_config_path="experiments/pm_round_01/conditions.json",
+        evidence_input_hashes={},
+        prompt_snapshots=[snapshot],
+    )
+    snapshot_dir = tmp_path / "prompt_snapshots"
+    manifest["prompt_archive"] = write_prompt_archives(snapshot_dir, [snapshot])
+    manifest["inputs"]["candidate_profile_path"] = "../../outside.json"
+    manifest["prompt_snapshots"][0]["execution_id"] = "../outside"
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+    result = verify_reproducibility(
+        manifest_path,
+        ROOT,
+        snapshot_dir=snapshot_dir,
+    )
+
+    assert result["status"] == "INTEGRITY_FAILURE"
+    assert "input path is not a safe repository-relative path: candidate_profile_path" in result["errors"]
+    assert "prompt snapshot has an unsafe execution_id or repeat_index" in result["errors"]
+
+
+def test_run_manifest_rejects_absolute_input_paths(tmp_path):
+    outside = tmp_path / "outside.json"
+    outside.write_text("not a research input", encoding="utf-8")
+
+    with pytest.raises(ValueError, match="relative to and contained within repo_root"):
+        build_run_manifest(
+            repo_root=ROOT,
+            experiment_id="EXP",
+            run_id="RUN",
+            prompt_template_id="PM_PROMPT",
+            prompt_template_version="1",
+            provider="groq",
+            model_id="openai/gpt-oss-20b",
+            model_version=None,
+            api_endpoint_id="chat_completions",
+            temperature=0.0,
+            top_p=None,
+            max_output_tokens=2048,
+            extra_generation_parameters=None,
+            candidate_profile_path=str(outside),
+            rubric_path="configs/pm_rubric_v1.json",
+            condition_config_path="experiments/pm_round_01/conditions.json",
+            evidence_input_hashes={},
+            prompt_snapshots=[],
+        )
+
+
+def test_prompt_archive_rejects_symlink_targets(tmp_path):
+    snapshot_dir = tmp_path / "prompt_snapshots"
+    snapshot_dir.mkdir()
+    outside = tmp_path / "outside.json"
+    outside.write_text("preserve", encoding="utf-8")
+    try:
+        (snapshot_dir / "E1.json").symlink_to(outside)
+    except (OSError, NotImplementedError):
+        pytest.skip("symlink creation is not available in this environment")
+    snapshot = snapshot_prompt(
+        experiment_id="EXP",
+        run_id="RUN",
+        execution_id="E1",
+        repeat_index=None,
+        prompt_template_id="PM_PROMPT",
+        prompt_template_version="1",
+        system_prompt="SYSTEM",
+        user_prompt="USER",
+        rendered_prompt="SYSTEM\nUSER",
+        evidence_input={"evidence_id": "E1"},
+    )
+
+    with pytest.raises(ValueError, match="inside snapshot_dir"):
+        write_prompt_archives(snapshot_dir, [snapshot])
+    assert outside.read_text(encoding="utf-8") == "preserve"
+
+
 def test_missing_and_corrupted_manifest_handling(tmp_path):
     missing = verify_reproducibility(tmp_path / "missing.json", ROOT)
     assert missing["status"] == "INTEGRITY_FAILURE"

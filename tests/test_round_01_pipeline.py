@@ -23,6 +23,11 @@ MANIFEST_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "manifest.j
 ADJUDICATION_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "adjudication_packet.json"
 
 
+@pytest.fixture(autouse=True)
+def permit_mocked_runner_callbacks(monkeypatch):
+    monkeypatch.setattr("experiments.live_execution.require_phase7_execution_authorized", lambda: None)
+
+
 # --- Model Pinning Tests (Sub-Prompt B) ---
 
 def test_pinning_accepts_exact_model(monkeypatch):

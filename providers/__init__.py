@@ -21,9 +21,13 @@ def __getattr__(name: str):
     raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
-def get_provider(provider: str):
+def get_provider(provider: str, model: Optional[str] = None):
     """Instantiate the requested provider without any silent fallback."""
+    from experiments.live_execution import authorize_live_execution
+
+    authorize_live_execution(provider=provider, model=model)
     cfg = get_provider_config(provider)
+    authorize_live_execution(provider=cfg.provider, model=model or cfg.model_id)
     if cfg.provider == "groq":
         from providers.groq_provider import GroqProvider
 
@@ -49,7 +53,7 @@ def generate(
     max_retries: Optional[int] = None,
 ) -> ProviderResponse:
     """Generate a response from the explicitly selected provider."""
-    adapter, cfg = get_provider(provider)
+    adapter, cfg = get_provider(provider, model=model)
     return adapter.generate(
         prompt=prompt,
         model=model or cfg.model_id,

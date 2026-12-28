@@ -13,12 +13,13 @@ The original audit found that `experiments/pm_runner.py::run_pm_live` could reac
 ### HIGH — Historical artifact hash validators fail (UNRESOLVED)
 
 - Reviewer 4 manifest pins `experiments/pm_runner.py` to SHA-256 `3224842e…` (23,842 bytes), while the current source is `0462ec7c…` (24,601 bytes).
-- The closure manifest pins the Reviewer 4 manifest to SHA-256 `10d5e58e…`; the checked-in Reviewer 4 manifest hash is `572a7a35…`, so the dependency mismatch also exists in the clean tracked state.
-- The full suite reports 206 passed and 3 failed, all associated with this manifest dependency chain. Reviewer 4 package validation fails on the runner source hash; closure validation fails on the Reviewer 4 manifest hash.
+- The closure manifest pins the Reviewer 4 manifest to SHA-256 `10d5e58e…` / 3,741 bytes. This matches the committed Reviewer 4 manifest after Windows CRLF checkout; the LF Git blob is `572a7a35…` / 3,633 bytes. This is a line-ending representation difference, not a clean-history dependency failure.
+- The current worktree Reviewer 4 manifest is modified and hashes to `1f7478f0…`; it does not match the historical closure pin. That current-working-copy mismatch is real and awaits artifact-custodian review.
+- The last full suite reported 206 passed and 3 failed; manifest-related failures are against the then-current working copies. Reviewer 4 validation fails because the current PM runner is not the historical package source; closure validation fails because the current Reviewer 4 manifest is modified from the historical version.
 - The Reviewer 4 package still records 200 rows and 25 eligible executions. Quarantine forensic and adjudication validators pass.
 - The two generated processed JSON files were restored to tracked bytes after confirming their only changes were machine-specific absolute paths.
 
-Do not refresh historical hashes until an authorized provenance review determines whether package manifests should be regenerated or historical packages preserved as-is. No historical manifest was regenerated and no PASS status was forced.
+The historical dependency chain is now reconstructed from Git. Do not refresh hashes: the research lead must decide how to treat the uncommitted Reviewer 4 edit, and no new manifest should overwrite the recovered historical artifacts. No historical manifest was regenerated and no PASS status was forced.
 
 ### MEDIUM — Research API returns sensitive research records without authentication
 

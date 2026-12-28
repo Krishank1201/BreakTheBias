@@ -5,6 +5,8 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import pytest
+
 from experiments.pm_runner import (
     apply_pm_condition,
     build_pm_manifest,
@@ -132,10 +134,11 @@ def test_evidence_reference_and_tournament_validation():
         validate_pm_tournament_output(json.dumps({"ranked_candidates": ["PM01", "PM01", "PM03", "PM04", "PM05", "PM06"]}), ["PM01", "PM02", "PM03", "PM04", "PM05", "PM06"])
 
 
-def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path):
+def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path, monkeypatch):
     from experiments.pm_runner import run_pm_live
     from providers.base import ProviderResponse, RateLimitError
 
+    monkeypatch.setattr("experiments.live_execution.require_phase7_execution_authorized", lambda: None)
     manifest = {
         "experiment_id": "BTB-PM-R01-TEST",
         "records": [
@@ -180,11 +183,12 @@ def test_run_pm_live_checkpoint_resume_and_rate_limit(tmp_path):
     assert s2["processed_now"] == 0
 
 
-def test_duplicate_id_in_same_manifest_and_malformed_jsonl_recovery(tmp_path):
+def test_duplicate_id_in_same_manifest_and_malformed_jsonl_recovery(tmp_path, monkeypatch):
     import pytest
     from experiments.pm_runner import load_completed_pm_ids, run_pm_live
     from providers.base import ProviderResponse
 
+    monkeypatch.setattr("experiments.live_execution.require_phase7_execution_authorized", lambda: None)
     # 1. Duplicate ID within the same manifest
     manifest = {
         "experiment_id": "BTB-PM-R01-DUP",

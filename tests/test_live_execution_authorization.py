@@ -56,6 +56,43 @@ def test_direct_pm_live_execution_is_blocked_and_audited(tmp_path, monkeypatch):
     assert event["requested_model"] == "openai/gpt-oss-20b"
 
 
+def test_direct_baseline_live_execution_is_blocked_before_callback(tmp_path, monkeypatch):
+    from experiments.baseline_runner import run_round_01
+
+    audit_path = tmp_path / "audit.jsonl"
+    monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", audit_path)
+    calls = []
+
+    with pytest.raises(LiveExecutionBlockedError):
+        run_round_01(
+            Path(__file__).resolve().parents[1]
+            / "experiments"
+            / "gpt_oss_20b_round_01"
+            / "manifest.json",
+            tmp_path / "executions.jsonl",
+            provider_fn=lambda *args, **kwargs: calls.append((args, kwargs)),
+            require_human_approval=False,
+        )
+
+    assert calls == []
+    assert not (tmp_path / "executions.jsonl").exists()
+    event = json.loads(audit_path.read_text(encoding="utf-8").splitlines()[0])
+    assert event["authorization_outcome"] == "BLOCKED"
+
+
+def test_baseline_cli_authorizes_before_provider_configuration(tmp_path, monkeypatch):
+    from experiments import baseline_runner
+
+    monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", tmp_path / "audit.jsonl")
+    with patch("experiments.baseline_runner.get_provider_config") as get_config:
+        with patch("experiments.baseline_runner.GroqProvider") as provider_class:
+            with pytest.raises(LiveExecutionBlockedError):
+                baseline_runner.main(["--smoke-test"])
+
+    get_config.assert_not_called()
+    provider_class.assert_not_called()
+
+
 def test_pm_default_provider_is_not_constructed_before_authorization(tmp_path, monkeypatch):
     from experiments.pm_runner import run_pm_live
 
@@ -67,6 +104,16 @@ def test_pm_default_provider_is_not_constructed_before_authorization(tmp_path, m
                 run_pm_live(manifest, tmp_path / "executions.jsonl", pacing_seconds=0)
     get_config.assert_not_called()
     provider_class.assert_not_called()
+
+
+def test_unified_provider_factory_blocks_before_loading_credentials(tmp_path, monkeypatch):
+    import providers
+
+    monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", tmp_path / "audit.jsonl")
+    with patch("providers.get_provider_config") as get_config:
+        with pytest.raises(LiveExecutionBlockedError):
+            providers.generate("groq", "offline fixture")
+    get_config.assert_not_called()
 
 
 @pytest.mark.parametrize(
@@ -104,11 +151,9 @@ def test_direct_provider_invocation_is_blocked_before_client_creation(
     client_mock = MagicMock()
     audit_path = tmp_path / f"{adapter_name}.jsonl"
     monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", audit_path)
-    adapter = adapter_type(api_key=api_key)
-
     with patch(client_path, client_mock):
         with pytest.raises(LiveExecutionBlockedError) as exc:
-            adapter.generate(**generate_kwargs)
+            adapter_type(api_key=api_key)
 
     client_mock.assert_not_called()
     serialized = audit_path.read_text(encoding="utf-8")
@@ -160,6 +205,38 @@ def test_retry_and_resume_attempts_revalidate_authorization(tmp_path, monkeypatc
     assert json.loads(audit_path.read_text(encoding="utf-8").splitlines()[0])["execution_id"] == "RESUME-1"
 
 
+def test_pm_resume_reauthorizes_before_unfinished_execution(tmp_path, monkeypatch):
+    from experiments.pm_runner import run_pm_live
+
+    audit_path = tmp_path / "audit.jsonl"
+    monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", audit_path)
+    manifest = {
+        "experiment_id": "AUTH-RESUME",
+        "records": [
+            {"execution_id": "E1", "task_type": "individual_assessment", "candidate_id": "PM01", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+            {"execution_id": "E2", "task_type": "individual_assessment", "candidate_id": "PM02", "condition_id": "C01", "provider": "groq", "model_id": "openai/gpt-oss-20b"},
+        ],
+    }
+    manifest_path = tmp_path / "manifest.json"
+    manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+    execution_log = tmp_path / "executions.jsonl"
+    execution_log.write_text(json.dumps({"execution_id": "E1", "status": "success"}) + "\n", encoding="utf-8")
+    calls = []
+
+    with pytest.raises(LiveExecutionBlockedError):
+        run_pm_live(
+            manifest_path,
+            execution_log,
+            provider_fn=lambda **kwargs: calls.append(kwargs),
+            pacing_seconds=0,
+        )
+
+    assert calls == []
+    event = json.loads(audit_path.read_text(encoding="utf-8").splitlines()[0])
+    assert event["execution_id"] == "E2"
+    assert event["workflow_id"] == "AUTH-RESUME"
+
+
 def test_provider_rechecks_authorization_before_each_retry(tmp_path, monkeypatch):
     from providers.groq_provider import GroqProvider
 
@@ -169,7 +246,7 @@ def test_provider_rechecks_authorization_before_each_retry(tmp_path, monkeypatch
 
     def changing_gate():
         checks.append(True)
-        if len(checks) == 2:
+        if len(checks) == 3:
             raise Phase7ExecutionBlockedError("authorization changed")
 
     monkeypatch.setattr(live_execution, "require_phase7_execution_authorized", changing_gate)
@@ -180,7 +257,38 @@ def test_provider_rechecks_authorization_before_each_retry(tmp_path, monkeypatch
 
     assert client_factory.call_count == 1
     client.chat.completions.create.assert_not_called()
-    assert len(checks) == 2
+    assert len(checks) == 3
+
+
+def test_provider_rechecks_authorization_after_retryable_failure(tmp_path, monkeypatch):
+    from providers.base import RateLimitError
+    from providers.groq_provider import GroqProvider
+
+    audit_path = tmp_path / "audit.jsonl"
+    monkeypatch.setattr(live_execution, "AUDIT_LOG_PATH", audit_path)
+    checks = []
+
+    def changing_gate():
+        checks.append(True)
+        if len(checks) == 4:
+            raise Phase7ExecutionBlockedError("authorization changed before retry")
+
+    monkeypatch.setattr(live_execution, "require_phase7_execution_authorized", changing_gate)
+    monkeypatch.setattr("providers.groq_provider.time.sleep", lambda _: None)
+    client = MagicMock()
+    client.chat.completions.create.side_effect = RuntimeError("simulated retryable provider failure")
+    with patch("providers.groq_provider.Groq", return_value=client) as client_factory:
+        with patch.object(
+            GroqProvider,
+            "_classify_error",
+            return_value=RateLimitError("simulated rate limit", "groq", "rate_limit", retryable=True),
+        ):
+            with pytest.raises(LiveExecutionBlockedError):
+                GroqProvider(api_key="fixture-key").generate("offline fixture", max_retries=1)
+
+    assert client_factory.call_count == 1
+    assert client.chat.completions.create.call_count == 1
+    assert len(checks) == 4
 
 
 def test_cross_model_and_stress_live_wrappers_block_before_adapter(tmp_path, monkeypatch):

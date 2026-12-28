@@ -1,0 +1,74 @@
+{
+  "audit_id": "BTB-SPRINT-2-FULL-REGRESSION-AUDIT",
+  "status": "COMPLETED_WITH_KNOWN_HISTORICAL_INTEGRITY_FAILURE",
+  "branch": "main",
+  "head": "db5597d1695364e2c633113dde7c228a08701f1a",
+  "committed": false,
+  "pushed": false,
+  "test_totals": {
+    "full_suite_collected": 223,
+    "full_suite_passed": 222,
+    "full_suite_failed": 1,
+    "full_suite_skipped": 0,
+    "focused_suite_passed": 140,
+    "focused_suite_failed": 0,
+    "focused_suite_skipped": 0
+  },
+  "validators": {
+    "passed": [
+      "research governance audit",
+      "quarantine forensic package",
+      "quarantine adjudication",
+      "adjudication quarantine packets",
+      "Phase 6 preparation",
+      "research paper",
+      "literature review",
+      "critical review"
+    ],
+    "historical_integrity_failures": [
+      "Reviewer 4 package",
+      "Reviewer 3 package",
+      "Phase 5 closure",
+      "Phase 5 C08 reference mapping"
+    ],
+    "expected_blocked": [
+      "Phase 7 readiness"
+    ]
+  },
+  "integration": {
+    "dashboard_sections": 8,
+    "pm_candidates": 6,
+    "pm_evidence_records": 24,
+    "eligible_records": 200,
+    "quarantine_issues": 101,
+    "quarantine_executions": 34,
+    "stress_tests_not_executed": 13,
+    "blocked_workflow_types": 5,
+    "provenance_records_verified": 0
+  },
+  "authorization": {
+    "phase5": "OPEN",
+    "phase6": "PREPARATION_ONLY",
+    "phase7": "UNAUTHORIZED",
+    "execution_authorized": false,
+    "live_provider_calls_made": false
+  },
+  "historical_protected_files": {
+    "snapshotted": 189,
+    "changed_during_validation": 0,
+    "manifests_regenerated": false
+  },
+  "environment": {
+    "python": "3.10.11",
+    "project_minimum": "3.11"
+  },
+  "deliverables": [
+    "FULL_REGRESSION_AUDIT_REPORT.md",
+    "TEST_EXECUTION_MATRIX.csv",
+    "FAILURE_CLASSIFICATION_REGISTER.csv",
+    "REGRESSION_FIX_REGISTER.csv",
+    "INTEGRATION_VERIFICATION_REPORT.md",
+    "FINAL_ENGINEERING_RISK_REGISTER.md",
+    "REGRESSION_AUDIT_MANIFEST.json"
+  ]
+}

@@ -18,7 +18,7 @@
       "tests_collected": 209,
       "passed": 206,
       "failed": 3,
-      "failure": "Reviewer 4 / Phase 5 closure source-hash dependency mismatches; historical manifests were not regenerated"
+      "failure": "Current-worktree Reviewer 4 runner and dirty manifest differ from historical pins; committed closure dependency is verified after LF/CRLF normalization"
     },
     "current_test_collection": 210,
     "integration_subset": {
@@ -79,7 +79,8 @@
     "informational": 1
   },
   "limitations": [
-    "Historical Reviewer 4 and closure manifest source-hash validators fail pending provenance review",
+    "Current-worktree package validators compare historical pins to modified working files",
+    "Batch 1 execution records do not bind each execution to an exact runner revision",
     "Dashboard is unauthenticated and intended for loopback use",
     "Historical executions lack input/output hash, prompt snapshot, and Git revision fields",
     "Cross-model comparisons are proposed only and stress definitions are not executed"
