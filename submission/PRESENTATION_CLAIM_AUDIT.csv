@@ -1,0 +1,11 @@
+slide,claim_text,source_artifact,status,notes
+1,6 synthetic PM profiles / 8 criteria / 10 conditions / execution_authorized=false,data/candidates/pm_master_profiles_v1.json; configs/pm_rubric_v1.json; experiments/pm_round_01/conditions.json; EXPERIMENT_EXECUTION_GATE.json,VERIFIED,Factual scope statement
+2,Standard evals vs misleading signals (authority/name/style/unverified claims),docs/research_paper/BREAK_THE_BIAS_PRELIMINARY_RESEARCH_PAPER.md,VERIFIED,Problem framing; no empirical causal claim
+3,Central research question verbatim,docs/ghci_round2_submission/PRESENTATION_CONTENT.md,VERIFIED,Domain & principle framing
+4,6-stage methodology + separation of observed / mock / unexecuted,docs/project_readiness/PROJECT_READINESS_AUDIT.md,VERIFIED,No unexecuted stage claimed complete
+5,4-layer offline-first architecture + fail-closed governance + 20/20 protected files,dashboard/app.py; experiments/live_execution.py; PROTECTED_ARTIFACT_HASH_BASELINE.json,VERIFIED,Verified by source inspection & tests
+6,3 matched PM pairs (PM01-PM06) + C01-C10 + T01-T06 (5 succeeded 1 failed T05),data/candidates/pm_master_profiles_v1.json; experiments/pm_round_01/conditions.json; executions.jsonl,VERIFIED,T05 failure explicitly disclosed
+7,Batch 1 funnel: 66 planned / 64 success (2 errors) / 59 individual / 25 eligible (200 rows) / 34 quarantined (101 issues) + C08 mismatches,executions.jsonl; PHASE_5_RECORD_FORENSIC_READINESS.csv; C08 investigation,VERIFIED,Exact arithmetic verified
+8,Dashboard 836 KB / 191 passed 1 skipped / 32 passed governance / MOCK_DEMONSTRATION_ONLY,scripts/run_engineering_tests.py; scripts/demo_stress_testing_mock.py,VERIFIED,Explicitly labeled NOT research evidence
+9,64/2 Batch 1 / 34 quarantined / 101 issues / 7 blocked provenance tests / H1-H3 same-person / 13 stress tests NOT_EXECUTED / cross-model PROPOSED_NOT_EXECUTED,PROVENANCE_INVESTIGATION_REPORT.md; stress_test_suite.json; comparison_registry.json,VERIFIED,All limitations disclosed transparently
+10,Roadmap Now -> Phase 5/6 -> Phase 7; governance states unchanged,EXPERIMENT_EXECUTION_GATE.json,VERIFIED,No automatic authorization implied

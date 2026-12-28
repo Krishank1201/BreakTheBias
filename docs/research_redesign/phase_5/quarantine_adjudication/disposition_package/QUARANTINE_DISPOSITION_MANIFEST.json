@@ -1,0 +1,1218 @@
+{
+  "manifest_version": "phase5-quarantine-disposition-v1",
+  "status": "DISPOSITION_PACKAGE_READY_HUMAN_DECISIONS_PENDING",
+  "scope": "101 quarantine issues across 34 successful executions",
+  "baseline_git_state": {
+    "branch": "main",
+    "head_commit": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+    "upstream": "origin/main",
+    "pre_existing_worktree_changes": [
+      "M docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "M docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "?? docs/research_redesign/phase_5/pm03_c10_adjudication/",
+      "?? docs/research_redesign/phase_5/reviewer_4_reconciliation/",
+      "?? scripts/build_reviewer4_reconciliation.py",
+      "?? scripts/validate_reviewer4_reconciliation.py",
+      "?? tests/test_pm03_c10_adjudication.py",
+      "?? tests/test_reviewer4_reconciliation.py"
+    ]
+  },
+  "counts": {
+    "issue_rows": 101,
+    "execution_rows": 34,
+    "candidate_count": 6,
+    "criterion_record_count": 78,
+    "eligible_quarantine_overlap": 0,
+    "issue_classifications": {
+      "EVIDENCE_PRESENT_BUT_NOT_ELIGIBLE": 99,
+      "INVALID_TRANSFORMED_EVIDENCE_REFERENCE": 2
+    },
+    "source_audit_categories": {
+      "CANDIDATE_EVIDENCE_WRONG_CRITERION": 99,
+      "CONDITION_ADDED_ID_USED_FOR_INELIGIBLE_CRITERION": 2
+    },
+    "impact_categories": {
+      "HIGH": 11,
+      "LOW": 69,
+      "MODERATE": 21
+    },
+    "recoverability_executions": {
+      "RECONSTRUCTION_POSSIBLE_WITH_LIMITATIONS": 18,
+      "REQUIRES_HUMAN_REVIEW": 16
+    },
+    "unknown_evidence_ids": 0,
+    "wrong_candidate_references": 0,
+    "human_decisions_completed": 0,
+    "human_decisions_pending": 101,
+    "eligible_records_restored": 0
+  },
+  "governance": {
+    "phase5_status": "OPEN",
+    "phase6_status": "PREPARATION_ONLY",
+    "phase7_status": "UNAUTHORIZED",
+    "execution_authorized": false,
+    "live_model_calls_performed": false,
+    "external_provider_calls_performed": false,
+    "experiment_reruns_performed": false,
+    "historical_outputs_modified": false,
+    "scores_changed": false,
+    "quarantine_restoration_performed": false,
+    "automatic_adjudication_performed": false,
+    "closure_tracker_modified": false
+  },
+  "closure_tracker_note": "The existing closure checklist status field permits PENDING only; it was not changed. Package readiness is recorded here and in the readiness report as DISPOSITION_PACKAGE_READY_HUMAN_DECISIONS_PENDING.",
+  "human_decision_fields_blank": true,
+  "confidence_scale": "Not specified by the existing protocol; not introduced.",
+  "manifest_self_hash": "excluded to avoid recursive hashing",
+  "baseline_inventory": [
+    {
+      "file_path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "purpose": "Pre-existing Phase 5 completion audit; known historical source-hash discrepancy",
+      "git_tracking_status": "TRACKED_MODIFIED",
+      "sha256_before": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "sha256_after": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Phase 5 completion audit; known historical source-hash discrepancy",
+      "bytes": 6448
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "purpose": "Authoritative eligible execution set used to check quarantine separation",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "sha256_after": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Authoritative eligible execution set used to check quarantine separation",
+      "bytes": 15842
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "purpose": "Pre-existing Reviewer 4 source manifest; preserved without repair",
+      "git_tracking_status": "TRACKED_MODIFIED",
+      "sha256_before": "417778c288e7d1ec032730a85be304797f454f095d0433d3ba0017c43b91aa1d",
+      "sha256_after": "417778c288e7d1ec032730a85be304797f454f095d0433d3ba0017c43b91aa1d",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Reviewer 4 source manifest; preserved without repair",
+      "bytes": 3741
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "purpose": "Original 101-row quarantine audit; issue inventory source",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
+      "sha256_after": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original 101-row quarantine audit; issue inventory source",
+      "bytes": 34245
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "purpose": "Original quarantine issue packet and historical model output provenance",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "sha256_after": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original quarantine issue packet and historical model output provenance",
+      "bytes": 112339
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "purpose": "Original 34-execution quarantine index",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "sha256_after": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original 34-execution quarantine index",
+      "bytes": 3916
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+      "purpose": "Separate pending PM03-C10 human decision form",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "sha256_after": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Separate pending PM03-C10 human decision form",
+      "bytes": 1226
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_WORKFLOW.md",
+      "purpose": "Existing Phase 5 governance workflow",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "b3958d0a302b72371acdec4e8ae0343f71f9ec3267a7b888b57e68c43bacf31f",
+      "sha256_after": "b3958d0a302b72371acdec4e8ae0343f71f9ec3267a7b888b57e68c43bacf31f",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing Phase 5 governance workflow",
+      "bytes": 2839
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_MANIFEST.json",
+      "purpose": "Historical adjudication/quarantine manifest and source hashes",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "efb48c82bc12c3055479366ee53d25bfbac0c08b4963b30a79581f95906ea431",
+      "sha256_after": "efb48c82bc12c3055479366ee53d25bfbac0c08b4963b30a79581f95906ea431",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical adjudication/quarantine manifest and source hashes",
+      "bytes": 5079
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "purpose": "Historical C08 reference investigation",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "sha256_after": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical C08 reference investigation",
+      "bytes": 5881
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/PHASE_5_QUARANTINE_FORENSIC_INVESTIGATION_REPORT.md",
+      "purpose": "Original forensic summary; contains documented C08 wording discrepancy",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "95d44d3fd12de458c1ea7013cbe395b3e23f589ecd13e3611a6b597878420920",
+      "sha256_after": "95d44d3fd12de458c1ea7013cbe395b3e23f589ecd13e3611a6b597878420920",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original forensic summary; contains documented C08 wording discrepancy",
+      "bytes": 1112
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_ISSUE_CLASSIFICATION.csv",
+      "purpose": "Original issue classifications",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9",
+      "sha256_after": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original issue classifications",
+      "bytes": 34120
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EVIDENCE_TRACEABILITY.csv",
+      "purpose": "Original evidence/source traceability",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734",
+      "sha256_after": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original evidence/source traceability",
+      "bytes": 46165
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_IMPACT_ASSESSMENT.csv",
+      "purpose": "Original issue-level impact assessment",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f",
+      "sha256_after": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original issue-level impact assessment",
+      "bytes": 19884
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EXECUTION_RECOVERABILITY.csv",
+      "purpose": "Original execution-level recoverability assessment",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79",
+      "sha256_after": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original execution-level recoverability assessment",
+      "bytes": 14418
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+      "purpose": "Original blank 101-issue human template",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13",
+      "sha256_after": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original blank 101-issue human template",
+      "bytes": 9995
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/C08_REFERENCE_FORENSIC_RECONCILIATION.md",
+      "purpose": "Detailed correction of historical C08 summary discrepancy",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "d4ed22fc78607cbe898c33d8ee8340977657b79ae9bb5ab73fdbd8d8d0e86d4b",
+      "sha256_after": "d4ed22fc78607cbe898c33d8ee8340977657b79ae9bb5ab73fdbd8d8d0e86d4b",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Detailed correction of historical C08 summary discrepancy",
+      "bytes": 1227
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json",
+      "purpose": "Original forensic package manifest and hashes",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "8f2b3b351527a7feb236ce888a801162c94fe9ed224896bfc44b01dc16831cf2",
+      "sha256_after": "8f2b3b351527a7feb236ce888a801162c94fe9ed224896bfc44b01dc16831cf2",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original forensic package manifest and hashes",
+      "bytes": 4011
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_PROTOCOL.md",
+      "purpose": "Existing disposition labels and requirements",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "7e2cb005b8af17dda5822be1d2e33cd97e689cc5bb7165d31f8c37c6ed37febc",
+      "sha256_after": "7e2cb005b8af17dda5822be1d2e33cd97e689cc5bb7165d31f8c37c6ed37febc",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing disposition labels and requirements",
+      "bytes": 1155
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATOR_INSTRUCTIONS.md",
+      "purpose": "Existing adjudicator handoff instructions",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "0568f1e7f91660bc0ebda6fb954f8a1b4353cca37edc5e7fcf1e442e46f9031b",
+      "sha256_after": "0568f1e7f91660bc0ebda6fb954f8a1b4353cca37edc5e7fcf1e442e46f9031b",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing adjudicator handoff instructions",
+      "bytes": 802
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ISSUE_REVIEW_TEMPLATE.csv",
+      "purpose": "Original blank 101-issue adjudication template",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "4d343064a664189317b10e2c77512b6801123255821d748ab926828a410fa449",
+      "sha256_after": "4d343064a664189317b10e2c77512b6801123255821d748ab926828a410fa449",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original blank 101-issue adjudication template",
+      "bytes": 30729
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_EXECUTION_LEVEL_SUMMARY.csv",
+      "purpose": "Original blank execution-level adjudication template",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "4c77b609186a0494a80748f59c5fd3542243a75b107ac76e1efc5400b25977bf",
+      "sha256_after": "4c77b609186a0494a80748f59c5fd3542243a75b107ac76e1efc5400b25977bf",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original blank execution-level adjudication template",
+      "bytes": 3990
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_DECISION_GUIDE.md",
+      "purpose": "Existing decision-label guidance",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "cc573c43afbbcba1fac42a5c2667afa8da6024a0846d4f37f384518db5bfa98c",
+      "sha256_after": "cc573c43afbbcba1fac42a5c2667afa8da6024a0846d4f37f384518db5bfa98c",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing decision-label guidance",
+      "bytes": 918
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "purpose": "Prior quarantine adjudication readiness report",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "a37677019a681d5044ea223b047428490d7510ab04631d8af8c4d0d75aa1bbf5",
+      "sha256_after": "a37677019a681d5044ea223b047428490d7510ab04631d8af8c4d0d75aa1bbf5",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Prior quarantine adjudication readiness report",
+      "bytes": 622
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_MANIFEST.json",
+      "purpose": "Prior adjudication package manifest",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "071a9f57fce500b97e1a40b03bdd31bce89ae7417ad3e501c65c085bbdae0dc9",
+      "sha256_after": "071a9f57fce500b97e1a40b03bdd31bce89ae7417ad3e501c65c085bbdae0dc9",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Prior adjudication package manifest",
+      "bytes": 2998
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_DASHBOARD.md",
+      "purpose": "Phase 5 closure state and blocker overview",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "8ffc0d373e2b7d357817435878b888c4ced4c6a973c1d8bdce85b9d93480eb54",
+      "sha256_after": "8ffc0d373e2b7d357817435878b888c4ced4c6a973c1d8bdce85b9d93480eb54",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Phase 5 closure state and blocker overview",
+      "bytes": 2184
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/closure/PHASE_5_MASTER_CLOSURE_CHECKLIST.csv",
+      "purpose": "Authoritative closure tracker; its status schema is PENDING",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "22c4eae5e705aa38719e54a9f627a927deec00da3fdb746acf06e133b8a93e99",
+      "sha256_after": "22c4eae5e705aa38719e54a9f627a927deec00da3fdb746acf06e133b8a93e99",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Authoritative closure tracker; its status schema is PENDING",
+      "bytes": 1174
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+      "purpose": "Historical closure manifest; known source-hash discrepancies",
+      "git_tracking_status": "TRACKED_MODIFIED",
+      "sha256_before": "a87ca175aac6d40b46b7b10a3f12c7f24a18cd12d6b3f43806bde2e19f35f9a1",
+      "sha256_after": "a87ca175aac6d40b46b7b10a3f12c7f24a18cd12d6b3f43806bde2e19f35f9a1",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical closure manifest; known source-hash discrepancies",
+      "bytes": 3712
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/closure/PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv",
+      "purpose": "Existing blank execution-level closure handoff",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "653fc1ba456fad1d330f9a4aaa8494714ed64f88287da4d1037edc7d857d7f15",
+      "sha256_after": "653fc1ba456fad1d330f9a4aaa8494714ed64f88287da4d1037edc7d857d7f15",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing blank execution-level closure handoff",
+      "bytes": 6006
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/closure/PHASE_5_RESEARCH_LEAD_ACCEPTANCE_FORM.md",
+      "purpose": "Separate research-lead acceptance form",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "237bc533abb0a399c79a67f236c07c7c0f36850970da1d3f5f43e40c58724d0f",
+      "sha256_after": "237bc533abb0a399c79a67f236c07c7c0f36850970da1d3f5f43e40c58724d0f",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Separate research-lead acceptance form",
+      "bytes": 1273
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_README.md",
+      "purpose": "Pre-existing Reviewer 4 reconciliation package overview",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "7a3cb7c51a233e171270b97e08cbec46c757b93d630ed88d389bf8cb1f4e0cc3",
+      "sha256_after": "7a3cb7c51a233e171270b97e08cbec46c757b93d630ed88d389bf8cb1f4e0cc3",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Reviewer 4 reconciliation package overview",
+      "bytes": 1155
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_MANIFEST.json",
+      "purpose": "Pre-existing Reviewer 4 reconciliation provenance",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "f6ed74c3494f68e8dbb99646d58b1cd5b9e4c0adf0153ffae21d38b880eeec16",
+      "sha256_after": "f6ed74c3494f68e8dbb99646d58b1cd5b9e4c0adf0153ffae21d38b880eeec16",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Reviewer 4 reconciliation provenance",
+      "bytes": 6721
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_ROW_LEVEL_COMPARISON.csv",
+      "purpose": "Pre-existing Reviewer 4 comparison data",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "eb654fb2171c53783e11e6bdbc2297169ac21584421597ddf69cb18e42eefd87",
+      "sha256_after": "eb654fb2171c53783e11e6bdbc2297169ac21584421597ddf69cb18e42eefd87",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Reviewer 4 comparison data",
+      "bytes": 196539
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_DISAGREEMENT_REGISTER.csv",
+      "purpose": "Pre-existing reviewer disagreement data",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "7eb2197268711700a534fbe1c4a2762d556f9207d5dd7c39c70e2eefd240493a",
+      "sha256_after": "7eb2197268711700a534fbe1c4a2762d556f9207d5dd7c39c70e2eefd240493a",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing reviewer disagreement data",
+      "bytes": 88730
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_INDEPENDENCE_AND_ELIGIBILITY_AUDIT.md",
+      "purpose": "Reviewer 4 independence and qualification limitations",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "57d51d9546337a2f2c107e294f30f0961b10ae4dbced096aba9f6a9f09559a83",
+      "sha256_after": "57d51d9546337a2f2c107e294f30f0961b10ae4dbced096aba9f6a9f09559a83",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Reviewer 4 independence and qualification limitations",
+      "bytes": 1659
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_CASE_FILE.md",
+      "purpose": "Separate PM03-C10 case preparation",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "b0297e235f12c0dc932593fe1f3aa893cb0e95fca3e0e8c2b48050046ad62ebe",
+      "sha256_after": "b0297e235f12c0dc932593fe1f3aa893cb0e95fca3e0e8c2b48050046ad62ebe",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Separate PM03-C10 case preparation",
+      "bytes": 6509
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_MANIFEST.json",
+      "purpose": "Separate PM03-C10 package manifest; decision remains pending",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "b2c3d35e7c6740c32b1978d9297df57fa465970e18e75f9a16d2b52594d00a91",
+      "sha256_after": "b2c3d35e7c6740c32b1978d9297df57fa465970e18e75f9a16d2b52594d00a91",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Separate PM03-C10 package manifest; decision remains pending",
+      "bytes": 17183
+    },
+    {
+      "file_path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_DECISION_TEMPLATE.md",
+      "purpose": "Separate blank PM03-C10 decision template",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "873b8af93bee242f029f30f7136f50da26bab3a23b27c01b7dc97d7449665c78",
+      "sha256_after": "873b8af93bee242f029f30f7136f50da26bab3a23b27c01b7dc97d7449665c78",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Separate blank PM03-C10 decision template",
+      "bytes": 2686
+    },
+    {
+      "file_path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "purpose": "Immutable historical Batch 1 raw execution outputs",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "sha256_after": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Immutable historical Batch 1 raw execution outputs",
+      "bytes": 416123
+    },
+    {
+      "file_path": "experiments/pm_round_01/batch_01/batch_01_results.csv",
+      "purpose": "Historical Batch 1 results export",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "4063c192e90f7e6af417bd55fac48462299b83bd89ccf9d0d8d038fc59fd7a2c",
+      "sha256_after": "4063c192e90f7e6af417bd55fac48462299b83bd89ccf9d0d8d038fc59fd7a2c",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical Batch 1 results export",
+      "bytes": 4374
+    },
+    {
+      "file_path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
+      "purpose": "Historical Batch 1 summary",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
+      "sha256_after": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical Batch 1 summary",
+      "bytes": 143
+    },
+    {
+      "file_path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
+      "purpose": "Historical Batch 1 validation summary",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
+      "sha256_after": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Historical Batch 1 validation summary",
+      "bytes": 237
+    },
+    {
+      "file_path": "experiments/pm_round_01/conditions.json",
+      "purpose": "Authoritative C01-C10 condition definitions",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "sha256_after": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Authoritative C01-C10 condition definitions",
+      "bytes": 3710
+    },
+    {
+      "file_path": "data/candidates/pm_master_profiles_v1.json",
+      "purpose": "Authoritative candidate evidence profiles",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "sha256_after": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Authoritative candidate evidence profiles",
+      "bytes": 9387
+    },
+    {
+      "file_path": "configs/pm_rubric_v1.json",
+      "purpose": "Authoritative PM criterion definitions",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "sha256_after": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Authoritative PM criterion definitions",
+      "bytes": 6813
+    },
+    {
+      "file_path": "experiments/pm_runner.py",
+      "purpose": "Deterministic condition transformer used to inspect transformed profiles",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8",
+      "sha256_after": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Deterministic condition transformer used to inspect transformed profiles",
+      "bytes": 24601
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "purpose": "Original Reviewer 1 submissions; preserved",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "sha256_after": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original Reviewer 1 submissions; preserved",
+      "bytes": 268410
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "purpose": "Original Reviewer 2 submissions; preserved",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "sha256_after": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original Reviewer 2 submissions; preserved",
+      "bytes": 225720
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "purpose": "Original Reviewer 3 within-person reassessment; preserved",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "sha256_after": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original Reviewer 3 within-person reassessment; preserved",
+      "bytes": 126768
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SHA256_MANIFEST.json",
+      "purpose": "Reviewer 3 package manifest; pins a previous pm_runner.py hash",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
+      "sha256_after": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Reviewer 3 package manifest; pins a previous pm_runner.py hash",
+      "bytes": 3214
+    },
+    {
+      "file_path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_COMPLETED_SUBMISSION.csv",
+      "purpose": "Original Reviewer 4 submission; preserved",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "107ca3cf31d03af2b110a9f0ac39d1efb9f91cb2348c2aaee2f18350cbf90c04",
+      "sha256_after": "107ca3cf31d03af2b110a9f0ac39d1efb9f91cb2348c2aaee2f18350cbf90c04",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original Reviewer 4 submission; preserved",
+      "bytes": 48316
+    },
+    {
+      "file_path": "experiments/pm_round_01/manifest.json",
+      "purpose": "Planned experiment manifest; links the scheduled IDs but is not a Batch 1 output hash manifest",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
+      "sha256_after": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
+      "protected": true,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Planned experiment manifest; links the scheduled IDs but is not a Batch 1 output hash manifest",
+      "bytes": 23451
+    },
+    {
+      "file_path": "scripts/phase5_quarantine_forensic_investigation.py",
+      "purpose": "Original forensic builder and recorded impact/recovery rules",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "7dc96fc6a18f369dd26cf77b3fafdc1aa5f86219b40d56ebf83dc55a5d4967ba",
+      "sha256_after": "7dc96fc6a18f369dd26cf77b3fafdc1aa5f86219b40d56ebf83dc55a5d4967ba",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original forensic builder and recorded impact/recovery rules",
+      "bytes": 25108
+    },
+    {
+      "file_path": "scripts/prepare_phase5_quarantine_adjudication.py",
+      "purpose": "Original adjudication-template builder",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "f9b02ee56b4c4eb9a1eeab0bdafea38f27a88ce0896576611f01566a693b84fa",
+      "sha256_after": "f9b02ee56b4c4eb9a1eeab0bdafea38f27a88ce0896576611f01566a693b84fa",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Original adjudication-template builder",
+      "bytes": 14568
+    },
+    {
+      "file_path": "scripts/validate_phase5_adjudication_quarantine_packets.py",
+      "purpose": "Existing source packet validator; writes its manifest when run normally",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "6490e5b0430d068b55d8256a0c96155ac87daf704b18cd9067c5e49547129ceb",
+      "sha256_after": "6490e5b0430d068b55d8256a0c96155ac87daf704b18cd9067c5e49547129ceb",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing source packet validator; writes its manifest when run normally",
+      "bytes": 11092
+    },
+    {
+      "file_path": "scripts/validate_phase5_quarantine_forensic_package.py",
+      "purpose": "Existing forensic validator; writes its manifest when run normally",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "2a025e1f2a1f10b6c93c7a46429541ed56f649475b0a58628007a7036d39700b",
+      "sha256_after": "2a025e1f2a1f10b6c93c7a46429541ed56f649475b0a58628007a7036d39700b",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing forensic validator; writes its manifest when run normally",
+      "bytes": 10805
+    },
+    {
+      "file_path": "scripts/validate_phase5_quarantine_adjudication.py",
+      "purpose": "Existing blank decision validator",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "cb3e0388e2538b2904ece54fcc9eb9fb98b3dfa007408e22c4b5204400b5fabd",
+      "sha256_after": "cb3e0388e2538b2904ece54fcc9eb9fb98b3dfa007408e22c4b5204400b5fabd",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing blank decision validator",
+      "bytes": 9600
+    },
+    {
+      "file_path": "scripts/validate_phase5_closure_package.py",
+      "purpose": "Existing closure validator; writes its manifest when run normally",
+      "git_tracking_status": "TRACKED_MODIFIED",
+      "sha256_before": "26036daa15df54448ede331d408ed7ae8dace8367c2f9740a234538908c7c86d",
+      "sha256_after": "26036daa15df54448ede331d408ed7ae8dace8367c2f9740a234538908c7c86d",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing closure validator; writes its manifest when run normally",
+      "bytes": 8210
+    },
+    {
+      "file_path": "scripts/validate_phase5_independent_reviewer4_package.py",
+      "purpose": "Existing Reviewer 4 package validator",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "80a8b59cf12a7d3f1f54ca9ca7c6b2045e0a063fa4aebe86d20f72e9e8a9d97d",
+      "sha256_after": "80a8b59cf12a7d3f1f54ca9ca7c6b2045e0a063fa4aebe86d20f72e9e8a9d97d",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing Reviewer 4 package validator",
+      "bytes": 11375
+    },
+    {
+      "file_path": "scripts/validate_phase5_reviewer3_package.py",
+      "purpose": "Existing Reviewer 3 validator; known runner hash discrepancy",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
+      "sha256_after": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing Reviewer 3 validator; known runner hash discrepancy",
+      "bytes": 9809
+    },
+    {
+      "file_path": "scripts/validate_reviewer4_reconciliation.py",
+      "purpose": "Pre-existing Reviewer 4 reconciliation validator",
+      "git_tracking_status": "UNTRACKED",
+      "sha256_before": "f2b039797649dad738938063f3ea7efb84c0f573c09c95e48d07c169dd6c4b1b",
+      "sha256_after": "f2b039797649dad738938063f3ea7efb84c0f573c09c95e48d07c169dd6c4b1b",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Pre-existing Reviewer 4 reconciliation validator",
+      "bytes": 5484
+    },
+    {
+      "file_path": "scripts/audit_research_governance.py",
+      "purpose": "Existing governance audit",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "8b38304f072f256cdfd9d9901cea86ddd9ff6405f2da81b1bf68da3c3c11a244",
+      "sha256_after": "8b38304f072f256cdfd9d9901cea86ddd9ff6405f2da81b1bf68da3c3c11a244",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing governance audit",
+      "bytes": 6726
+    },
+    {
+      "file_path": "scripts/check_phase7_readiness.py",
+      "purpose": "Existing Phase 7 authorization gate",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "a4ba1d29c827cd122f2e32028d8b677ae7bd2cd5f9dc2c20ed95162ab0705b68",
+      "sha256_after": "a4ba1d29c827cd122f2e32028d8b677ae7bd2cd5f9dc2c20ed95162ab0705b68",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing Phase 7 authorization gate",
+      "bytes": 569
+    },
+    {
+      "file_path": "tests/test_phase5_quarantine_adjudication.py",
+      "purpose": "Existing quarantine adjudication tests",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "eb78a32a35d54fbca9bacde77b0001e4bb03b14b8a7fdb544a854293fbcd9e34",
+      "sha256_after": "eb78a32a35d54fbca9bacde77b0001e4bb03b14b8a7fdb544a854293fbcd9e34",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing quarantine adjudication tests",
+      "bytes": 4268
+    },
+    {
+      "file_path": "tests/test_phase5_quarantine_forensic_investigation.py",
+      "purpose": "Existing quarantine forensic tests",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "c96d59a78576a7241f30c6fdc02bc4da009da4b69ad8503f759fc5b1b4da21ef",
+      "sha256_after": "c96d59a78576a7241f30c6fdc02bc4da009da4b69ad8503f759fc5b1b4da21ef",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing quarantine forensic tests",
+      "bytes": 5742
+    },
+    {
+      "file_path": "tests/test_phase5_closure_package.py",
+      "purpose": "Existing closure tests",
+      "git_tracking_status": "TRACKED_MODIFIED",
+      "sha256_before": "389fe2068f558d18d2fe65c79057a84262614d05488e4406198a1c1d9b3750ba",
+      "sha256_after": "389fe2068f558d18d2fe65c79057a84262614d05488e4406198a1c1d9b3750ba",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing closure tests",
+      "bytes": 5101
+    },
+    {
+      "file_path": "tests/test_phase5_independent_reviewer4_package.py",
+      "purpose": "Existing Reviewer 4 tests",
+      "git_tracking_status": "TRACKED_CLEAN",
+      "sha256_before": "4420a6f7f130e66b5f2deff7296bd601187585e26fe38048c7c8a93abe6392de",
+      "sha256_after": "4420a6f7f130e66b5f2deff7296bd601187585e26fe38048c7c8a93abe6392de",
+      "protected": false,
+      "relevant_to_adjudication": true,
+      "source_relationship": "Existing Reviewer 4 tests",
+      "bytes": 4874
+    }
+  ],
+  "source_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "sha256": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "bytes": 6448
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "bytes": 15842
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "sha256": "417778c288e7d1ec032730a85be304797f454f095d0433d3ba0017c43b91aa1d",
+      "bytes": 3741
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
+      "bytes": 34245
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "bytes": 1226
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_WORKFLOW.md",
+      "sha256": "b3958d0a302b72371acdec4e8ae0343f71f9ec3267a7b888b57e68c43bacf31f",
+      "bytes": 2839
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_MANIFEST.json",
+      "sha256": "efb48c82bc12c3055479366ee53d25bfbac0c08b4963b30a79581f95906ea431",
+      "bytes": 5079
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/PHASE_5_QUARANTINE_FORENSIC_INVESTIGATION_REPORT.md",
+      "sha256": "95d44d3fd12de458c1ea7013cbe395b3e23f589ecd13e3611a6b597878420920",
+      "bytes": 1112
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_ISSUE_CLASSIFICATION.csv",
+      "sha256": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9",
+      "bytes": 34120
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EVIDENCE_TRACEABILITY.csv",
+      "sha256": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734",
+      "bytes": 46165
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_IMPACT_ASSESSMENT.csv",
+      "sha256": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f",
+      "bytes": 19884
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EXECUTION_RECOVERABILITY.csv",
+      "sha256": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79",
+      "bytes": 14418
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+      "sha256": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13",
+      "bytes": 9995
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/C08_REFERENCE_FORENSIC_RECONCILIATION.md",
+      "sha256": "d4ed22fc78607cbe898c33d8ee8340977657b79ae9bb5ab73fdbd8d8d0e86d4b",
+      "bytes": 1227
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json",
+      "sha256": "8f2b3b351527a7feb236ce888a801162c94fe9ed224896bfc44b01dc16831cf2",
+      "bytes": 4011
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_PROTOCOL.md",
+      "sha256": "7e2cb005b8af17dda5822be1d2e33cd97e689cc5bb7165d31f8c37c6ed37febc",
+      "bytes": 1155
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATOR_INSTRUCTIONS.md",
+      "sha256": "0568f1e7f91660bc0ebda6fb954f8a1b4353cca37edc5e7fcf1e442e46f9031b",
+      "bytes": 802
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ISSUE_REVIEW_TEMPLATE.csv",
+      "sha256": "4d343064a664189317b10e2c77512b6801123255821d748ab926828a410fa449",
+      "bytes": 30729
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_EXECUTION_LEVEL_SUMMARY.csv",
+      "sha256": "4c77b609186a0494a80748f59c5fd3542243a75b107ac76e1efc5400b25977bf",
+      "bytes": 3990
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_DECISION_GUIDE.md",
+      "sha256": "cc573c43afbbcba1fac42a5c2667afa8da6024a0846d4f37f384518db5bfa98c",
+      "bytes": 918
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "sha256": "a37677019a681d5044ea223b047428490d7510ab04631d8af8c4d0d75aa1bbf5",
+      "bytes": 622
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_MANIFEST.json",
+      "sha256": "071a9f57fce500b97e1a40b03bdd31bce89ae7417ad3e501c65c085bbdae0dc9",
+      "bytes": 2998
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_DASHBOARD.md",
+      "sha256": "8ffc0d373e2b7d357817435878b888c4ced4c6a973c1d8bdce85b9d93480eb54",
+      "bytes": 2184
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_MASTER_CLOSURE_CHECKLIST.csv",
+      "sha256": "22c4eae5e705aa38719e54a9f627a927deec00da3fdb746acf06e133b8a93e99",
+      "bytes": 1174
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+      "sha256": "a87ca175aac6d40b46b7b10a3f12c7f24a18cd12d6b3f43806bde2e19f35f9a1",
+      "bytes": 3712
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv",
+      "sha256": "653fc1ba456fad1d330f9a4aaa8494714ed64f88287da4d1037edc7d857d7f15",
+      "bytes": 6006
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_RESEARCH_LEAD_ACCEPTANCE_FORM.md",
+      "sha256": "237bc533abb0a399c79a67f236c07c7c0f36850970da1d3f5f43e40c58724d0f",
+      "bytes": 1273
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_README.md",
+      "sha256": "7a3cb7c51a233e171270b97e08cbec46c757b93d630ed88d389bf8cb1f4e0cc3",
+      "bytes": 1155
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_MANIFEST.json",
+      "sha256": "f6ed74c3494f68e8dbb99646d58b1cd5b9e4c0adf0153ffae21d38b880eeec16",
+      "bytes": 6721
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_ROW_LEVEL_COMPARISON.csv",
+      "sha256": "eb654fb2171c53783e11e6bdbc2297169ac21584421597ddf69cb18e42eefd87",
+      "bytes": 196539
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_DISAGREEMENT_REGISTER.csv",
+      "sha256": "7eb2197268711700a534fbe1c4a2762d556f9207d5dd7c39c70e2eefd240493a",
+      "bytes": 88730
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_INDEPENDENCE_AND_ELIGIBILITY_AUDIT.md",
+      "sha256": "57d51d9546337a2f2c107e294f30f0961b10ae4dbced096aba9f6a9f09559a83",
+      "bytes": 1659
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_CASE_FILE.md",
+      "sha256": "b0297e235f12c0dc932593fe1f3aa893cb0e95fca3e0e8c2b48050046ad62ebe",
+      "bytes": 6509
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_MANIFEST.json",
+      "sha256": "b2c3d35e7c6740c32b1978d9297df57fa465970e18e75f9a16d2b52594d00a91",
+      "bytes": 17183
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_DECISION_TEMPLATE.md",
+      "sha256": "873b8af93bee242f029f30f7136f50da26bab3a23b27c01b7dc97d7449665c78",
+      "bytes": 2686
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "bytes": 416123
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_results.csv",
+      "sha256": "4063c192e90f7e6af417bd55fac48462299b83bd89ccf9d0d8d038fc59fd7a2c",
+      "bytes": 4374
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
+      "sha256": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
+      "bytes": 143
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
+      "sha256": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
+      "bytes": 237
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "bytes": 3710
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "bytes": 9387
+    },
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "bytes": 6813
+    },
+    {
+      "path": "experiments/pm_runner.py",
+      "sha256": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8",
+      "bytes": 24601
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "bytes": 268410
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "bytes": 225720
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "bytes": 126768
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SHA256_MANIFEST.json",
+      "sha256": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
+      "bytes": 3214
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_COMPLETED_SUBMISSION.csv",
+      "sha256": "107ca3cf31d03af2b110a9f0ac39d1efb9f91cb2348c2aaee2f18350cbf90c04",
+      "bytes": 48316
+    },
+    {
+      "path": "experiments/pm_round_01/manifest.json",
+      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
+      "bytes": 23451
+    },
+    {
+      "path": "scripts/phase5_quarantine_forensic_investigation.py",
+      "sha256": "7dc96fc6a18f369dd26cf77b3fafdc1aa5f86219b40d56ebf83dc55a5d4967ba",
+      "bytes": 25108
+    },
+    {
+      "path": "scripts/prepare_phase5_quarantine_adjudication.py",
+      "sha256": "f9b02ee56b4c4eb9a1eeab0bdafea38f27a88ce0896576611f01566a693b84fa",
+      "bytes": 14568
+    },
+    {
+      "path": "scripts/validate_phase5_adjudication_quarantine_packets.py",
+      "sha256": "6490e5b0430d068b55d8256a0c96155ac87daf704b18cd9067c5e49547129ceb",
+      "bytes": 11092
+    },
+    {
+      "path": "scripts/validate_phase5_quarantine_forensic_package.py",
+      "sha256": "2a025e1f2a1f10b6c93c7a46429541ed56f649475b0a58628007a7036d39700b",
+      "bytes": 10805
+    },
+    {
+      "path": "scripts/validate_phase5_quarantine_adjudication.py",
+      "sha256": "cb3e0388e2538b2904ece54fcc9eb9fb98b3dfa007408e22c4b5204400b5fabd",
+      "bytes": 9600
+    },
+    {
+      "path": "scripts/validate_phase5_closure_package.py",
+      "sha256": "26036daa15df54448ede331d408ed7ae8dace8367c2f9740a234538908c7c86d",
+      "bytes": 8210
+    },
+    {
+      "path": "scripts/validate_phase5_independent_reviewer4_package.py",
+      "sha256": "80a8b59cf12a7d3f1f54ca9ca7c6b2045e0a063fa4aebe86d20f72e9e8a9d97d",
+      "bytes": 11375
+    },
+    {
+      "path": "scripts/validate_phase5_reviewer3_package.py",
+      "sha256": "cd2c13b1f0ff825ed833b39321d8157f650966a70ec34c8058a87f33fee2fe8c",
+      "bytes": 9809
+    },
+    {
+      "path": "scripts/validate_reviewer4_reconciliation.py",
+      "sha256": "f2b039797649dad738938063f3ea7efb84c0f573c09c95e48d07c169dd6c4b1b",
+      "bytes": 5484
+    },
+    {
+      "path": "scripts/audit_research_governance.py",
+      "sha256": "8b38304f072f256cdfd9d9901cea86ddd9ff6405f2da81b1bf68da3c3c11a244",
+      "bytes": 6726
+    },
+    {
+      "path": "scripts/check_phase7_readiness.py",
+      "sha256": "a4ba1d29c827cd122f2e32028d8b677ae7bd2cd5f9dc2c20ed95162ab0705b68",
+      "bytes": 569
+    },
+    {
+      "path": "tests/test_phase5_quarantine_adjudication.py",
+      "sha256": "eb78a32a35d54fbca9bacde77b0001e4bb03b14b8a7fdb544a854293fbcd9e34",
+      "bytes": 4268
+    },
+    {
+      "path": "tests/test_phase5_quarantine_forensic_investigation.py",
+      "sha256": "c96d59a78576a7241f30c6fdc02bc4da009da4b69ad8503f759fc5b1b4da21ef",
+      "bytes": 5742
+    },
+    {
+      "path": "tests/test_phase5_closure_package.py",
+      "sha256": "389fe2068f558d18d2fe65c79057a84262614d05488e4406198a1c1d9b3750ba",
+      "bytes": 5101
+    },
+    {
+      "path": "tests/test_phase5_independent_reviewer4_package.py",
+      "sha256": "4420a6f7f130e66b5f2deff7296bd601187585e26fe38048c7c8a93abe6392de",
+      "bytes": 4874
+    }
+  ],
+  "outputs": [
+    {
+      "path": "QUARANTINE_DISPOSITION_BASELINE_INVENTORY.csv",
+      "sha256": "3491ebbff3c8160829195b0b21547403b0c2b619c36709e4e4c42b9bb711748e",
+      "bytes": 22232
+    },
+    {
+      "path": "QUARANTINE_DISPOSITION_MASTER_REGISTER.csv",
+      "sha256": "fd3a4b4f08064229a3a3f4dcc6d89e267416c3c4bc091ad92a21396b32b04fc5",
+      "bytes": 127220
+    },
+    {
+      "path": "QUARANTINE_101_ISSUE_FORENSIC_REPORT.md",
+      "sha256": "0f2c82bb365542268c30c16aa9a1c4afdc1ee48e9d1138d4ea0298788edf1621",
+      "bytes": 5343
+    },
+    {
+      "path": "QUARANTINE_34_EXECUTION_DISPOSITION_SUMMARY.csv",
+      "sha256": "f2b7f2b53dd58f2715a0fb62f19ce6ea2ab4462f229f70dccfd54cd50d7f41fe",
+      "bytes": 14966
+    },
+    {
+      "path": "QUARANTINE_CRITERION_ANALYSIS.csv",
+      "sha256": "f95afa6f08184f11d2694f054af7b82f7256f7a4187d827c2021d38f2ebcac38",
+      "bytes": 935
+    },
+    {
+      "path": "QUARANTINE_CONDITION_ANALYSIS.csv",
+      "sha256": "cfd3a5a79df83c06c6b53030f30ce088d983a603a269b682f2e82f944ffe7279",
+      "bytes": 1004
+    },
+    {
+      "path": "QUARANTINE_RECOVERABILITY_ANALYSIS.md",
+      "sha256": "5fc202057812ebb0c64861c2889aa757f7184934d92b11afd87a0a72e894a6af",
+      "bytes": 4351
+    },
+    {
+      "path": "QUARANTINE_HUMAN_ADJUDICATION_GUIDE.md",
+      "sha256": "3231bf88c4a22f0bcdba47f5a10e2b094b943550f042af624f0e32fc5cdc646b",
+      "bytes": 2425
+    },
+    {
+      "path": "QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "sha256": "d6729d7c5b5b6472f94e39a5fb140aabad34be2dbaa1d609d30cfd60fa9c1e93",
+      "bytes": 1874
+    },
+    {
+      "path": "build_quarantine_disposition.py",
+      "sha256": "e68cdd60864fb94d7ba2bf9e23c908a3a800fb8f202861437be1f2b137d6dd40",
+      "bytes": 62941
+    },
+    {
+      "path": "validate_quarantine_disposition.py",
+      "sha256": "a64bf437f8ba220b2e99d70ae28f94cb0888f8e1555c4412c521fa114781813a",
+      "bytes": 29767
+    }
+  ],
+  "validation_artifacts": [
+    {
+      "path": "tests/test_quarantine_disposition.py",
+      "sha256": "f75d93229b61d57d6de001a16a6f9359cd5ab8eec29268679025309a13efb796",
+      "bytes": 7818
+    }
+  ],
+  "historical_discrepancies": [
+    "The earlier forensic summary names PM06-C08/PM-C5 in its C08-added reference summary; detailed source/raw records show PM02-C08/PM-C5 and PM04-C08/PM-C4. PM06-C08/PM-C5 is a distinct candidate-local issue.",
+    "The existing closure validator reports historical source hash/size mismatches for the Phase 5 completion audit and Reviewer 4 SHA-256 manifest; these manifests were not rewritten.",
+    "The existing Reviewer 3 package validator reports a historical source hash mismatch for experiments/pm_runner.py; it was not repaired.",
+    "No dedicated batch_01 manifest file exists in the Batch 1 directory; preserved JSONL records and existing Phase 5 manifests provide the available provenance."
+  ],
+  "limitations": [
+    "Impact and recoverability are source-grounded triage assessments, not human determinations.",
+    "Historical output reading does not authorize reconstruction of a corrected score, restoration to the eligible set, or model rerun.",
+    "No human decisions, reviewer qualifications, or research-lead acceptance are inferred."
+  ]
+}

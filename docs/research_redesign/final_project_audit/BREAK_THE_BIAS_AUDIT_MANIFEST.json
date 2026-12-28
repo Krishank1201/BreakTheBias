@@ -1,0 +1,89 @@
+{
+  "manifest_version": "1.0",
+  "audit_id": "BTB-FINAL-PROJECT-AUDIT-P10",
+  "timestamp_utc": "2026-12-28T13:46:19.802418+00:00",
+  "snapshot_timestamp_utc": "2026-12-28T13:44:21.064918+00:00",
+  "git_branch": "main",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "git_status_count": 69,
+  "audit_mode": "READ_ONLY_NON_MUTATING_DOCUMENTATION",
+  "research_execution_authorized": false,
+  "governance_flags": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false,
+    "experiment_execution_gate_status": "FAIL_CLOSED"
+  },
+  "test_results": {
+    "engineering": {
+      "selected": 33,
+      "excluded_historical_provenance": 20,
+      "passed": 238,
+      "failed": 0,
+      "skipped": 1,
+      "errors": 0,
+      "exit_code": 0
+    },
+    "governance": {
+      "selected": 4,
+      "excluded": 49,
+      "passed": 33,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    "compileall_exit_code": 0,
+    "historical_provenance_diagnostic": "INDETERMINATE (3 known exceptions)"
+  },
+  "protected_artifacts": {
+    "total": 20,
+    "mismatches": 0
+  },
+  "self_hash_note": "This manifest records SHA-256 hashes for the 7 sibling audit deliverables and intentionally excludes its own hash because a manifest cannot hash itself.",
+  "deliverables": [
+    {
+      "filename": "BREAK_THE_BIAS_FINAL_PROJECT_AUDIT.md",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_FINAL_PROJECT_AUDIT.md",
+      "bytes": 10432,
+      "sha256": "b920ae1b6f2210941cdc435a6565a0e598632322e31bcf998cd246bf4a820efe"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_CONSOLIDATED_GATE_MATRIX.csv",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_CONSOLIDATED_GATE_MATRIX.csv",
+      "bytes": 5195,
+      "sha256": "929f424b545c3a6ef7db03f782ec18337eb02733a6fc8ab4542282166d9f5a51"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_OUTSTANDING_ACTION_REGISTER.csv",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_OUTSTANDING_ACTION_REGISTER.csv",
+      "bytes": 2958,
+      "sha256": "ce413d1db01251fd6ca37d48e24125d59682dfdea1da8c158e7fded3902cea8b"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_RESEARCH_EVIDENCE_REGISTER.csv",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_RESEARCH_EVIDENCE_REGISTER.csv",
+      "bytes": 2409,
+      "sha256": "f04f3618a76a49f02157e75444f2366e228fcec0c20a53dc16b3df8091b722d7"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_ENGINEERING_VERIFICATION_REPORT.md",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_ENGINEERING_VERIFICATION_REPORT.md",
+      "bytes": 4428,
+      "sha256": "ae0586d642e717b55d06fa502ae0e0aee75ce6acdb1f736641f8c4b0828e71db"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_GOVERNANCE_STATUS.md",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_GOVERNANCE_STATUS.md",
+      "bytes": 1513,
+      "sha256": "f687cb94d4889eea151b38904dfa34f407811f208cbd03cd38e1b38a1d6eccd8"
+    },
+    {
+      "filename": "BREAK_THE_BIAS_FINAL_COMPLETION_SUMMARY.md",
+      "path": "docs/research_redesign/final_project_audit/BREAK_THE_BIAS_FINAL_COMPLETION_SUMMARY.md",
+      "bytes": 2257,
+      "sha256": "df11388adea716699177c20bd8aa7e040bee1488bdaeda836142efec8d8d8f74"
+    }
+  ]
+}

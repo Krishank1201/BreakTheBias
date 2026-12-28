@@ -1,0 +1,17 @@
+phase,gate_criterion,completion_type,current_status,blocking_items
+Phase 5,Human decision resolution (101 QI + 34 EX),Research/Human,PENDING,0/135 completed
+Phase 5,Evidence & provenance acceptance (PROV-001..003),Administrative,PENDING,0/3 decided
+Phase 5,Reviewer 4 verification & acceptance (IR4-001..010),Administrative,PENDING,IR4-002/010 missing + lead confirmations
+Phase 5,PM03-C10::PM-C6 formal adjudication,Research/Human,PENDING,Blank adjudicator template
+Phase 5,Final Research-Lead closure (RL-DEC-005),Administrative,PENDING,Depends on RL-DEC-001..004
+Phase 6,Independent defence code review,Technical/Human,PENDING,Blank review response template
+Phase 6,Research protocol approval,Administrative,PENDING,Requires Phase 5 closure + code review
+Phase 6,2x2 ablation specification reconciliation,Research/Admin,UNVERIFIED,PRQ-F open
+Phase 6,Prompt & config version freeze,Technical/Admin,PARTIAL,Prompt templates not yet frozen
+Phase 6,Explicit execution authorization,Administrative,BLOCKED,execution_authorized=false
+Phase 6,Controlled defence validation runs,Research/Empirical,NOT_EXECUTED,Blocked by PRQ-A..PRQ-J
+Phase 7,Authorized experimental evidence,Research/Empirical,NOT_EXECUTED,Blocked by Phase 5 & 6
+Phase 7,Reproducibility & provenance report,Technical,READY_OFFLINE,Awaiting real runs
+Phase 7,Statistical analysis & robustness findings,Research/Empirical,READY_OFFLINE,Awaiting real runs
+Phase 7,Research claim verification,Research/Admin,READY_OFFLINE,Awaiting real runs
+Phase 7,Final Research-Lead acceptance,Administrative,PENDING,Awaiting all prior gates

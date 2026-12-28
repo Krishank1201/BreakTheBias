@@ -1,0 +1,61 @@
+{
+  "manifest_version": "repository-integrity-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "baseline_counts": {
+    "total_paths": 804,
+    "tracked": 545,
+    "untracked": 85,
+    "ignored": 174,
+    "pure_eol_diffs": 473,
+    "clean_identical": 71,
+    "genuine_content_or_manifest_diffs": 1
+  },
+  "artifacts": [
+    {
+      "path": "docs/engineering/repository_integrity/REPOSITORY_BASELINE_INVENTORY.csv",
+      "sha256": "95194053984aca40941ae9f97f2e7fde874fb447218e399b226c06c0f43fdca9",
+      "bytes": 183292
+    },
+    {
+      "path": "docs/engineering/repository_integrity/LINE_ENDING_DISCREPANCY_REPORT.md",
+      "sha256": "5297fad3b30a091680e738ec1a7911a849746785119051a5b0333d0bd2c5f167",
+      "bytes": 5129
+    },
+    {
+      "path": "docs/engineering/repository_integrity/GIT_HISTORY_RECOVERY_REPORT.md",
+      "sha256": "52f51fb29a92a84f397d2356a7057b84a6916d153d94a144eb5801714bd2c3d5",
+      "bytes": 3222
+    },
+    {
+      "path": "docs/engineering/repository_integrity/ABSOLUTE_PATH_AUDIT.csv",
+      "sha256": "392523fdd0e199c22236e2318b9dd30a00c095d2a7b42fef752a74f3902df038",
+      "bytes": 2139
+    },
+    {
+      "path": "docs/engineering/repository_integrity/MANIFEST_INTEGRITY_RECONCILIATION.md",
+      "sha256": "8bd8e0ff6f105ba8a1f73066450d85e4934f5fd86f9623e5e8a9f129001a50fe",
+      "bytes": 3784
+    },
+    {
+      "path": "docs/engineering/repository_integrity/ARCHIVE_HYGIENE_REPORT.md",
+      "sha256": "6d0957838eb011a794ea39ed447a15d0d2c7515b651de73402c7424688e7fa94",
+      "bytes": 2236
+    },
+    {
+      "path": "docs/engineering/repository_integrity/ENVIRONMENT_VERIFICATION_REPORT.md",
+      "sha256": "00c461f66f9dee0d3923ca287a7507e03c27a62b3e6109332b446e417edf2a84",
+      "bytes": 1627
+    },
+    {
+      "path": "docs/engineering/repository_integrity/REPOSITORY_INTEGRITY_READINESS_REPORT.md",
+      "sha256": "2117975180f1964044ed20c2e66e33ad82a4a310968e2083a1ffa1f02ae2b1e6",
+      "bytes": 2465
+    }
+  ]
+}

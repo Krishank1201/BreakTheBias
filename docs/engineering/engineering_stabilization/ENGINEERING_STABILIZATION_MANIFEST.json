@@ -1,0 +1,65 @@
+{
+  "manifest_version": "engineering-stabilization-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "engineering_suite_runs": {
+    "governance_mode": {
+      "selected_modules": 3,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    },
+    "engineering_mode_run_1": {
+      "selected_modules": 23,
+      "excluded_modules": 20,
+      "passed": 190,
+      "failed": 0,
+      "skipped": 1
+    },
+    "engineering_mode_run_2": {
+      "selected_modules": 23,
+      "excluded_modules": 20,
+      "passed": 190,
+      "failed": 0,
+      "skipped": 1
+    }
+  },
+  "protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "docs/engineering/engineering_stabilization/ENGINEERING_TEST_CLASSIFICATION.md",
+      "sha256": "a1a1c672aa515132e0b36a3388e1bd15e302f40ab74a210d308aacf10032d011",
+      "bytes": 2479
+    },
+    {
+      "path": "docs/engineering/engineering_stabilization/ENGINEERING_TEST_EXECUTION_GUIDE.md",
+      "sha256": "e959d7a5cfa3fd871474d151a6cd1af2f2b7292b37dc6d5420c0e09d5356db3d",
+      "bytes": 1428
+    },
+    {
+      "path": "docs/engineering/engineering_stabilization/HISTORICAL_TEST_DIAGNOSTICS.md",
+      "sha256": "a4a45de2408e129c88839f156e287106aeea4a1f9a25479bd023e34620cf4134",
+      "bytes": 1536
+    },
+    {
+      "path": "docs/engineering/engineering_stabilization/TEST_ISOLATION_AUDIT.md",
+      "sha256": "a57d8718a3e448e90731259d855997f592de457c1d3d3218a606e4209292cf63",
+      "bytes": 1145
+    },
+    {
+      "path": "docs/engineering/engineering_stabilization/GOVERNANCE_REGRESSION_REPORT.md",
+      "sha256": "ac1dd1279ba2221936b4e51ab5d93430a194b0fd5be59d9316f8d8eb3540182e",
+      "bytes": 881
+    },
+    {
+      "path": "docs/engineering/engineering_stabilization/ENGINEERING_STABILIZATION_REPORT.md",
+      "sha256": "fd456642cf540598b4dc3bd8933f054279a9270d7916d1b8f2e8d5dad7c76008",
+      "bytes": 1945
+    }
+  ]
+}

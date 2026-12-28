@@ -2,14 +2,12 @@
 
 from __future__ import annotations
 
+import http.client
+import io
 import json
-import threading
-import urllib.error
 import urllib.parse
-import urllib.request
-from contextlib import contextmanager
 from pathlib import Path
-from http.server import HTTPServer
+from types import SimpleNamespace
 
 import pytest
 
@@ -35,25 +33,53 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 MANIFEST_PATH = REPO_ROOT / "experiments" / "gpt_oss_20b_round_01" / "manifest.json"
 
 
-@contextmanager
-def _serve(handler):
-    server = HTTPServer(("127.0.0.1", 0), handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        yield f"http://127.0.0.1:{server.server_port}"
-    finally:
-        server.shutdown()
-        server.server_close()
-        thread.join(timeout=2)
+class _InMemorySocket:
+    """Minimal in-memory socket adapter for BaseHTTPRequestHandler."""
+
+    def __init__(self, raw_request: bytes) -> None:
+        self._rfile = io.BytesIO(raw_request)
+        self._wfile = io.BytesIO()
+
+    def makefile(self, mode: str, *args, **kwargs):
+        if "r" in mode:
+            return self._rfile
+        return self._wfile
+
+    def sendall(self, data: bytes) -> None:
+        self._wfile.write(data)
+
+    def close(self) -> None:
+        pass
+
+    @property
+    def raw_response(self) -> bytes:
+        return self._wfile.getvalue()
 
 
-def _get_result(url):
-    try:
-        with urllib.request.urlopen(url) as response:
-            return response.status, response.headers, json.loads(response.read())
-    except urllib.error.HTTPError as exc:
-        return exc.code, exc.headers, json.loads(exc.read())
+class _FakeHTTPResponseSocket:
+    """Socket wrapper for http.client.HTTPResponse parsing."""
+
+    def __init__(self, raw_bytes: bytes) -> None:
+        self._buf = io.BytesIO(raw_bytes)
+
+    def makefile(self, mode: str, *args, **kwargs):
+        return self._buf
+
+
+def _dispatch(handler_cls, method: str, target: str) -> tuple[int, http.client.HTTPMessage, bytes]:
+    raw_req = f"{method} {target} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n".encode("ascii")
+    sock = _InMemorySocket(raw_req)
+    server = SimpleNamespace(server_name="127.0.0.1", server_port=8501)
+    handler_cls(sock, ("127.0.0.1", 0), server)
+    resp = http.client.HTTPResponse(_FakeHTTPResponseSocket(sock.raw_response), method=method)
+    resp.begin()
+    body = resp.read()
+    return resp.status, resp.headers, body
+
+
+def _get_result(handler_cls, path: str):
+    status, headers, body = _dispatch(handler_cls, "GET", path)
+    return status, headers, json.loads(body)
 
 
 def test_script_json_escapes_html_script_boundaries():
@@ -189,76 +215,76 @@ def test_stress_test_dashboard_is_not_executed():
 
 
 def test_dashboard_api_errors_are_structured_and_unknown_routes_are_404(tmp_path):
-    with _serve(_research_dashboard_handler(tmp_path)) as base_url:
-        status, headers, payload = _get_result(f"{base_url}/api/research")
-        assert status == 200
-        assert headers["Cache-Control"] == "no-store"
-        assert headers["X-Content-Type-Options"] == "nosniff"
-        assert "Python" not in headers["Server"]
-        assert payload["overview"]["phase7_status"] == "UNAUTHORIZED"
+    handler = _research_dashboard_handler(tmp_path)
+    status, headers, payload = _get_result(handler, "/api/research")
+    assert status == 200
+    assert headers["Cache-Control"] == "no-store"
+    assert headers["X-Content-Type-Options"] == "nosniff"
+    assert "Python" not in headers["Server"]
+    assert payload["overview"]["phase7_status"] == "UNAUTHORIZED"
 
-        status, _, payload = _get_result(f"{base_url}/api/not-a-route")
-        assert status == 404
-        assert payload["error"]["code"] == "API_ROUTE_NOT_FOUND"
+    status, _, payload = _get_result(handler, "/api/not-a-route")
+    assert status == 404
+    assert payload["error"]["code"] == "API_ROUTE_NOT_FOUND"
 
-        status, _, payload = _get_result(f"{base_url}/not-a-route")
-        assert status == 404
-        assert payload["error"]["code"] == "ROUTE_NOT_FOUND"
+    status, _, payload = _get_result(handler, "/not-a-route")
+    assert status == 404
+    assert payload["error"]["code"] == "ROUTE_NOT_FOUND"
 
-        malformed_config = tmp_path / "experiments" / "pm_phase7" / "config.proposed.v1.json"
-        malformed_config.parent.mkdir(parents=True)
-        malformed_config.write_text("{invalid", encoding="utf-8")
-        status, _, payload = _get_result(f"{base_url}/api/research")
-        assert status == 500
-        assert payload["error"]["code"] == "RESEARCH_DATA_INVALID"
-        assert str(tmp_path) not in json.dumps(payload)
-        assert "JSONDecodeError" not in json.dumps(payload)
+    malformed_config = tmp_path / "experiments" / "pm_phase7" / "config.proposed.v1.json"
+    malformed_config.parent.mkdir(parents=True)
+    malformed_config.write_text("{invalid", encoding="utf-8")
+    status, _, payload = _get_result(handler, "/api/research")
+    assert status == 500
+    assert payload["error"]["code"] == "RESEARCH_DATA_INVALID"
+    assert str(tmp_path) not in json.dumps(payload)
+    assert "JSONDecodeError" not in json.dumps(payload)
 
 
 def test_research_api_valid_filters_and_rejects_invalid_or_oversized_inputs():
-    with _serve(_research_dashboard_handler(REPO_ROOT)) as base_url:
-        query = urllib.parse.urlencode({
-            "candidate": "PM01",
-            "condition": "C01",
-            "search": "BTB-PM-R01-PM01-C01",
-        })
-        status, _, payload = _get_result(f"{base_url}/api/filter?{query}")
-        assert status == 200
-        assert all(row["candidate_id"] == "PM01" for row in payload["human_records"])
-        assert all(row["condition_id"] == "C01" for row in payload["human_records"])
+    handler = _research_dashboard_handler(REPO_ROOT)
+    query = urllib.parse.urlencode({
+        "candidate": "PM01",
+        "condition": "C01",
+        "search": "BTB-PM-R01-PM01-C01",
+    })
+    status, _, payload = _get_result(handler, f"/api/filter?{query}")
+    assert status == 200
+    assert all(row["candidate_id"] == "PM01" for row in payload["human_records"])
+    assert all(row["condition_id"] == "C01" for row in payload["human_records"])
 
-        invalid_requests = [
-            ("candidate=NOT_A_CANDIDATE", "INVALID_FILTER_VALUE", 400),
-            ("search=" + ("x" * 201), "FILTER_VALUE_TOO_LONG", 400),
-            ("unknown=value", "INVALID_QUERY_PARAMETER", 400),
-            ("candidate=PM01&candidate=PM02", "DUPLICATE_QUERY_PARAMETER", 400),
-            ("candidate=%ZZ", "INVALID_QUERY", 400),
-            ("x=" + ("x" * 4200), "REQUEST_TOO_LARGE", 414),
-        ]
-        for query, code, expected_status in invalid_requests:
-            status, _, payload = _get_result(f"{base_url}/api/filter?{query}")
-            assert status == expected_status
-            assert payload["error"]["code"] == code
+    invalid_requests = [
+        ("candidate=NOT_A_CANDIDATE", "INVALID_FILTER_VALUE", 400),
+        ("search=" + ("x" * 201), "FILTER_VALUE_TOO_LONG", 400),
+        ("unknown=value", "INVALID_QUERY_PARAMETER", 400),
+        ("candidate=PM01&candidate=PM02", "DUPLICATE_QUERY_PARAMETER", 400),
+        ("candidate=%ZZ", "INVALID_QUERY", 400),
+        ("x=" + ("x" * 4200), "REQUEST_TOO_LARGE", 414),
+    ]
+    for query, code, expected_status in invalid_requests:
+        status, _, payload = _get_result(handler, f"/api/filter?{query}")
+        assert status == expected_status
+        assert payload["error"]["code"] == code
 
 
 def test_malformed_jsonl_and_missing_research_files_are_handled_safely(tmp_path):
     before = sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*"))
-    with _serve(_research_dashboard_handler(tmp_path)) as base_url:
-        status, _, empty_payload = _get_result(f"{base_url}/api/research")
-        assert status == 200
-        assert empty_payload["overview"]["planned_executions"] == 0
-        assert empty_payload["source_availability"]["executions"] is False
-        assert empty_payload["source_availability"]["readiness"] is False
-        after_get = sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*"))
-        assert after_get == before
+    handler = _research_dashboard_handler(tmp_path)
+    status, _, empty_payload = _get_result(handler, "/api/research")
+    assert status == 200
+    assert empty_payload["overview"]["planned_executions"] == 0
+    assert empty_payload["source_availability"]["executions"] is False
+    assert empty_payload["source_availability"]["readiness"] is False
+    after_get = sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*"))
+    assert after_get == before
 
-        executions = tmp_path / "experiments" / "pm_round_01" / "batch_01" / "executions.jsonl"
-        executions.parent.mkdir(parents=True)
-        executions.write_text('{"execution_id":\n', encoding="utf-8")
-        status, _, payload = _get_result(f"{base_url}/api/research")
-        assert status == 500
-        assert payload["error"]["code"] == "RESEARCH_DATA_INVALID"
-        assert "execution_id" not in json.dumps(payload)
+    executions = tmp_path / "experiments" / "pm_round_01" / "batch_01" / "executions.jsonl"
+    executions.parent.mkdir(parents=True)
+    executions.write_text('{"execution_id":\n', encoding="utf-8")
+    status, _, payload = _get_result(handler, "/api/research")
+    assert status == 500
+    assert payload["error"]["code"] == "RESEARCH_DATA_INVALID"
+    assert "execution_id" not in json.dumps(payload)
 
 
 def test_unexpected_api_errors_do_not_leak_exception_details(tmp_path, monkeypatch):
@@ -266,58 +292,52 @@ def test_unexpected_api_errors_do_not_leak_exception_details(tmp_path, monkeypat
         raise RuntimeError(f"failure at {tmp_path}; api_key=fixture-secret")
 
     monkeypatch.setattr("dashboard.app.load_research_dashboard_state", fail_with_sensitive_details)
-    with _serve(_research_dashboard_handler(tmp_path)) as base_url:
-        status, _, payload = _get_result(f"{base_url}/api/research")
-        assert status == 500
-        assert payload == {
-            "error": {
-                "code": "INTERNAL_ERROR",
-                "message": "The request could not be completed.",
-            }
+    handler = _research_dashboard_handler(tmp_path)
+    status, _, payload = _get_result(handler, "/api/research")
+    assert status == 500
+    assert payload == {
+        "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "The request could not be completed.",
         }
-        assert str(tmp_path) not in json.dumps(payload)
-        assert "fixture-secret" not in json.dumps(payload)
-        assert "RuntimeError" not in json.dumps(payload)
+    }
+    assert str(tmp_path) not in json.dumps(payload)
+    assert "fixture-secret" not in json.dumps(payload)
+    assert "RuntimeError" not in json.dumps(payload)
 
 
 @pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD", "TRACE", "BREW"])
 def test_research_api_rejects_unsupported_methods_without_side_effects(tmp_path, method):
     before = sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*"))
-    with _serve(_research_dashboard_handler(tmp_path)) as base_url:
-        request = urllib.request.Request(f"{base_url}/api/research", method=method)
-        try:
-            urllib.request.urlopen(request)
-            raise AssertionError(f"{method} should not be supported")
-        except urllib.error.HTTPError as exc:
-            assert exc.code == 405
-            assert exc.headers["Allow"] == "GET"
-            if method == "HEAD":
-                assert exc.read() == b""
-            else:
-                assert json.loads(exc.read())["error"]["code"] == "METHOD_NOT_ALLOWED"
+    handler = _research_dashboard_handler(tmp_path)
+    status, headers, body = _dispatch(handler, method, "/api/research")
+    assert status == 405
+    assert headers["Allow"] == "GET"
+    if method == "HEAD":
+        assert body == b""
+    else:
+        assert json.loads(body)["error"]["code"] == "METHOD_NOT_ALLOWED"
     after = sorted(path.relative_to(tmp_path).as_posix() for path in tmp_path.rglob("*"))
     assert after == before
 
 
 def test_legacy_dashboard_routes_are_get_only_and_unknown_paths_are_404(tmp_path):
-    with _serve(_legacy_dashboard_handler(tmp_path)) as base_url:
-        with urllib.request.urlopen(f"{base_url}/") as response:
-            assert response.status == 200
-            assert "<html" in response.read().decode("utf-8").lower()
+    handler = _legacy_dashboard_handler(tmp_path)
+    status, _, body = _dispatch(handler, "GET", "/")
+    assert status == 200
+    assert "<html" in body.decode("utf-8").lower()
 
-        with urllib.request.urlopen(f"{base_url}/export/summary.json") as response:
-            assert response.status == 200
-            assert json.loads(response.read())["overview"]["data_mode"] == "empty"
+    status, _, payload = _get_result(handler, "/export/summary.json")
+    assert status == 200
+    assert payload["overview"]["data_mode"] == "empty"
 
-        status, _, payload = _get_result(f"{base_url}/not-a-route")
-        assert status == 404
-        assert payload["error"]["code"] == "ROUTE_NOT_FOUND"
+    status, _, payload = _get_result(handler, "/not-a-route")
+    assert status == 404
+    assert payload["error"]["code"] == "ROUTE_NOT_FOUND"
 
-        request = urllib.request.Request(f"{base_url}/", method="POST")
-        with pytest.raises(urllib.error.HTTPError) as exc_info:
-            urllib.request.urlopen(request)
-        assert exc_info.value.code == 405
-        assert json.loads(exc_info.value.read())["error"]["code"] == "METHOD_NOT_ALLOWED"
+    status, _, body = _dispatch(handler, "POST", "/")
+    assert status == 405
+    assert json.loads(body)["error"]["code"] == "METHOD_NOT_ALLOWED"
 
 
 def test_research_routes_cannot_start_execution_or_change_authorization(monkeypatch):
@@ -333,20 +353,18 @@ def test_research_routes_cannot_start_execution_or_change_authorization(monkeypa
     auth_path = REPO_ROOT / "experiments" / "pm_phase7" / "config.proposed.v1.json"
     auth_before = auth_path.read_bytes()
 
-    with _serve(_research_dashboard_handler(REPO_ROOT)) as base_url:
-        status, _, payload = _get_result(f"{base_url}/api/research")
-        assert status == 200
-        assert payload["overview"]["phase7_status"] == "UNAUTHORIZED"
-        assert payload["orchestration"]["execution_authorized"] is False
+    handler = _research_dashboard_handler(REPO_ROOT)
+    status, _, payload = _get_result(handler, "/api/research")
+    assert status == 200
+    assert payload["overview"]["phase7_status"] == "UNAUTHORIZED"
+    assert payload["orchestration"]["execution_authorized"] is False
 
-        status, _, payload = _get_result(f"{base_url}/api/execute")
-        assert status == 404
-        assert payload["error"]["code"] == "API_ROUTE_NOT_FOUND"
+    status, _, payload = _get_result(handler, "/api/execute")
+    assert status == 404
+    assert payload["error"]["code"] == "API_ROUTE_NOT_FOUND"
 
-        request = urllib.request.Request(f"{base_url}/api/execute", method="POST")
-        with pytest.raises(urllib.error.HTTPError) as exc_info:
-            urllib.request.urlopen(request)
-        assert exc_info.value.code == 405
+    status, _, _ = _dispatch(handler, "POST", "/api/execute")
+    assert status == 405
 
     assert calls == []
     assert auth_path.read_bytes() == auth_before

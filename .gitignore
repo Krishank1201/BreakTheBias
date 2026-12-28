@@ -1,5 +1,17 @@
 .env
+.env.*
+!.env.example
 .venv/
+venv/
 *.egg-info/
+build/
+dist/
 __pycache__/
+.pytest_cache/
 *.py[cod]
+*$py.class
+*.tmp
+*.bak
+*.orig
+.DS_Store
+Thumbs.db

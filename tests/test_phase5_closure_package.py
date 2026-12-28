@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import phase5_closure_package as package
 import validate_phase5_closure_package as validator
+from tests.helpers.protected_artifacts import ProtectedArtifactGuard
 
 
 def read_rows(path: Path) -> list[dict[str, str]]:
@@ -54,16 +55,33 @@ class Phase5ClosurePackageTests(unittest.TestCase):
             self.assertEqual(row["completion_date"], "")
 
     def test_source_artifacts_unchanged(self):
-        original = {
-            package.BASE / "adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
-            package.BASE / "adjudication/PM03_C10_PMC6_ADJUDICATION_PACKET.md",
-            package.QUARANTINE / "QUARANTINE_FORENSIC_MANIFEST.json",
-            package.QUARANTINE / "QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
-        }
-        before = {path: package.sha256(path) for path in original}
-        self.assertEqual(validator.main(), 0)
-        for path, digest in before.items():
-            self.assertEqual(package.sha256(path), digest)
+        guard = ProtectedArtifactGuard(
+            ROOT,
+            [
+                "docs/research_redesign/phase_5/adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+                "docs/research_redesign/phase_5/adjudication/PM03_C10_PMC6_ADJUDICATION_PACKET.md",
+                "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json",
+                "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+                "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+            ],
+        )
+        guard.snapshot()
+        with tempfile.TemporaryDirectory() as tmp_dir:
+            tmp_out = Path(tmp_dir)
+            package.run(tmp_out)
+            code, result = validator.validate_package(out_dir=tmp_out, root=ROOT, write_manifest=False)
+            self.assertEqual(code, 0, result)
+        guard.assert_unchanged("test_source_artifacts_unchanged")
+
+    def test_live_closure_manifest_read_only_validation(self):
+        guard = ProtectedArtifactGuard(
+            ROOT,
+            ["docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json"],
+        )
+        guard.snapshot()
+        code, result = validator.validate_package(out_dir=package.OUT, root=ROOT, write_manifest=False)
+        guard.assert_unchanged("test_live_closure_manifest_read_only_validation")
+        self.assertEqual(code, 0, result)
 
     def test_manifest_hashes_and_determinism(self):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:

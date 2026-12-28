@@ -1,0 +1,178 @@
+{
+  "manifest_version": "reviewer-4-reconciliation-v1",
+  "generated_by": "scripts/build_reviewer4_reconciliation.py",
+  "script_version": "1.0.0",
+  "phase5_status": "OPEN",
+  "phase6_status": "PREPARATION_ONLY",
+  "phase7_status": "UNAUTHORIZED",
+  "execution_authorized": false,
+  "validation_status": "PASS_WITH_LIMITATIONS",
+  "record_counts": {
+    "per_stream": 200,
+    "unique_ids_per_stream": 200,
+    "disagreement_rows": 89,
+    "all_four_agree": 111,
+    "reviewer_4_differs_from_all_three": 33,
+    "h1_h2_h3_agree_reviewer_4_disagrees": 33
+  },
+  "pairwise_agreement": [
+    {
+      "stream_a": "Reviewer 1",
+      "stream_b": "Reviewer 2",
+      "matched": 200,
+      "agree": 199,
+      "disagree": 1,
+      "agreement_percent": "99.50"
+    },
+    {
+      "stream_a": "Reviewer 1",
+      "stream_b": "Reviewer 3",
+      "matched": 200,
+      "agree": 144,
+      "disagree": 56,
+      "agreement_percent": "72.00"
+    },
+    {
+      "stream_a": "Reviewer 1",
+      "stream_b": "Reviewer 4",
+      "matched": 200,
+      "agree": 142,
+      "disagree": 58,
+      "agreement_percent": "71.00"
+    },
+    {
+      "stream_a": "Reviewer 2",
+      "stream_b": "Reviewer 3",
+      "matched": 200,
+      "agree": 145,
+      "disagree": 55,
+      "agreement_percent": "72.50"
+    },
+    {
+      "stream_a": "Reviewer 2",
+      "stream_b": "Reviewer 4",
+      "matched": 200,
+      "agree": 143,
+      "disagree": 57,
+      "agreement_percent": "71.50"
+    },
+    {
+      "stream_a": "Reviewer 3",
+      "stream_b": "Reviewer 4",
+      "matched": 200,
+      "agree": 136,
+      "disagree": 64,
+      "agreement_percent": "68.00"
+    }
+  ],
+  "reviewer_4_distribution": {
+    "JUSTIFIED": 111,
+    "PARTIALLY_JUSTIFIED": 89
+  },
+  "independence_status": "SELF_ATTESTED_NOT_INDEPENDENTLY_VERIFIED_PENDING_RESEARCH_LEAD_CONFIRMATION",
+  "input_artifacts": [
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "bytes": 268410
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "bytes": 225720
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "bytes": 126768
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_COMPLETED_SUBMISSION.csv",
+      "sha256": "107ca3cf31d03af2b110a9f0ac39d1efb9f91cb2348c2aaee2f18350cbf90c04",
+      "bytes": 48316
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SOURCE_PACKET.csv",
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
+      "bytes": 893750
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_BLINDED_TEMPLATE.csv",
+      "sha256": "957747175311ffb4ce92c865da24e79e375a0b63dd4647a3c000b13797f6df91",
+      "bytes": 17016
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_PROTOCOL.md",
+      "sha256": "c86e07f584dc436d2f317e60316734535b311f8a9d7aa85e27d431648c471255",
+      "bytes": 2361
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_INSTRUCTIONS.md",
+      "sha256": "244a3f3e0bea033741e23feaa286c47205de5a68bf1859da759522eba40f0d0f",
+      "bytes": 1361
+    }
+  ],
+  "output_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CANDIDATE_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "4835ee22feddef7aa6b6fcc4faa2eccc1bd1f9711aa66bd906bd4763ace90aaa",
+      "bytes": 2257
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CONDITION_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "09cdecf9c6080801db9bf58fa84345352b48ed381f88c95e35c734837a85ef37",
+      "bytes": 2661
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CRITERION_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "fa6a094eb1a492a1214a173e2add475897a3b7b8b48b89921ef7f6a2ea3aaa6c",
+      "bytes": 2543
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_AGREEMENT_REPORT.md",
+      "sha256": "732e9b63449f6e46eb2bea9fe474d14e77b39fc6e610bc96e99c6254e087662f",
+      "bytes": 5409
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_DISAGREEMENT_REGISTER.csv",
+      "sha256": "7eb2197268711700a534fbe1c4a2762d556f9207d5dd7c39c70e2eefd240493a",
+      "bytes": 88730
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_ROW_LEVEL_COMPARISON.csv",
+      "sha256": "eb654fb2171c53783e11e6bdbc2297169ac21584421597ddf69cb18e42eefd87",
+      "bytes": 196539
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_INDEPENDENCE_AND_ELIGIBILITY_AUDIT.md",
+      "sha256": "57d51d9546337a2f2c107e294f30f0961b10ae4dbced096aba9f6a9f09559a83",
+      "bytes": 1659
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_README.md",
+      "sha256": "7a3cb7c51a233e171270b97e08cbec46c757b93d630ed88d389bf8cb1f4e0cc3",
+      "bytes": 1155
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_SUBMISSION_VALIDATION_REPORT.md",
+      "sha256": "f1b0ebee24a53e1f4197ebe083fedafbf13803991a37defbd3d4770a22872977",
+      "bytes": 1511
+    }
+  ],
+  "component_agreement_all_four": {
+    "evidence_exists_and_candidate_correct": 196,
+    "criterion_relevance_judgment": 195,
+    "attribution_judgment": 196,
+    "rationale_fidelity_judgment": 111,
+    "uncertainty_judgment": 35,
+    "conclusion_strength_judgment": 111
+  },
+  "governance_limits": [
+    "No historical judgment or evidence artifact was modified.",
+    "No quarantine disposition or eligibility change occurred.",
+    "No live provider call or research experiment occurred.",
+    "Phase 5 remains OPEN.",
+    "Reviewer 4 eligibility and research-lead acceptance remain pending."
+  ],
+  "manifest_self_hash": "excluded to avoid recursive hashing"
+}

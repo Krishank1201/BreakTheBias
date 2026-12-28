@@ -1,0 +1,16 @@
+action_id,action,accountable_authority,priority,dependencies,blocking_status,evidence_required_for_closure
+ACT-001,Collect Reviewer 4 minimal missing admin items (IR4-002 qualification & IR4-010 confidentiality; conditional IR4-007),Reviewer 4 + Research Lead,CRITICAL,NONE,BLOCKING_P5,Written response recorded & verified in PHASE_5_REVIEWER_4_RESPONSE_REGISTER.csv (no repeat 200-row review)
+ACT-002,Confirm remaining Reviewer 4 checks (IR4-001/003/004/005/006/008/009),Accountable Research Lead,CRITICAL,ACT-001,BLOCKING_P5,Signed lead confirmation in PHASE_5_REVIEWER_4_RESPONSE_REGISTER.csv
+ACT-003,Decide PROV-001/PROV-002/PROV-003 provenance exceptions without rewriting historical pins,Artifact Custodian + Research Lead,CRITICAL,NONE,BLOCKING_P5,Signed decision in PHASE_5_PROVENANCE_CUSTODIAN_DECISION_REGISTER.csv
+ACT-004,Complete formal PM03-C10::PM-C6 human adjudication (AI1/AI2 kept advisory),Authorized Human Adjudicator,CRITICAL,NONE,BLOCKING_P5,Signed PHASE_5_PM03_C10_ADJUDICATOR_RESPONSE_TEMPLATE.md
+ACT-005,Dispose 101 quarantine issue records (prioritizing 11 HIGH + 2 C08 mismatches),Authorized Human Adjudicator,CRITICAL,NONE,BLOCKING_P5,Completed PHASE_5_QUARANTINE_HUMAN_DISPOSITION_REGISTER.csv (QI rows)
+ACT-006,Dispose 34 quarantine execution records after corresponding QI decisions,Authorized Human Adjudicator,CRITICAL,ACT-005,BLOCKING_P5,Completed PHASE_5_QUARANTINE_HUMAN_DISPOSITION_REGISTER.csv (EXEC rows)
+ACT-007,Complete Research-Lead decisions RL-DEC-001..RL-DEC-005,Accountable Research Lead,CRITICAL,ACT-002;ACT-003;ACT-004;ACT-006,BLOCKING_P5,Signed PHASE_5_RESEARCH_LEAD_DECISION_REGISTER.csv
+ACT-008,Assign qualified independent reviewer to audit experiments/defence/,Independent Qualified Reviewer,HIGH,NONE,BLOCKING_P6,Completed PHASE_6_INDEPENDENT_REVIEW_RESPONSE_TEMPLATE.md
+ACT-009,Reconcile historical 2x2 ablation definition or formally adopt Prompt 5/6 spec (PRQ-F),Accountable Research Lead,HIGH,NONE,BLOCKING_P6,Signed reconciliation record
+ACT-010,Freeze Phase 6/7 prompt templates & approved model matrix SHA-256s (PRQ-G/PRQ-I),Artifact Custodian + Research Lead,HIGH,ACT-008;ACT-009,BLOCKING_P6,Frozen manifest SHA-256s
+ACT-011,Record explicit live execution authorization in EXPERIMENT_EXECUTION_GATE.json,Accountable Research Lead,HIGH,ACT-007;ACT-010,BLOCKING_P6_P7,Signed authorization record
+ACT-012,Decide repository LICENSE file,Repository Owner,MEDIUM,NONE,BLOCKING_GITHUB_RELEASE,Committed LICENSE or explicit policy note
+ACT-013,Visually inspect 10-slide PPTX and export PDF in PowerPoint/Google Slides,Project Owner,HIGH,NONE,BLOCKING_GHCI_SUBMISSION,Reviewed PPTX/PDF
+ACT-014,Record 3-5 min demo video in OBS Studio (remux to MP4 <= 100 MB),Project Owner,HIGH,ACT-013,BLOCKING_GHCI_SUBMISSION,Verified MP4 via FINAL_VIDEO_VERIFICATION_SCRIPT.py
+ACT-015,Review commit & push repo to GitHub from TLS-trusted host,Repository Owner,HIGH,ACT-012,BLOCKING_GHCI_SUBMISSION,Accessible GitHub URL

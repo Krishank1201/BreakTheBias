@@ -5,8 +5,12 @@ from __future__ import annotations
 import time
 from typing import Optional
 
-import groq
-from groq import Groq
+try:
+    import groq
+    from groq import Groq
+except ImportError:  # pragma: no cover - optional at import time for offline workflows
+    groq = None  # type: ignore[assignment]
+    Groq = None  # type: ignore[assignment,misc]
 
 from experiments.live_execution import authorize_live_execution
 from providers.base import (
@@ -31,26 +35,34 @@ class GroqProvider(BaseProvider):
 
     def __init__(self, api_key: str, default_model: str = "llama-3.1-8b-instant") -> None:
         authorize_live_execution(provider=self.provider_name, model=default_model)
+        if Groq is None:
+            raise ProviderError(
+                "groq package is required to construct GroqProvider.",
+                self.provider_name,
+                "missing_dependency",
+                retryable=False,
+            )
         self._api_key = api_key
         self.default_model = default_model
 
     def _classify_error(self, exc: Exception) -> ProviderError:
         msg = redact_secrets(str(exc), [self._api_key])
         lower = msg.lower()
-        if isinstance(exc, groq.AuthenticationError):
-            return AuthenticationError(msg, self.provider_name, "authentication_error", retryable=False)
-        if isinstance(exc, (groq.NotFoundError, groq.BadRequestError)):
-            if "model" in lower or "not found" in lower or "does not exist" in lower:
-                return InvalidModelError(msg, self.provider_name, "invalid_model", retryable=False)
-            return ProviderError(msg, self.provider_name, "bad_request", retryable=False)
-        if isinstance(exc, groq.RateLimitError):
-            if "quota" in lower or "insufficient" in lower or "billing" in lower:
-                return QuotaExhaustedError(msg, self.provider_name, "quota_exhausted", retryable=False)
-            return RateLimitError(msg, self.provider_name, "rate_limit", retryable=True)
-        if isinstance(exc, groq.InternalServerError):
-            return ServerError(msg, self.provider_name, "server_error", retryable=True)
-        if isinstance(exc, (groq.APITimeoutError, groq.APIConnectionError)):
-            return NetworkTimeoutError(msg, self.provider_name, "network_timeout", retryable=True)
+        if groq is not None:
+            if isinstance(exc, groq.AuthenticationError):
+                return AuthenticationError(msg, self.provider_name, "authentication_error", retryable=False)
+            if isinstance(exc, (groq.NotFoundError, groq.BadRequestError)):
+                if "model" in lower or "not found" in lower or "does not exist" in lower:
+                    return InvalidModelError(msg, self.provider_name, "invalid_model", retryable=False)
+                return ProviderError(msg, self.provider_name, "bad_request", retryable=False)
+            if isinstance(exc, groq.RateLimitError):
+                if "quota" in lower or "insufficient" in lower or "billing" in lower:
+                    return QuotaExhaustedError(msg, self.provider_name, "quota_exhausted", retryable=False)
+                return RateLimitError(msg, self.provider_name, "rate_limit", retryable=True)
+            if isinstance(exc, groq.InternalServerError):
+                return ServerError(msg, self.provider_name, "server_error", retryable=True)
+            if isinstance(exc, (groq.APITimeoutError, groq.APIConnectionError)):
+                return NetworkTimeoutError(msg, self.provider_name, "network_timeout", retryable=True)
         return ProviderError(msg, self.provider_name, "unknown_error", retryable=False)
 
     def generate(

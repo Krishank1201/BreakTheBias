@@ -1,0 +1,65 @@
+{
+  "manifest_version": "ghci-round2-submission-v1",
+  "submission_window": "2027-01-01 to 2027-01-03",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "deliverable_status": {
+    "working_offline_prototype": "READY",
+    "github_repository_local": "READY_PENDING_PUSH_AND_LICENSE",
+    "demo_video_mp4": "PENDING_RECORDING",
+    "presentation_pptx": "PENDING_EXPORT_FROM_CONTENT"
+  },
+  "protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "docs/ghci_round2_submission/SUBMISSION_READINESS_CHECKLIST.md",
+      "sha256": "d1e47aef00ef0a22410dc9279f6e3d5610d8d5b7afa63d6ea8fa539d6b0987ad",
+      "bytes": 1483
+    },
+    {
+      "path": "docs/ghci_round2_submission/GITHUB_REPOSITORY_READINESS.md",
+      "sha256": "ad7489e3747419653432928282d59e6e9da8a86ffd994e3f0d3e06d565c95fca",
+      "bytes": 1087
+    },
+    {
+      "path": "docs/ghci_round2_submission/DEMO_STORYBOARD.md",
+      "sha256": "58995561b63c45f60be4828e190f52a6d4ff365d6758a53e30d0cdd7d29f606e",
+      "bytes": 1890
+    },
+    {
+      "path": "docs/ghci_round2_submission/DEMO_NARRATION_SCRIPT.md",
+      "sha256": "2b524779a343e1a740629309cb2a743d586d05985fe999af7b65889a086e05f4",
+      "bytes": 3265
+    },
+    {
+      "path": "docs/ghci_round2_submission/DEMO_RECORDING_GUIDE.md",
+      "sha256": "ef410f11fc41aaf3b4077e6f7ce59fcbe00f336fd6509c515d128af483f1b70c",
+      "bytes": 1427
+    },
+    {
+      "path": "docs/ghci_round2_submission/PRESENTATION_CONTENT.md",
+      "sha256": "a24496c2688faa503bdabc3733d9b7d6bf9f2243c90d43065c7fbfc5bc15a997",
+      "bytes": 7248
+    },
+    {
+      "path": "docs/ghci_round2_submission/PRESENTATION_SPEAKER_NOTES.md",
+      "sha256": "721c67a6d8c5f86884a99af3b4ec49d4c3873458e47db317f68adf98ea9d19c7",
+      "bytes": 1816
+    },
+    {
+      "path": "docs/ghci_round2_submission/CLAIM_VERIFICATION_REGISTER.csv",
+      "sha256": "c95f674459874455560f947a14f48fa27a4ad0a6b5821f10c0a6753d432e8c96",
+      "bytes": 2043
+    },
+    {
+      "path": "docs/ghci_round2_submission/FINAL_SUBMISSION_CHECKLIST.md",
+      "sha256": "e5d5bad1cfc012ff2c6220963347f240944c3ecb1681066f0458998b1965a650",
+      "bytes": 878
+    }
+  ]
+}

@@ -6,8 +6,12 @@ import importlib.metadata
 import time
 from typing import Optional
 
-from google import genai
-from google.genai import types
+try:
+    from google import genai
+    from google.genai import types
+except ImportError:  # pragma: no cover - optional at import time for offline workflows
+    genai = None  # type: ignore[assignment]
+    types = None  # type: ignore[assignment]
 
 from experiments.live_execution import authorize_live_execution
 from providers.base import (
@@ -39,6 +43,13 @@ class GeminiProvider(BaseProvider):
 
     def __init__(self, api_key: str, default_model: str = "gemini-2.5-flash") -> None:
         authorize_live_execution(provider=self.provider_name, model=default_model)
+        if genai is None or types is None:
+            raise ProviderError(
+                "google-genai package is required to construct GeminiProvider.",
+                self.provider_name,
+                "missing_dependency",
+                retryable=False,
+            )
         self._api_key = api_key
         self.default_model = default_model
 

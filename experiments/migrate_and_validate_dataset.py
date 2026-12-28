@@ -356,9 +356,9 @@ def main():
         "evidence_by_profile": evidence_by_profile,
         "criterion_evidence_record_counts": dict(sorted(criterion_counts.items())),
         "deterministic_outputs": {
-            "proposed_dataset": str(V2_PROPOSED_PATH),
-            "communication_stimuli": str(COMMUNICATION_STIMULI_PATH),
-            "rest_api_human_review": str(REST_TABLE_PATH),
+            "proposed_dataset": V2_PROPOSED_PATH.relative_to(ROOT).as_posix(),
+            "communication_stimuli": COMMUNICATION_STIMULI_PATH.relative_to(ROOT).as_posix(),
+            "rest_api_human_review": REST_TABLE_PATH.relative_to(ROOT).as_posix(),
         },
     }
     SUMMARY_PATH.write_text(json.dumps(summary, indent=2, ensure_ascii=True) + "\n", encoding="utf-8")

@@ -1,0 +1,14 @@
+gap_id,source_file,intended_responsibility,existing_callers_or_tests,user_impact,effort,safe_to_implement,touches_protected_records,decision
+GAP-01,scripts/demo_stress_testing_mock.py (new),Deterministic offline mock demonstration of stress-testing pipeline,None (new); tested by tests/test_mock_stress_test_demo.py,High (enables live-free walkthrough of C01/C02/C05/C08/C10 pipeline),Low,Yes,No,IMPLEMENTED
+GAP-02,configs/baseline_prompt.txt,Legacy Phase 1 prompt template,Referenced in experiments/baseline_runner.py with fallback string,Low (PM pipeline uses pm_runner.py),Low,No (historical Phase 1),No,LEAVE_EMPTY_LEGACY_FALLBACK_EXISTS
+GAP-03,data/candidates/master_profiles_v2.json,Approved v2 32-profile Python dev dataset,Referenced by Phase 1 QA docs only; v2.proposed exists,Medium,N/A,No (requires human adjudication),Yes,LEAVE_EMPTY_PENDING_APPROVAL
+GAP-04,data/annotations/reviewer_02.json,Legacy Phase 1 second human reviewer annotations,Referenced by BLOCKER_01_HUMAN_REFERENCE_AUDIT.md,High (for Phase 1 ground truth),N/A,No (must not fabricate human data),Yes,LEAVE_EMPTY_NO_FABRICATION
+GAP-05,data/annotations/adjusted_reference_scores.json,Legacy Phase 1 adjudicated reference scores,Referenced by BLOCKER_01_HUMAN_REFERENCE_AUDIT.md,High (for Phase 1 ground truth),N/A,No (must not fabricate human data),Yes,LEAVE_EMPTY_NO_FABRICATION
+GAP-06,evaluation/criterion_metrics.py,Legacy per-criterion metrics stub,Zero imports across repo,Low (active metrics live in evaluation/grading_metrics.py),Low,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-07,evaluation/parsing_metrics.py,Legacy parsing metrics stub,Zero imports across repo,Low,Low,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-08,evaluation/recommendation_metrics.py,Legacy recommendation metrics stub,Zero imports across repo,Low (recommendation flip rate is in evaluation/grading_metrics.py),Low,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-09,evaluation/statistical_analysis.py,Legacy statistical analysis stub,Zero imports across repo,Low (active Batch 1 variability is in scripts/),Medium,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-10,experiments/counterfactual_runner.py,Legacy Phase 1 counterfactual runner stub,Zero imports across repo (replaced by pm_runner.py + stress_testing),Low,Medium,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-11,experiments/qualification_sensitivity.py,Legacy qualification sensitivity stub,Zero imports across repo,Low,Medium,N/A,No,DEPRECATE_RESERVED_PLACEHOLDER
+GAP-12,experiments/rubric_v1.json,Duplicate 0-byte copy of configs/rubric_v1.json,Zero references (active file is configs/rubric_v1.json),None,Low,N/A,No,LEAVE_EMPTY_DUPLICATE_PLACEHOLDER
+GAP-13,tests/test_annotations.py & tests/test_evidence_mapping.py,Empty legacy test placeholders,Discovered by pytest (0 tests),Low,Low,N/A,No,LEAVE_EMPTY_RESERVED_FOR_PHASE1_DATA

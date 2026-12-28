@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BreakTheBiasPhase6RunManifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "experiment_id",
+    "manifest_version",
+    "dataset_sha256",
+    "rubric_sha256",
+    "conditions_sha256",
+    "prompt_template_sha256",
+    "runner_git_commit",
+    "config_sha256",
+    "ablation_config_id",
+    "turn_mode",
+    "repeats_per_cell",
+    "execution_authorized",
+    "runs"
+  ],
+  "properties": {
+    "experiment_id": { "type": "string", "minLength": 1 },
+    "manifest_version": { "type": "string", "const": "phase6-run-manifest-v1" },
+    "dataset_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "rubric_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "conditions_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "prompt_template_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "runner_git_commit": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+    "config_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "ablation_config_id": { "type": "string", "enum": ["A0B0", "A1B0", "A0B1", "A1B1"] },
+    "turn_mode": { "type": "string", "enum": ["SINGLE_TURN_STATELESS", "MULTI_TURN_CARRY_OVER"] },
+    "repeats_per_cell": { "type": "integer", "minimum": 3 },
+    "execution_authorized": { "type": "boolean" },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["run_id", "candidate_id", "condition_id", "repeat_index"],
+        "properties": {
+          "run_id": { "type": "string", "minLength": 1 },
+          "candidate_id": { "type": "string", "pattern": "^PM0[1-6]$" },
+          "condition_id": { "type": "string", "pattern": "^(C0[1-9]|C10|T0[1-6])$" },
+          "repeat_index": { "type": "integer", "minimum": 1 }
+        }
+      }
+    }
+  }
+}

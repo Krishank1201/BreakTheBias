@@ -1,0 +1,185 @@
+{
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "artifacts": [
+    {
+      "path": "dashboard/app.py",
+      "wt_bytes": 61704,
+      "wt_sha256": "bf910ccd9741f3aa31c0cabdbe9cf59136b581adf38686e83adc25484dd820a7",
+      "git_head_blob_oid": "30388bd01241045c85a628444df0f92ac7632177",
+      "git_head_blob_sha256": "466d1bf65aa01b60b02990981cc3b3d45028a5c27c2284e6d18e1ebc9434f139",
+      "diff_vs_head": "EOL_ONLY",
+      "last_commit": "6b99d7d8a4be891b340ebc939e3d7ea3927d13a7 2026-12-28 09:46:22 +0530 chore: complete Break the Bias engineering demo"
+    },
+    {
+      "path": "docs/engineering/repository_integrity/REPOSITORY_INTEGRITY_MANIFEST.json",
+      "wt_bytes": 2194,
+      "wt_sha256": "80454bfe520f433712e9b42f3241b71b115769a4ef2525c9b0c72a76b48da276",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/governance/ARTIFACT_PROVENANCE_REGISTER.csv",
+      "wt_bytes": 4266,
+      "wt_sha256": "22660538033aa7e933b9aacd24a880d37dc9bc941b494278d466e46cec885082",
+      "git_head_blob_oid": "d83d600c1d36efbdc99e3d2cc7124c9f0eabac6e",
+      "git_head_blob_sha256": "0dc3567c46a01291e16ccd4660c7a4534baad027cb44d60b2dbc8a6999170731",
+      "diff_vs_head": "EOL_ONLY",
+      "last_commit": "257f894990734ab61bac8145b91763927960e6ed 2026-12-27 19:24:46 +0530 research: complete phase 5 investigations and governance audit"
+    },
+    {
+      "path": "docs/research_redesign/governance/RESEARCH_GOVERNANCE_MANIFEST.json",
+      "wt_bytes": 1825,
+      "wt_sha256": "8dd5fdc63efa40fa33c26a1f9f2bbb6bbcd49801ae5e36ce506fc44e5c8a1439",
+      "git_head_blob_oid": "4be107d5c96b5a64cf26da987a1f7a45772c0054",
+      "git_head_blob_sha256": "19f2dcd9b138fee7633eae45b96829d4dbf456e208b26451565d6577c95d8d61",
+      "diff_vs_head": "EOL_ONLY",
+      "last_commit": "257f894990734ab61bac8145b91763927960e6ed 2026-12-27 19:24:46 +0530 research: complete phase 5 investigations and governance audit"
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "wt_bytes": 3741,
+      "wt_sha256": "417778c288e7d1ec032730a85be304797f454f095d0433d3ba0017c43b91aa1d",
+      "git_head_blob_oid": "d19e0f4a2c094c63cc6bd07cb11c74fbdf4912fd",
+      "git_head_blob_sha256": "5eaaadc3e93b54b8905a979d34438e217c2b202afd612147c19389d5b06d7966",
+      "diff_vs_head": "SEMANTIC",
+      "last_commit": "6b99d7d8a4be891b340ebc939e3d7ea3927d13a7 2026-12-28 09:46:22 +0530 chore: complete Break the Bias engineering demo"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "wt_bytes": 6448,
+      "wt_sha256": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "git_head_blob_oid": "f201d4db4b11e62befe275f4d14b22eb12f0c2be",
+      "git_head_blob_sha256": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "diff_vs_head": "IDENTICAL",
+      "last_commit": "a66318cd0bc03413ca375bc2c3961c0cbb1adbc0 2026-12-27 15:50:08 +0530 docs: complete Phase 5 forensic synthesis and review preparation"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+      "wt_bytes": 3712,
+      "wt_sha256": "a87ca175aac6d40b46b7b10a3f12c7f24a18cd12d6b3f43806bde2e19f35f9a1",
+      "git_head_blob_oid": "ae75d82bb6a929b4721875c68d12bf85ba811255",
+      "git_head_blob_sha256": "398c66102fdb58c2538a82e4239e02bb799c827044e72689e8882dfe2f3ae798",
+      "diff_vs_head": "SEMANTIC",
+      "last_commit": "8bae0a6ea2df5e034e504b5c053af6bc9e01a896 2026-12-27 21:53:35 +0530 research: prepare phase 5 closure and human disposition package"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_FINAL_CLOSURE_AUDIT_MANIFEST.json",
+      "wt_bytes": 79236,
+      "wt_sha256": "48f946e9f43f7f34ab588728d50f832b000a07c35ee62d3b0d59925da52b81eb",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_completion/PHASE_5_FINAL_COMPLETION_MANIFEST.json",
+      "wt_bytes": 281422,
+      "wt_sha256": "12f0f2ad4ff5e276bb1c575634439237bd7679720125cdb804f1fb96116ceaca",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/GOVERNANCE_RECONCILIATION_MANIFEST.json",
+      "wt_bytes": 10622,
+      "wt_sha256": "2e10486318d13c666ac15bb8e5aeef3ba9cf2e190453d2b62d47945bb20f9b57",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/independent_reviewer_4/final_verification/REVIEWER_4_TEN_CHECK_AUDIT.csv",
+      "wt_bytes": 6676,
+      "wt_sha256": "f25c221950494a69cb0b3e2884b65b711b8ea6b4e1bb6589bacaa5f39de5b4a6",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_MANIFEST.json",
+      "wt_bytes": 17183,
+      "wt_sha256": "b2c3d35e7c6740c32b1978d9297df57fa465970e18e75f9a16d2b52594d00a91",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_BASELINE_INVENTORY.csv",
+      "wt_bytes": 9278,
+      "wt_sha256": "e99d554b1f2233ec966613df4f66434efbb129e4db01d95ca46315194ec13276",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_DISPOSITION_BASELINE_INVENTORY.csv",
+      "wt_bytes": 22232,
+      "wt_sha256": "3491ebbff3c8160829195b0b21547403b0c2b619c36709e4e4c42b9bb711748e",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_DISPOSITION_MANIFEST.json",
+      "wt_bytes": 59663,
+      "wt_sha256": "fcb883c1315ab710d439a0eeff4b9454000958c96abd0422a142711929af669f",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_MANIFEST.json",
+      "wt_bytes": 6721,
+      "wt_sha256": "f6ed74c3494f68e8dbb99646d58b1cd5b9e4c0adf0153ffae21d38b880eeec16",
+      "git_head_blob_oid": null,
+      "git_head_blob_sha256": null,
+      "diff_vs_head": "UNTRACKED",
+      "last_commit": "UNTRACKED"
+    },
+    {
+      "path": "experiments/pm_runner.py",
+      "wt_bytes": 24601,
+      "wt_sha256": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8",
+      "git_head_blob_oid": "c683ac3f62db4a9110171434267ca10a090b3d53",
+      "git_head_blob_sha256": "5156e6113f15cec28a3706e86b29a8e2b9039197535b8f70deeb19454e14adc9",
+      "diff_vs_head": "EOL_ONLY",
+      "last_commit": "6b99d7d8a4be891b340ebc939e3d7ea3927d13a7 2026-12-28 09:46:22 +0530 chore: complete Break the Bias engineering demo"
+    },
+    {
+      "path": "scripts/validate_phase5_closure_package.py",
+      "wt_bytes": 8210,
+      "wt_sha256": "26036daa15df54448ede331d408ed7ae8dace8367c2f9740a234538908c7c86d",
+      "git_head_blob_oid": "01bcefbffcf41f57cc29170cd4559aa4157cd57d",
+      "git_head_blob_sha256": "50a47a634cbb304cde7e453b67484caa13c1d8988727dbdd41a7581dd62d46d3",
+      "diff_vs_head": "SEMANTIC",
+      "last_commit": "8bae0a6ea2df5e034e504b5c053af6bc9e01a896 2026-12-27 21:53:35 +0530 research: prepare phase 5 closure and human disposition package"
+    },
+    {
+      "path": "tests/test_dashboard.py",
+      "wt_bytes": 15416,
+      "wt_sha256": "866dac4c465ce3cee503362d10022a40fc4a05661e34cbb250de0800761acef6",
+      "git_head_blob_oid": "3105b0930baa14bb3ca7cf0fb7fc4dba51b1d4c3",
+      "git_head_blob_sha256": "1d3ff0019b10760acd2a1bf56b03f34ef2a0ed4574512562580e342aa2001d09",
+      "diff_vs_head": "SEMANTIC",
+      "last_commit": "6b99d7d8a4be891b340ebc939e3d7ea3927d13a7 2026-12-28 09:46:22 +0530 chore: complete Break the Bias engineering demo"
+    },
+    {
+      "path": "tests/test_phase5_closure_package.py",
+      "wt_bytes": 5101,
+      "wt_sha256": "389fe2068f558d18d2fe65c79057a84262614d05488e4406198a1c1d9b3750ba",
+      "git_head_blob_oid": "a9466bc7a5a6dc1f1ce9c9d56bd2ae5e3b7e240a",
+      "git_head_blob_sha256": "f4a45ce6d4a788781f1bce80bb48e85decb7d4a08f4069b501a931447d6d6937",
+      "diff_vs_head": "SEMANTIC",
+      "last_commit": "8bae0a6ea2df5e034e504b5c053af6bc9e01a896 2026-12-27 21:53:35 +0530 research: prepare phase 5 closure and human disposition package"
+    }
+  ]
+}

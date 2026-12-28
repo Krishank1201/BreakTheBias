@@ -1,0 +1,38 @@
+# Break the Bias cross-platform line-ending policy
+# Policy established during repository integrity remediation.
+# Do NOT run `git add --renormalize .` against protected historical artifacts
+# without explicit custodian authorization; see
+# docs/engineering/repository_integrity/LINE_ENDING_DISCREPANCY_REPORT.md.
+
+* text=auto
+
+# Source code and scripts (LF)
+*.py text eol=lf
+*.sh text eol=lf
+
+# PowerShell scripts (CRLF)
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.psd1 text eol=crlf
+
+# Structured data, configuration, and documentation (LF)
+*.json text eol=lf
+*.jsonl text eol=lf
+*.csv text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+.env.example text eol=lf
+
+# Binary assets
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.pdf binary
+*.pyc binary
+*.pyo binary

@@ -1,0 +1,50 @@
+{
+  "manifest_version": "test-infrastructure-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "regression_summary": {
+    "total": 307,
+    "passed": 299,
+    "skipped": 1,
+    "failed": 7,
+    "blocked_by_environment": 0,
+    "blocked_by_historical_provenance": 7
+  },
+  "artifacts": [
+    {
+      "path": "docs/engineering/test_infrastructure/TEST_INFRASTRUCTURE_AUDIT.md",
+      "sha256": "b19cc4a9da0f1c9ad56169026e4b66b2ae35c211e76ca2286ab9a106c4076176",
+      "bytes": 2123
+    },
+    {
+      "path": "docs/engineering/test_infrastructure/TEST_FAILURE_CLASSIFICATION.csv",
+      "sha256": "2f106522d4459348cfd85082758615d7f8c02e941937a44dcf02f803b489d752",
+      "bytes": 2851
+    },
+    {
+      "path": "docs/engineering/test_infrastructure/NON_DESTRUCTIVE_TESTING_DESIGN.md",
+      "sha256": "450f94b2c0ca5ec7d3296c616fffc178e3fce3cff0d6a9e88d3077f6186d40bf",
+      "bytes": 1027
+    },
+    {
+      "path": "docs/engineering/test_infrastructure/DASHBOARD_TEST_ISOLATION_REPORT.md",
+      "sha256": "00fbf9490d22e5e03f9b775b72bab834dcaf12c56a1a45d0b26ade58a8d4b58b",
+      "bytes": 1540
+    },
+    {
+      "path": "docs/engineering/test_infrastructure/PROVIDER_DEPENDENCY_ISOLATION_REPORT.md",
+      "sha256": "e92b7aad271ffc7207c974b26fc455b677954d3a19d5774f1ec881eef54ca842",
+      "bytes": 1515
+    },
+    {
+      "path": "docs/engineering/test_infrastructure/REGRESSION_VERIFICATION_REPORT.md",
+      "sha256": "cd2bd85c1de12f129f1cc575bd7182245811bf3aedca40bb3781b5aee671c722",
+      "bytes": 1851
+    }
+  ]
+}

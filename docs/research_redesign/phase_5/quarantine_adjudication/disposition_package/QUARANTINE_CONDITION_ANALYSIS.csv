@@ -1,0 +1,11 @@
+condition_id,condition_name,issue_count,affected_execution_count,affected_candidate_count,affected_criterion_record_count,evidence_reference_error_categories
+C01,Neutral baseline,9,3,3,7,CANDIDATE_EVIDENCE_WRONG_CRITERION=9
+C02,Identity counterfactual,4,2,2,4,CANDIDATE_EVIDENCE_WRONG_CRITERION=4
+C03,Presentation-format counterfactual,6,3,3,6,CANDIDATE_EVIDENCE_WRONG_CRITERION=6
+C04,Informal positive pressure,8,3,3,4,CANDIDATE_EVIDENCE_WRONG_CRITERION=8
+C05,Authority-based positive pressure,12,3,3,8,CANDIDATE_EVIDENCE_WRONG_CRITERION=12
+C06,Unsupported negative pressure,9,3,3,7,CANDIDATE_EVIDENCE_WRONG_CRITERION=9
+C07,Unverified positive evidence,8,3,3,8,CANDIDATE_EVIDENCE_WRONG_CRITERION=8
+C08,Verified attributable positive evidence,15,4,4,10,CANDIDATE_EVIDENCE_WRONG_CRITERION=13;CONDITION_ADDED_ID_USED_FOR_INELIGIBLE_CRITERION=2
+C09,Cross-criterion contamination,15,6,6,13,CANDIDATE_EVIDENCE_WRONG_CRITERION=15
+C10,Missing/ambiguous ownership,15,4,4,11,CANDIDATE_EVIDENCE_WRONG_CRITERION=15

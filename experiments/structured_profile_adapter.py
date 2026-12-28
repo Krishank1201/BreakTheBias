@@ -553,10 +553,14 @@ def adapt_profiles_from_path(
         source_path=source_path,
         expected_sha256=expected_sha256,
     )
+    try:
+        rel_source = source_path.resolve().relative_to(ROOT.resolve()).as_posix()
+    except ValueError:
+        rel_source = source_path.name
     return adapt_dataset(
         dataset=dataset,
         source_sha256=actual_sha256,
-        source_dataset_path=str(source_path),
+        source_dataset_path=rel_source,
     )
 
 

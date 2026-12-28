@@ -1,0 +1,14 @@
+path,tracked,line,pattern_type,matched_value,remediation_status
+docs/FLASH_LITE_ROUND_01_READINESS_AUDIT.md,True,5,WIN_DRIVE,d:\Krish\GHCI\BreakTheBias,HISTORICAL_PRESERVED
+docs/ROUND_01_IMPLEMENTATION_REPORT.md,True,5,WIN_DRIVE,d:\Krish\GHCI\BreakTheBias,HISTORICAL_PRESERVED
+docs/ROUND_01_POST_IMPLEMENTATION_VERIFICATION.md,True,4,WIN_DRIVE,d:\Krish\GHCI\BreakTheBias,HISTORICAL_PRESERVED
+docs/engineering/python311_clean_environment/CLEAN_ENVIRONMENT_TEST_RESULTS.md,True,3,WIN_DRIVE,C:\Users\HPCS\AppData\Local\Temp\BreakTheBias-clean313-20261228,HISTORICAL_PRESERVED
+docs/engineering/python311_clean_environment/ENVIRONMENT_REPRODUCIBILITY_INSTRUCTIONS.md,True,15,WIN_DRIVE,C:\Users\HPCS\AppData\Local\Temp\BreakTheBias-clean313-20261228,HISTORICAL_PRESERVED
+docs/engineering/python311_clean_environment/PYTHON_ENVIRONMENT_VERIFICATION_REPORT.md,True,14,WIN_DRIVE,C:\Users\HPCS\AppData\Local\Programs\Python\Python313\python.exe,HISTORICAL_PRESERVED
+docs/engineering/python311_clean_environment/PYTHON_ENVIRONMENT_VERIFICATION_REPORT.md,True,15,WIN_DRIVE,C:\Users\HPCS\AppData\Local\Temp\BreakTheBias-clean313-20261228,HISTORICAL_PRESERVED
+docs/engineering/python311_clean_environment/PYTHON_ENVIRONMENT_VERIFICATION_REPORT.md,True,16,WIN_DRIVE,C:\Users\HPCS\AppData\Local\Temp\BreakTheBias-clean313-20261228\Scripts\python.exe,HISTORICAL_PRESERVED
+docs/engineering/regression_audit/FULL_REGRESSION_AUDIT_REPORT.md,True,19,WIN_DRIVE,C:\Program Files\Python310\python.exe,HISTORICAL_PRESERVED
+docs/research_redesign/PHASE_1_REPOSITORY_AUDIT.md,True,4,WIN_DRIVE,d:\Krish\GHCI\BreakTheBias,HISTORICAL_PRESERVED
+docs/research_redesign/ROADMAP_AND_PHASE7_IMPLEMENTATION_REPORT.md,True,4,WIN_DRIVE,C:\Users\Admin\Downloads\BreakTheBias-Git,HISTORICAL_PRESERVED
+results/processed/adapted_candidate_inputs_v1.json,True,6,WIN_DRIVE,D:\\Krish\\GHCI\\BreakTheBias\\data\\candidates\\master_profiles_v1.json,REMEDIATED_TO_REPO_RELATIVE
+results/processed/dataset_qa_summary.json,True,371,WIN_DRIVE,D:\\Krish\\GHCI\\BreakTheBias\\data\\candidates\\master_profiles_v2.proposed.json (and 2 sibling outputs),REMEDIATED_TO_REPO_RELATIVE

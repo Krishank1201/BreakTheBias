@@ -1,0 +1,15 @@
+area,status,source_files,test_files,verification_method,notes
+1. Application startup,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test + source inspection,serve_research_dashboard binds loopback only (refuses 0.0.0.0)
+2. Dashboard loading,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by execution + automated test,render_research_dashboard_html(REPO) produced 836338 bytes offline
+3. Navigation between sections,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by source inspection + execution,Single-page HTML dashboard renders all research sections
+4. Candidate/profile selection,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,GET /api/filter?candidate=PM01 filters human_records accurately
+5. Dataset display,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by execution + automated test,Displays 6 PM profiles and 66 Batch 1 records
+6. Experiment configuration display,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,Displays C01-C10 and Phase 5/6/7 governance states
+7. Scoring and evidence presentation,Implemented,dashboard/app.py; evaluation/grading_metrics.py,tests/test_dashboard.py; tests/test_grading_metrics.py,Verified by automated test,200 eligible criterion rows and 101 quarantine issues displayed
+8. Results and comparison views,Implemented,dashboard/app.py; experiments/cross_model/comparison.py,tests/test_dashboard.py; tests/test_cross_model.py,Verified by automated test,Cross-stream agreement and mocked comparison views
+9. Search and filtering,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,GET /api/filter validates candidate/condition/search parameters
+10. API response correctness,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,In-process _dispatch verifies 200/400/404/405/414/500 JSON contracts
+11. Error handling,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,Structured JSON errors without path/secret/exception leakage
+12. Empty states,Implemented,dashboard/app.py,tests/test_dashboard.py,Verified by automated test,Empty tmp_path returns planned_executions=0 and data_mode=empty
+13. Unauthorized execution handling,Implemented,dashboard/app.py; experiments/live_execution.py,tests/test_dashboard.py; tests/test_governance_regression.py,Verified by automated test,GET /api/execute->404; POST /api/execute->405; live_execution raises LiveExecutionBlockedError
+14. Offline/demo functionality,Implemented,dashboard/app.py; scripts/run_engineering_tests.py,tests/test_dashboard.py,Verified by execution + automated test,Works completely offline without .env or provider SDK calls; browser UI not clicked in sandbox

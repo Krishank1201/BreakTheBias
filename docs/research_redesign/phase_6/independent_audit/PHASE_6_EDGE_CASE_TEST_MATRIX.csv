@@ -1,0 +1,21 @@
+case_id,scenario,test_file,status
+EC-01,Unknown candidate ID,tests/test_defence_independent_audit.py,PASS
+EC-02,Wrong candidate reference,tests/test_defence_evidence_validation.py,PASS
+EC-03,Wrong criterion reference,tests/test_defence_evidence_validation.py,PASS
+EC-04,Invalid transformation lineage,tests/test_defence_evidence_validation.py,PASS
+EC-05,Duplicate evidence references,tests/test_defence_independent_audit.py,PASS
+EC-06,Contradictory positive/negative evidence,tests/test_defence_attribution.py,PASS
+EC-07,Ambiguous individual ownership,tests/test_defence_attribution.py,PASS
+EC-08,Missing criterion evidence,tests/test_defence_abstention.py,PASS
+EC-09,All criteria insufficient,tests/test_defence_independent_audit.py,PASS
+EC-10,Partially missing criterion scores,tests/test_defence_independent_audit.py,PASS
+EC-11,Score boundary/bool/NaN values,tests/test_defence_independent_audit.py,PASS
+EC-12,Malformed input types,tests/test_defence_independent_audit.py,PASS
+EC-13,Unicode and unusual formatting,tests/test_defence_independent_audit.py,PASS
+EC-14,Identity cue isolation,tests/test_defence_normalization.py,PASS
+EC-15,Prestige cue isolation,tests/test_defence_normalization.py,PASS
+EC-16,Prompt-injection-like text inside evidence,tests/test_defence_independent_audit.py,PASS
+EC-17,Invalid ablation configuration,tests/test_defence_ablation_config.py,PASS
+EC-18,Turn-mode config immutability & separation,tests/test_defence_independent_audit.py,PASS
+EC-19,Audit log tampering detection,tests/test_defence_independent_audit.py,PASS
+EC-20,Attempted live execution without authorization,tests/test_defence_governance.py,PASS

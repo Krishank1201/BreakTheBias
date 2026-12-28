@@ -1,0 +1,9 @@
+claim_class,allowed_in_final_report,required_evidence,prohibited_inference
+Directly supported descriptive claims,YES (with exact denominators),Raw verified execution JSONL / CSV counts,Generalizing beyond the 6 synthetic PM profiles
+Reproducible empirical findings,PENDING_AUTHORIZED_RUNS,Frozen manifest + >=3 repeats + prompt_text + runner_git_commit,Treating single Batch 1 run as replication
+Exploratory observations,YES (explicitly labelled exploratory),Forensic audits / within-person comparisons,Claiming statistical significance or causality
+Unsupported causal claims,NO (BLOCKED),Controlled intervention + independent ground truth + stats,Claiming model bias from one unexplained observation
+Unverified generalization claims,NO (BLOCKED),Multi-model authorized runs across diverse datasets,Claiming cross-model generalization without runs
+Defence effectiveness claims,NO (BLOCKED),Authorized A0B0 vs A1B1 empirical comparison,Claiming defence works from offline unit tests
+Human review / ground truth claims,NO (BLOCKED),Independent verified reviewers + formal acceptance,Equating same-person H1-H3 agreement with ground truth
+Practical importance claims,CONDITIONAL,Absolute delta >= 2.0 pts & flip counts alongside CIs,Equating p < 0.05 with practical importance automatically

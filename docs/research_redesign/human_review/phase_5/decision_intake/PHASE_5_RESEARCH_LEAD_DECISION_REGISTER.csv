@@ -1,0 +1,6 @@
+decision_id,decision_scope,permitted_outcomes,response_received_status,verification_status,outcome,rationale,reviewed_artifact_hashes,research_lead_id,date_utc
+RL-DEC-001,Reviewer 4 submission acceptance (200-row review + admin checks),ACCEPT|REJECT|REQUEST_FURTHER_WORK,NOT_RECEIVED,PENDING,,,,,
+RL-DEC-002,"Evidence and limitations acceptance (Batch 1, missing prompt/runner, same-person H1-H3)",ACCEPT|REJECT|REQUEST_FURTHER_WORK,NOT_RECEIVED,PENDING,,,,,
+RL-DEC-003,"Provenance reconciliation acceptance (PROV-001, PROV-002, PROV-003)",ACCEPT|REJECT|REQUEST_FURTHER_WORK,NOT_RECEIVED,PENDING,,,,,
+RL-DEC-004,PM03-C10::PM-C6 adjudication acceptance,ACCEPT|REJECT|REQUEST_FURTHER_WORK,NOT_RECEIVED,PENDING,,,,,
+RL-DEC-005,Overall Phase 5 closure recommendation,ACCEPT|REJECT|REQUEST_FURTHER_WORK,NOT_RECEIVED,PENDING,,,,,

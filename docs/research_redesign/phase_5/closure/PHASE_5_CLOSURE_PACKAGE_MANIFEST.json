@@ -79,9 +79,9 @@
   ],
   "human_decisions_completed": 0,
   "manifest_self_hash": "excluded to avoid recursive hashing",
-  "validation_status": "PASS_PREPARATION_ONLY",
+  "validation_status": "FAIL",
   "validation": {
-    "status": "PASS_PREPARATION_ONLY",
+    "status": "FAIL",
     "issue_ids_represented": 101,
     "execution_ids_represented": 34,
     "duplicate_issue_ids": 0,
@@ -89,6 +89,9 @@
     "human_decisions_completed": 0,
     "phase5_status": "OPEN",
     "execution_authorized": false,
-    "errors": []
+    "errors": [
+      "Source hash/size mismatch: docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "Source hash/size mismatch: docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json"
+    ]
   }
 }

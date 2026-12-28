@@ -1,0 +1,75 @@
+{
+  "manifest_version": "product-gap-closure-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "test_results": {
+    "engineering_mode": {
+      "selected_files": 24,
+      "excluded_files": 20,
+      "passed": 191,
+      "failed": 0,
+      "skipped": 1
+    },
+    "governance_mode": {
+      "selected_files": 3,
+      "excluded_files": 41,
+      "passed": 32,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "mock_demo": {
+    "script": "scripts/demo_stress_testing_mock.py",
+    "mode": "MOCK_DEMONSTRATION_ONLY",
+    "research_evidence": false,
+    "research_stress_tests_marked_executed": 0
+  },
+  "protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "docs/engineering/product_gap_closure/IMPLEMENTATION_GAP_REGISTER.csv",
+      "sha256": "b8d02eb201d4a0d9d886931e40426d334b1a6767f070c086d349503a93517aa7",
+      "bytes": 2829
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/EMPTY_FILE_INVESTIGATION.md",
+      "sha256": "293ffaec5cc3c2fed5718bb4a8e1705d6442e40b0e768d0998242e579421c069",
+      "bytes": 2038
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/IMPLEMENTATION_DECISIONS.md",
+      "sha256": "3250108f60b69ccf7337c68ff049bc74ad6ead7e8a6a3dee158c2e22e159c69e",
+      "bytes": 1385
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/PRODUCT_WORKFLOW_COMPLETION_REPORT.md",
+      "sha256": "54f9220ea95bb293c26c7b3c78ccc623870a9244052cc063237efb93824c8cfa",
+      "bytes": 1576
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/DASHBOARD_INTEGRATION_REPORT.md",
+      "sha256": "33b39927ffd56fdba580aadea5c5b3c16c8a89885d49663bf6aff7e79d2c9911",
+      "bytes": 873
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/MOCK_STRESS_TEST_DEMO_REPORT.md",
+      "sha256": "fbb4372512419461ac9db1f356564208f6dcc4881f344f1d4df7d50490197bef",
+      "bytes": 1349
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/CLEAN_ENVIRONMENT_DEMO_GUIDE.md",
+      "sha256": "2adb2c5aa14f8608e8b43291885a554c4d794268714bf6770ce848f347ab1b27",
+      "bytes": 1271
+    },
+    {
+      "path": "docs/engineering/product_gap_closure/PRODUCT_GAP_CLOSURE_REPORT.md",
+      "sha256": "2d5ef4640f643c4361555c33dc847479eb033f53a42f4e28eadd098a06a034f0",
+      "bytes": 1908
+    }
+  ]
+}

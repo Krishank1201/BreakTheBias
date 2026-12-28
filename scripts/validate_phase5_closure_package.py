@@ -25,7 +25,18 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def main() -> int:
+def validate_package(
+    out_dir: Path = OUT,
+    root: Path = ROOT,
+    *,
+    write_manifest: bool = False,
+) -> tuple[int, dict[str, object]]:
+    """Validate the closure preparation package without mutating manifests unless requested."""
+    base = root / "docs/research_redesign/phase_5"
+    quarantine_packet = base / "adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv"
+    quarantine_index = base / "adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv"
+    forensic_out = base / "quarantine_forensic_investigation"
+
     errors: list[str] = []
     required = [
         "PHASE_5_CLOSURE_DASHBOARD.md",
@@ -37,16 +48,16 @@ def main() -> int:
         "PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
     ]
     for name in required:
-        if not (OUT / name).is_file():
+        if not (out_dir / name).is_file():
             errors.append(f"missing deliverable: {name}")
     if errors:
-        print(json.dumps({"status": "FAIL", "errors": errors}, indent=2))
-        return 1
+        result = {"status": "FAIL", "errors": errors}
+        return 1, result
 
-    source_issues = read_csv(QUARANTINE_PACKET)
-    source_index = read_csv(QUARANTINE_INDEX)
-    consolidated = read_csv(OUT / "PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv")
-    checklist = read_csv(OUT / "PHASE_5_MASTER_CLOSURE_CHECKLIST.csv")
+    source_issues = read_csv(quarantine_packet)
+    source_index = read_csv(quarantine_index)
+    consolidated = read_csv(out_dir / "PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv")
+    checklist = read_csv(out_dir / "PHASE_5_MASTER_CLOSURE_CHECKLIST.csv")
 
     source_issue_ids = [row["quarantine_issue_id"] for row in source_issues]
     if len(source_issue_ids) != 101:
@@ -101,7 +112,7 @@ def main() -> int:
             elif field != "status" and row[field] != "":
                 errors.append(f"Checklist approval field not blank ({field}): {check_id}")
 
-    manifest_path = OUT / "PHASE_5_CLOSURE_PACKAGE_MANIFEST.json"
+    manifest_path = out_dir / "PHASE_5_CLOSURE_PACKAGE_MANIFEST.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("phase5_status") != "OPEN":
         errors.append("Manifest must preserve Phase 5 OPEN")
@@ -111,19 +122,19 @@ def main() -> int:
         errors.append("Manifest reports completed human decisions")
 
     for item in manifest.get("deliverables", []):
-        path = OUT / item["path"]
+        path = out_dir / item["path"]
         if not path.is_file():
             errors.append(f"Missing manifest deliverable: {item['path']}")
         elif sha256(path) != item["sha256"] or path.stat().st_size != item["size_bytes"]:
             errors.append(f"Deliverable hash/size mismatch: {item['path']}")
     for item in manifest.get("source_artifacts", []):
-        path = ROOT / item["path"]
+        path = root / item["path"]
         if not path.is_file():
             errors.append(f"Missing source artifact: {item['path']}")
         elif sha256(path) != item["sha256"] or path.stat().st_size != item["size_bytes"]:
             errors.append(f"Source hash/size mismatch: {item['path']}")
 
-    forensic_manifest = json.loads((FORENSIC_OUT / "QUARANTINE_FORENSIC_MANIFEST.json").read_text(encoding="utf-8"))
+    forensic_manifest = json.loads((forensic_out / "QUARANTINE_FORENSIC_MANIFEST.json").read_text(encoding="utf-8"))
     if forensic_manifest.get("counts", {}).get("issue_rows") != 101:
         errors.append("Forensic manifest issue count mismatch")
     if forensic_manifest.get("counts", {}).get("execution_ids") != 34:
@@ -142,11 +153,17 @@ def main() -> int:
         "execution_authorized": False,
         "errors": errors,
     }
-    manifest["validation_status"] = result["status"]
-    manifest["validation"] = result
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    if write_manifest:
+        manifest["validation_status"] = result["status"]
+        manifest["validation"] = result
+        manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    return (1 if errors else 0), result
+
+
+def main(write_manifest: bool = False) -> int:
+    code, result = validate_package(out_dir=OUT, root=ROOT, write_manifest=write_manifest)
     print(json.dumps(result, indent=2))
-    return 1 if errors else 0
+    return code
 
 
 if __name__ == "__main__":

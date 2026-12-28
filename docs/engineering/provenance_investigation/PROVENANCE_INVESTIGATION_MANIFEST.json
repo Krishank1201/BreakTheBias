@@ -1,0 +1,44 @@
+{
+  "manifest_version": "provenance-investigation-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "protected_artifacts_verified": 20,
+  "protected_artifact_mutations": 0,
+  "artifacts": [
+    {
+      "path": "docs/engineering/provenance_investigation/PROVENANCE_INVESTIGATION_REPORT.md",
+      "sha256": "3c629837c02a7df06aec4dc1671322016aee3e66a18e771bf6989be189ac25cd",
+      "bytes": 3525
+    },
+    {
+      "path": "docs/engineering/provenance_investigation/SEVEN_FAILURE_EVIDENCE_MATRIX.csv",
+      "sha256": "8d18e2856a95d8b51badb1c005b1666d86cdb6c851e83cf618feaf5b75b2aad3",
+      "bytes": 4339
+    },
+    {
+      "path": "docs/engineering/provenance_investigation/PROVENANCE_DEPENDENCY_GRAPH.md",
+      "sha256": "71700851b7f877cc2f4fd25a1d95acc9edce4bd6ae7d61f7d3d4424749b4ae04",
+      "bytes": 2140
+    },
+    {
+      "path": "docs/engineering/provenance_investigation/GIT_HISTORY_RECOVERY_REPORT.md",
+      "sha256": "08a65d6670b72341360899e03dea3e3ec69f24301610e7d7e76670623205d9f0",
+      "bytes": 2079
+    },
+    {
+      "path": "docs/engineering/provenance_investigation/TEST_CORRECTNESS_ASSESSMENT.md",
+      "sha256": "c8683300c41b83155a56726c6fbbc00972ab1e84d27712f8e9b001903c510e2c",
+      "bytes": 1441
+    },
+    {
+      "path": "docs/engineering/provenance_investigation/PROTECTED_ARTIFACT_HASH_BASELINE.json",
+      "sha256": "bb362374becac03b6c3b1512cf528b58048321862981d282d35f1eefd2bfe942",
+      "bytes": 9465
+    }
+  ]
+}

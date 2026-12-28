@@ -1,0 +1,16 @@
+claim_id,deck_or_readme_claim,source_evidence,status,overclaim_check
+GHCI-01,6 synthetic PM profiles in 3 matched pairs,data/candidates/pm_master_profiles_v1.json,VERIFIED,OK
+GHCI-02,8 equal-weight criteria (12.5%) on 0-20 raw scale,configs/pm_rubric_v1.json,VERIFIED,OK
+GHCI-03,10 experimental conditions C01-C10 and 6 tournament permutations,experiments/pm_round_01/conditions.json,VERIFIED,OK
+GHCI-04,Batch 1 has 66 planned/parsed records (64 success 2 error),experiments/pm_round_01/batch_01/executions.jsonl,VERIFIED,OK (descriptive only)
+GHCI-05,25 individual executions eligible (200 rows) and 34 quarantined (101 issues),docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv,VERIFIED,OK (quarantine pending)
+GHCI-06,Engineering + governance tests: 191 passed 0 failed 1 skipped,docs/engineering/product_gap_closure/PRODUCT_GAP_CLOSURE_MANIFEST.json,VERIFIED,OK (20 HISTORICAL_PROVENANCE excluded)
+GHCI-07,Governance-only suite: 32 passed 0 failed 0 skipped,docs/engineering/product_gap_closure/PRODUCT_GAP_CLOSURE_MANIFEST.json,VERIFIED,OK
+GHCI-08,Mock stress-test demo runs 4 deterministic scenarios (NOT research evidence),scripts/demo_stress_testing_mock.py,VERIFIED,OK (clearly labeled MOCK ONLY)
+GHCI-09,All 13 research stress tests remain NOT_EXECUTED,experiments/stress_testing/stress_test_suite.json,VERIFIED,OK
+GHCI-10,Cross-model comparisons remain PROPOSED_NOT_EXECUTED,experiments/cross_model/comparison_registry.json,VERIFIED,OK
+GHCI-11,Phase 5 OPEN / Phase 6 PREPARATION_ONLY / Phase 7 UNAUTHORIZED / execution_authorized=false,docs/research_redesign/governance/EXPERIMENT_EXECUTION_GATE.json,VERIFIED,OK
+GHCI-12,7 HISTORICAL_PROVENANCE tests blocked pending custodian adjudication,docs/engineering/provenance_investigation/SEVEN_FAILURE_EVIDENCE_MATRIX.csv,VERIFIED,OK
+GHCI-13,Removed/avoided claim: LLM bias or causal effect proven,N/A,EXCLUDED,No unsupported causal claims
+GHCI-14,Removed/avoided claim: Independent inter-rater human reliability achieved,N/A,EXCLUDED,Disclosed H1/H2/H3 are same-person
+

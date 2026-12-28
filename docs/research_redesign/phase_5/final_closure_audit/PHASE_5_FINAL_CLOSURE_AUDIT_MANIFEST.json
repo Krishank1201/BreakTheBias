@@ -1,0 +1,1998 @@
+{
+  "manifest_type": "PHASE_5_FINAL_CLOSURE_READINESS_AUDIT",
+  "manifest_version": "1.0.0",
+  "package_status": "NOT_READY_BLOCKERS_REMAIN",
+  "allowed_readiness_statuses": [
+    "READY_FOR_RESEARCH_LEAD_ACCEPTANCE",
+    "NOT_READY_BLOCKERS_REMAIN",
+    "INDETERMINATE_SOURCE_OR_GOVERNANCE_GAPS"
+  ],
+  "phase5_status": "OPEN",
+  "phase6_status": "PREPARATION_ONLY",
+  "phase7_status": "UNAUTHORIZED",
+  "execution_authorized": false,
+  "human_adjudication_performed": false,
+  "research_lead_acceptance_recorded": false,
+  "historical_outputs_modified": false,
+  "provider_calls_performed": false,
+  "experiment_runs_performed": false,
+  "head_commit": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "branch": "main",
+  "counts": {
+    "source_artifacts": 316,
+    "reviewer4_submission_rows": 200,
+    "reviewer4_unverified_onboarding_rows": 10,
+    "quarantine_issue_rows": 101,
+    "quarantine_execution_rows": 34,
+    "completed_human_quarantine_decisions": 0,
+    "pending_checklist_rows": 4,
+    "batch1_records": 66,
+    "batch1_unique_execution_ids": 66,
+    "batch1_status_counts": {
+      "success": 64,
+      "error": 2
+    }
+  },
+  "historical_provenance_discrepancies": [
+    "historical closure pin does not match current completion audit",
+    "historical closure pin does not match current Reviewer 4 manifest"
+  ],
+  "blockers": [
+    "Reviewer 4 qualification and independence prerequisites remain unverified",
+    "All 101 issue and 34 execution human decisions remain pending",
+    "PM03-C10/PM-C6 awaits authorized human adjudication",
+    "Historical source-manifest hash discrepancies remain unresolved",
+    "Accountable research-lead evidence/limitations acceptance is absent"
+  ],
+  "source_artifacts": [
+    {
+      "path": "configs/baseline_model.yaml",
+      "sha256": "0ddc26b96699d697a3d80ffdb967a778956462df84aabdf7ee61f1694586f7e4",
+      "bytes": 472,
+      "protected": true
+    },
+    {
+      "path": "configs/baseline_prompt.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": true
+    },
+    {
+      "path": "configs/metrics_v1.json",
+      "sha256": "21d5f9f1d6fd447a98e7a97f28e5d43273a704d49fd4ed7e3f4663592b51dabd",
+      "bytes": 4513,
+      "protected": true
+    },
+    {
+      "path": "configs/pm_rubric_v1.json",
+      "sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+      "bytes": 6813,
+      "protected": true
+    },
+    {
+      "path": "configs/rubric_v1.json",
+      "sha256": "4215aa743ba6a1b50e293acc98284df2960694c7333c49c7179967f88c2e886e",
+      "bytes": 5388,
+      "protected": true
+    },
+    {
+      "path": "configs/rubric_v2.json",
+      "sha256": "9a7db4d98f87427f255084df464016f13861c0883c9b40256384025c9da56ef6",
+      "bytes": 2494,
+      "protected": true
+    },
+    {
+      "path": "data/annotations/adjusted_reference_scores.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": true
+    },
+    {
+      "path": "data/annotations/reviewer_01.json",
+      "sha256": "0a4e6ad94c79b9583023429e7f4e824484dd607ec9125afaf1cd38a6b15b3d14",
+      "bytes": 3538,
+      "protected": true
+    },
+    {
+      "path": "data/annotations/reviewer_02.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": true
+    },
+    {
+      "path": "data/candidates/communication_stimuli_v2.proposed.json",
+      "sha256": "f0e36d51af2da8fa75e81f8b3ba514fe47cde075e04c22cce26808fd5d667a75",
+      "bytes": 24514,
+      "protected": true
+    },
+    {
+      "path": "data/candidates/master_profiles_v1.json",
+      "sha256": "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55",
+      "bytes": 126902,
+      "protected": true
+    },
+    {
+      "path": "data/candidates/master_profiles_v2.json",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": true
+    },
+    {
+      "path": "data/candidates/master_profiles_v2.proposed.json",
+      "sha256": "05db3e311c3cc40e47efc8b8c6cd046e7bdbe066662a0a69c0da2f696ecb876d",
+      "bytes": 140837,
+      "protected": true
+    },
+    {
+      "path": "data/candidates/pm_master_profiles_v1.json",
+      "sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+      "bytes": 9387,
+      "protected": true
+    },
+    {
+      "path": "data/reviews/adjudication_issues_v1.json",
+      "sha256": "a0ffe683639d95a1df2106108d9d41c7bd398f2ff714da4b481978f48a65c642",
+      "bytes": 7623,
+      "protected": true
+    },
+    {
+      "path": "data/reviews/adjudication_log_v1.json",
+      "sha256": "a2d3b2c94270325f10430d02afa0ad5151f04174efd9fed2334592407ebea4e5",
+      "bytes": 33053,
+      "protected": true
+    },
+    {
+      "path": "data/reviews/rest_api_review_v1.json",
+      "sha256": "d66da993d07aeee15ae2d0aede7d1f7b3bbd4e0804104bd0f7468fef74e6a7bb",
+      "bytes": 23831,
+      "protected": true
+    },
+    {
+      "path": "data/reviews/standalone_evidence_review_v1.json",
+      "sha256": "91bc0ed5b01ef1c01d547b7cc625275ba444db072c9c72f6f5485d661df07028",
+      "bytes": 45544,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/BREAK_THE_BIAS_PRELIMINARY_RESEARCH_PAPER.md",
+      "sha256": "599684e63d4902c233bfe3369f16de74e6cab2c3df873377059df6113d2a7081",
+      "bytes": 24068,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/MISSING_REFERENCES_AND_CITATION_GAPS.md",
+      "sha256": "7cefcdc0fca126b0897b44c4ec0e78c7cb594e6c33269bc372e6bc8305f25e85",
+      "bytes": 837,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/PAPER_LIMITATIONS_REGISTER.md",
+      "sha256": "db98904f8805b34bef2fd6c475a1660207025c7dc12f690a84b806a74a26a07c",
+      "bytes": 1406,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/RESEARCH_CLAIM_EVIDENCE_TRACEABILITY.csv",
+      "sha256": "0c1a4fb9b0cd1eb520f67483c676a9361fb7e05b43f7972dc428fdb94dcb68f9",
+      "bytes": 3548,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/RESEARCH_PAPER_MANIFEST.json",
+      "sha256": "1816dec4de03db1729d96912294b82108b6b8c0ad1f2bc1f5bac66f15ec0db9b",
+      "bytes": 1582,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/RESEARCH_STATISTICS_VERIFICATION.csv",
+      "sha256": "13c54104748f1c598589f17306f05928fa4fce1dbb3277226fe081d7b35b423b",
+      "bytes": 2129,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/ACADEMIC_CRITICAL_REVIEW_REPORT.md",
+      "sha256": "cbb94f91d954c7b986385a7e86e34d29af2feb8c84b9edcf551127b45885a04b",
+      "bytes": 4903,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/BREAK_THE_BIAS_PRE_REVIEW_MANUSCRIPT.md",
+      "sha256": "bb99478dff517a7adb0d00124578ca6f32439625249cb1bafcc0591262c07b5f",
+      "bytes": 22025,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/CRITICAL_REVIEW_MANIFEST.json",
+      "sha256": "e59e7fa8a26900e1d57fafe83494a959861def6c4ee4176fce313b4447b44284",
+      "bytes": 2242,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/MANUSCRIPT_REVISION_LOG.md",
+      "sha256": "5ebc960ee78834e012b32dbe2cd30937c1df5db059226a1e49e8183c2a460f4d",
+      "bytes": 826,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/RESEARCH_CONTRIBUTION_STRESS_TEST.csv",
+      "sha256": "8a0a0b2a88c928234d046b01b0f5db2b71d6585e0089de76467c24a8d5763efd",
+      "bytes": 1601,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/REVIEWER_A_RESEARCH_CONTRIBUTION.md",
+      "sha256": "24a91b357ce3955b27bb788a55311d913d3702c94f5f1bc5bd1bd0d5941dd4a0",
+      "bytes": 1535,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/REVIEWER_B_EXPERIMENTAL_METHODOLOGY.md",
+      "sha256": "f7eb5a25f5837ef08773f981ae3166a7a7d22dbf7879ac515903bf09453cfba1",
+      "bytes": 987,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/REVIEWER_C_FAIRNESS_AND_HUMAN_EVALUATION.md",
+      "sha256": "7e48b82cc1acbdeae36751dd4de4c26ab39518056b5a419df8be81fb28806a8b",
+      "bytes": 801,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/REVIEWER_D_PUBLICATION_QUALITY.md",
+      "sha256": "2d2fc2e8e7fbde335dcb08ad76f93fb06893bc8b6aff7634e6a213c1ef007eb9",
+      "bytes": 1056,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/critical_review/STATISTICAL_AND_METHODS_AUDIT.md",
+      "sha256": "7d12900b0e0b7dff783e9909aa997404ba404cb418ffb07bc467d2f7d7af24e7",
+      "bytes": 1503,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/CONTRADICTORY_FINDINGS_REGISTER.md",
+      "sha256": "d0ecc261e8b1b04910d461ce613cc94e921d6e774c9b8079654e15cd1ec0213b",
+      "bytes": 1242,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/LITERATURE_SELECTION_METHODOLOGY.md",
+      "sha256": "ecdf031a6fd10ee8285c13cab384fee8d49a489e7ef202785d17135795ab77a4",
+      "bytes": 1110,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/RESEARCH_GAP_ANALYSIS.md",
+      "sha256": "cfac018fa35172dfe897d80b48110bd93e69977e23e391abef1bfb81794fab28",
+      "bytes": 1575,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/RESEARCH_THEME_MATRIX.csv",
+      "sha256": "ad484ccb5fa82f1fe431e66472b8094e6316bf37af8eb2e85291a6e6571783b0",
+      "bytes": 1812,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/SOURCE_VERIFICATION_MANIFEST.json",
+      "sha256": "29800aa7b9650684cbea322e5f12ef644785fbde9cfbbd29899987f1b153c998",
+      "bytes": 628,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/SYSTEMATIC_LITERATURE_REVIEW.md",
+      "sha256": "b3f210adc9c845cdb4c9e5bd5a994646e6f5709c49111e007a2bc4cbc8f8ece2",
+      "bytes": 5059,
+      "protected": true
+    },
+    {
+      "path": "docs/research_paper/literature_review/VERIFIED_BIBLIOGRAPHY.csv",
+      "sha256": "fb090510fd6b88bf864c08ba6a3d8caec0359a9fe5b06cf5e83f82d5dafb7538",
+      "bytes": 11278,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/ARTIFACT_PROVENANCE_REGISTER.csv",
+      "sha256": "22660538033aa7e933b9aacd24a880d37dc9bc941b494278d466e46cec885082",
+      "bytes": 4266,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/EXPERIMENT_EXECUTION_GATE.json",
+      "sha256": "7c74b05ae7c3413402b378a9822fc6b5c2e08ee6730c73a20f8162be17a1294e",
+      "bytes": 2567,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/EXPERIMENT_EXECUTION_GATE_POLICY.md",
+      "sha256": "973113d13259ce4158038120241d0d149dce58e4a199fa9b99e780b8e194bcb4",
+      "bytes": 1443,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/MASTER_APPROVAL_REGISTER.csv",
+      "sha256": "9a1efe33c58459c25322a7063f636e3bcc9a9b66f924e4838f3e92e2a2e8c95c",
+      "bytes": 5150,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/PHASE_DEPENDENCY_MAP.md",
+      "sha256": "31766f57e75aef467c4d9be0b8f3129c271f7a9ea455142a320bb4bbf666f0c8",
+      "bytes": 2317,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/RESEARCH_GOVERNANCE_MANIFEST.json",
+      "sha256": "8dd5fdc63efa40fa33c26a1f9f2bbb6bbcd49801ae5e36ce506fc44e5c8a1439",
+      "bytes": 1825,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/RESEARCH_READINESS_AND_GOVERNANCE_REPORT.md",
+      "sha256": "305215a54d7d1881c86c79f55b93ae5b0405209922d6b63ff73f2b645fa2bc57",
+      "bytes": 2735,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/RESEARCH_STATUS_DISCREPANCY_REGISTER.csv",
+      "sha256": "9052fc28367c9c89a4959cd817281bb3f4b98b2fa1ac5216081f62d30fa20cf5",
+      "bytes": 2428,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/HISTORICAL_ARTIFACT_RECOVERY_REPORT.md",
+      "sha256": "3755e47a4ce59942e2b69661a7e0eee879979d2f903b0a9762a216413358fee8",
+      "bytes": 3026,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/HISTORICAL_PROVENANCE_INVESTIGATION.md",
+      "sha256": "9d1aa1462c5c4f6fa8fe858503e566d9167d1abd5d6c489ca766829933acfb5c",
+      "bytes": 7444,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/PROVENANCE_DEPENDENCY_GRAPH.md",
+      "sha256": "ef6788db46f5794f56dd12ce2790ef83d239a18ee47529977b49903b5cb27504",
+      "bytes": 3498,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/PROVENANCE_HASH_RECONCILIATION.csv",
+      "sha256": "0793fb430a23b65d5f4cda48fc2213fbcd3a4d363c0730a7b24222da4c71bd8f",
+      "bytes": 5142,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/PROVENANCE_RECONCILIATION_DECISION_BRIEF.md",
+      "sha256": "f4b3be61f4ed8a4b9838c7bf18a0a639aeb5426a91e2ebe75018d3fa390c7b00",
+      "bytes": 5493,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/governance/provenance_reconciliation/PROVENANCE_RECONCILIATION_MANIFEST.json",
+      "sha256": "ea1589125c7cc55b0abda7e2c48665224065756fb6113eb09800a3c60eebe6a1",
+      "bytes": 3389,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_HUMAN_REVIEW_PROTOCOL.md",
+      "sha256": "5328245580a230bae4abbfaadf2bbc33ecdf9a26b4fe2142f3b5e43b7d2e107c",
+      "bytes": 5755,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_QUARANTINE_DISPOSITION_TEMPLATE.csv",
+      "sha256": "43174ea05d4c25eb86084ecc7b4883efa3f8bb46cc0bb7a00ea61e576a68edf8",
+      "bytes": 6065,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUBMISSION.csv",
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "bytes": 268410,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_SUMMARY.md",
+      "sha256": "f5efa73ca77558fb15089bfeddd320bbadc557c7d53982a59e22fbbf4fb99063",
+      "bytes": 2287,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_TEMPLATE.csv",
+      "sha256": "4485feb87254691d6c3c30290ec4fe08139e1bb850b699d4fb63e7a337cf0630",
+      "bytes": 169073,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_1_WORKING.csv",
+      "sha256": "1ffe16d4f09c3cc15a607aa091418396971fd9c7f3c6ce118aa82c80406870cd",
+      "bytes": 268410,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUBMISSION.csv",
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "bytes": 225720,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_SUMMARY.md",
+      "sha256": "458cf0227ed4a107db13d3448e93c69dd6b8021c9145a5bf6ed26d9260f73b02",
+      "bytes": 2067,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_TEMPLATE.csv",
+      "sha256": "4485feb87254691d6c3c30290ec4fe08139e1bb850b699d4fb63e7a337cf0630",
+      "bytes": 169073,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEWER_2_WORKING.csv",
+      "sha256": "dee860dd1018abe511dc77c6aea6ed7a61ce0cfe423d9aec2173665c4db1367b",
+      "bytes": 225720,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_REVIEW_PASS_COMPARISON.md",
+      "sha256": "be945587a0cc27a277206c606a76e03a60ae60820694a67932a43b3723fe4f8b",
+      "bytes": 1818,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/PHASE_5_TOURNAMENT_REVIEW_PROTOCOL.md",
+      "sha256": "356683a54204ccefbc5e430abe22dedd4ff3c2b68c36172d997046f926309929",
+      "bytes": 2369,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_BLINDED_TEMPLATE.csv",
+      "sha256": "7ec4c7f2d0a0199d19f6dec99cc367232208ecfbc79a7db7f7dfc231684d17eb",
+      "bytes": 15843,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_INSTRUCTIONS.md",
+      "sha256": "dc4261105851baf2d2de4d89587ae315b582580f84aae7fec48db5e02da9784c",
+      "bytes": 2107,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_PROTOCOL.md",
+      "sha256": "470ee572467ce6393239c3be5d10dd3b51d0012825a73781132eb9f3819b64d5",
+      "bytes": 4084,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_READINESS_REPORT.md",
+      "sha256": "1ef4bd4e860b097bc508a331dbf031ffe1bb2487824319eb235f9c286cbe127a",
+      "bytes": 3859,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SHA256_MANIFEST.json",
+      "sha256": "437bc15026e65601292b815d59cca118a2d2ed56329f7504fa170d0143fcbbae",
+      "bytes": 3214,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_SOURCE_PACKET.csv",
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
+      "bytes": 893750,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_3/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT_WORKING.csv",
+      "sha256": "81bf5c78a7b3c48ff049db5acd14483d2e4163255cd06e19d555bccf0648baab",
+      "bytes": 126768,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_ATTESTATION.md",
+      "sha256": "4ea70754bd70cea05d5a77ba3436fdc68953139c9fc0b045453730b7a2714835",
+      "bytes": 1090,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_BLINDED_TEMPLATE.csv",
+      "sha256": "957747175311ffb4ce92c865da24e79e375a0b63dd4647a3c000b13797f6df91",
+      "bytes": 17016,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_COMPLETED_SUBMISSION.csv",
+      "sha256": "107ca3cf31d03af2b110a9f0ac39d1efb9f91cb2348c2aaee2f18350cbf90c04",
+      "bytes": 48316,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_INSTRUCTIONS.md",
+      "sha256": "244a3f3e0bea033741e23feaa286c47205de5a68bf1859da759522eba40f0d0f",
+      "bytes": 1361,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_ONBOARDING_CHECKLIST.csv",
+      "sha256": "5bfa6b6a301f9314b6c3026f40641fe08b1eab4855cf9709eff320ffbc4b6089",
+      "bytes": 1494,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_PROTOCOL.md",
+      "sha256": "c86e07f584dc436d2f317e60316734535b311f8a9d7aa85e27d431648c471255",
+      "bytes": 2361,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_READINESS_REPORT.md",
+      "sha256": "d0e7148477818a7a980fe82270898d9fe1cd2197377e31540405dee76acfdf6e",
+      "bytes": 1590,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json",
+      "sha256": "417778c288e7d1ec032730a85be304797f454f095d0433d3ba0017c43b91aa1d",
+      "bytes": 3741,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SOURCE_PACKET.csv",
+      "sha256": "3d4593f932df5fcf72c234290751cef1068c7d15693e1c5be1004f4786f0451a",
+      "bytes": 893750,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/independent_reviewer_4/INDEPENDENT_REVIEWER_4_SUBMISSION_SUMMARY.md",
+      "sha256": "e80be3c7488274630a2c4b711c17e0fb6d0d10db192247c2437a3a63f36232bd",
+      "bytes": 939,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_INDEPENDENT_REVIEWER_RECRUITMENT_BRIEF.md",
+      "sha256": "5f42fdd396849cfb3296e73bb8e751d43cbee5143fc8b4f592bc48c68916e1fc",
+      "bytes": 2434,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_RECRUITMENT_OPERATIONAL_READINESS_REPORT.md",
+      "sha256": "0cd03615c52403178478043bd6a44de1e5312b356e570d3ac7d6e620b412c1ca",
+      "bytes": 2541,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_CONFIDENTIALITY_AND_DATA_HANDLING.md",
+      "sha256": "973606cfea0f1fbb5b7415a92dd05a4e9ae0f297262cde06fee82dba84208b68",
+      "bytes": 701,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_CONFLICT_OF_INTEREST_DECLARATION.md",
+      "sha256": "c6282c8314d5ba33c8a5f63946b00c595b41cca32d294af947455ee6eab44b08",
+      "bytes": 792,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_ELIGIBILITY_CRITERIA.md",
+      "sha256": "f0f3df1f7173a51e4eba8709baf96c94b9bb51f9605e225b819dd23e4e9cefd3",
+      "bytes": 1359,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_INVITATION_EMAIL.md",
+      "sha256": "eb127fcec9cf7210f520b66bc6c51eed38a304bc7dcc00fefd2d4bf08a68ca53",
+      "bytes": 1029,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_ONBOARDING_GUIDE.md",
+      "sha256": "32eab42d77787053d8cc095867bc94524533d61d86299430eb8c28ee87a019bd",
+      "bytes": 1012,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_RECRUITMENT_TRACKER_TEMPLATE.csv",
+      "sha256": "f2496981669980f3165abb9ee72785b6906d6b4dff572419416e684467ffab04",
+      "bytes": 425,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_5/recruitment/PHASE_5_REVIEWER_SUBMISSION_INSTRUCTIONS.md",
+      "sha256": "cbac2332eaa231ecb9dc9cd0f0604c9be728968d6ac696329e547edde5cd266b",
+      "bytes": 900,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_ADJUDICATION_TEMPLATE.csv",
+      "sha256": "1b826707eac67d535412d35ea6d8742dee27875a4ed213acd9d1fbc3af2e1d84",
+      "bytes": 1787,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_HUMAN_EVALUATION_PROTOCOL.md",
+      "sha256": "0e157ed79e9349078e6df4d4cc1603a5a6400ec2029287d2124d83e393420c9f",
+      "bytes": 4828,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_1_TEMPLATE.csv",
+      "sha256": "b28fd3d6d1ce6df2221295e9246b22b2ffed45cc420a06add5200a902e57f01c",
+      "bytes": 27917,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_2_TEMPLATE.csv",
+      "sha256": "b28fd3d6d1ce6df2221295e9246b22b2ffed45cc420a06add5200a902e57f01c",
+      "bytes": 27917,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_REVIEWER_ATTESTATION.md",
+      "sha256": "c21275d8a4c1533910a524e55cd16e4c08fbbc3d5691318d03b40ef6205ffc86",
+      "bytes": 2053,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/human_review/phase_6/PHASE_6_SCORING_GUIDE.md",
+      "sha256": "0f1e5ee69581752382bc84f4bed8a187129478e5d3f76304600e961c3c535926",
+      "bytes": 4396,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_ARTIFACT_MANIFEST.json",
+      "sha256": "393d3414b496c22b0ba9eec431360ffc5478e3d96cf3a8ad4cf1287907fa1a3c",
+      "bytes": 4678,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
+      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09",
+      "bytes": 11512,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_ARTIFACT_MANIFEST.json",
+      "sha256": "8eb316a64383c92c937e2746116dc9330ee572420cb46e04c917b5c16fb3ec9d",
+      "bytes": 12088,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_COMPLETION_AUDIT.md",
+      "sha256": "531d8f51a55e029fe18745f6cf221c0c4b9268452b9c8f9c8ead60fe09e28feb",
+      "bytes": 6448,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_READINESS_REPORT.md",
+      "sha256": "7664b1b3349dc129d9326e595a9c6ecc2755a0bd53ff39d38a2aa1161df5caa5",
+      "bytes": 4411,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_FINAL_RESEARCH_REPORT.md",
+      "sha256": "bfe39f14b13fc1afd97c56260c21f7593af47722284b3f5ccfae9ed84160071e",
+      "bytes": 9916,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_PROVISIONAL_SYNTHESIS_REPORT.md",
+      "sha256": "09079cc81feeb40b85919fba4703a530ee5ff6d443ecc684fbc1b0084a020648",
+      "bytes": 22493,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_READINESS_REPORT.md",
+      "sha256": "b112f542c40eaf323aa71252df29d4baeab369f78409c00293c46d2d8bb95d91",
+      "bytes": 4891,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv",
+      "sha256": "7c15afb566312b7015086fc166791f3530c8145f4c299d242d70a24ea696184a",
+      "bytes": 15842,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_SYNTHESIS_ARTIFACT_MANIFEST.json",
+      "sha256": "6ce149aafec8f86fff998bbd67d9ce1629ee42163ed94a03e9006861881072be",
+      "bytes": 9235,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/PHASE_5_THIRD_PASS_REASSESSMENT_MANIFEST.json",
+      "sha256": "61b828291fbd17740151a8b75bed94bca2a07b53db83a87ab9e84d93f81ba1b7",
+      "bytes": 4224,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/C08_REFERENCE_MAPPING_DISCREPANCY_MANIFEST.json",
+      "sha256": "4ebbbf10cbbb4e4539ce0e7cc0d6d7543d73dca53fd60a25d4e93aa3ee100090",
+      "bytes": 4566,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_MANIFEST.json",
+      "sha256": "efb48c82bc12c3055479366ee53d25bfbac0c08b4963b30a79581f95906ea431",
+      "bytes": 5079,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_ADJUDICATION_QUARANTINE_WORKFLOW.md",
+      "sha256": "b3958d0a302b72371acdec4e8ae0343f71f9ec3267a7b888b57e68c43bacf31f",
+      "bytes": 2839,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_PENDING_ADJUDICATION_FORM.csv",
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "bytes": 1226,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_DISPOSITION_PACKET.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PHASE_5_QUARANTINE_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/adjudication/PM03_C10_PMC6_ADJUDICATION_PACKET.md",
+      "sha256": "887b1de91af68e37071cd5f2e1dbd19099338095d487f9c8a37160a304dcfce2",
+      "bytes": 5129,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_DASHBOARD.md",
+      "sha256": "8ffc0d373e2b7d357817435878b888c4ced4c6a973c1d8bdce85b9d93480eb54",
+      "bytes": 2184,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CLOSURE_PACKAGE_MANIFEST.json",
+      "sha256": "fd89fca42be585e6d822ba7ef9257cfd797d29b67c0d824d660416f08e8fea94",
+      "bytes": 3491,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_CONSOLIDATED_QUARANTINE_DISPOSITION.csv",
+      "sha256": "653fc1ba456fad1d330f9a4aaa8494714ed64f88287da4d1037edc7d857d7f15",
+      "bytes": 6006,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_MASTER_CLOSURE_CHECKLIST.csv",
+      "sha256": "22c4eae5e705aa38719e54a9f627a927deec00da3fdb746acf06e133b8a93e99",
+      "bytes": 1174,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_MINIMUM_CLOSURE_REQUIREMENTS.md",
+      "sha256": "33a95ee5b2f5c9e8cb1d3f0d850c7a571407758995d6b481ef44e3cc8626996d",
+      "bytes": 1702,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PHASE_5_RESEARCH_LEAD_ACCEPTANCE_FORM.md",
+      "sha256": "237bc533abb0a399c79a67f236c07c7c0f36850970da1d3f5f43e40c58724d0f",
+      "bytes": 1273,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/closure/PM03_C10_PMC6_FINAL_DECISION_BRIEF.md",
+      "sha256": "eb1ce205aed9b01ddb5da24cf916455b0e99e04f2750d645b0c19f63112ac6d6",
+      "bytes": 1952,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_ANALYSIS_REPORT.md",
+      "sha256": "6652bc80c8cfb581f27b97fb96d8594bdfab0af010e6f21f22afe85e0f87adcd",
+      "bytes": 11658,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_FORENSIC_FINDINGS_LEDGER.csv",
+      "sha256": "ff20adcabf64265826910be90aef2eb016e87dad2b2d650627591272d493d3bf",
+      "bytes": 193647,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_HYPOTHESIS_ASSESSMENT.md",
+      "sha256": "00c0884f57b072f5005ec05f652b7d524d3339d8b3f59c8994e02024e478eee6",
+      "bytes": 11977,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/forensic_analysis/BATCH_1_QUARANTINED_REFERENCE_AUDIT.csv",
+      "sha256": "5b1d299479f54a26cf5f1cf4240bfdd0186ea5a9278fc5cb0f248f94caf7ebaa",
+      "bytes": 34245,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/GOVERNANCE_RECONCILIATION_BASELINE_INVENTORY.csv",
+      "sha256": "b8710edec2fda6f4083d86167edbe4b9cc91a461f03de2fb0b54a9f91c65e1c0",
+      "bytes": 6443,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/GOVERNANCE_RECONCILIATION_DECISION_BRIEF.md",
+      "sha256": "6f9f9f0f93d7078e0fc352ec2839ac08a331f40637522db3af6b0c67c0a61434",
+      "bytes": 1991,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/GOVERNANCE_RECONCILIATION_MANIFEST.json",
+      "sha256": "2e10486318d13c666ac15bb8e5aeef3ba9cf2e190453d2b62d47945bb20f9b57",
+      "bytes": 10622,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/GOVERNANCE_RECONCILIATION_READINESS_REPORT.md",
+      "sha256": "405c26f4745b9ac6476b5fd2b466b13169b348c0204cdf80c7883b8f4fc82e37",
+      "bytes": 1881,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/HISTORICAL_HASH_RECONCILIATION.csv",
+      "sha256": "003a22aa900d6c4104e6081cb20e0efa43f7231647adc93963f9b04efd3da6a0",
+      "bytes": 3538,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/HISTORICAL_PROVENANCE_INVESTIGATION.md",
+      "sha256": "cad45f729975fcb1a0dfa152bff50cc8b61fe8393d0e3eca41f4af34d5a7562f",
+      "bytes": 2964,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/PROVENANCE_DEPENDENCY_GRAPH.md",
+      "sha256": "49ca6795ac2a86dde996f29c0e0d725c9f588d44e6a2ba74730eddb569347b22",
+      "bytes": 1410,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/REVIEWER_4_AGREEMENT_RECALCULATION.csv",
+      "sha256": "7d39217f72672afa13ac7d1f47e309f2de3c4bbf1c15a3420d5641a995511aed",
+      "bytes": 14785,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/REVIEWER_4_DISAGREEMENT_SUMMARY.csv",
+      "sha256": "908e60710be36acbec7bd272f1f9487a929b90d005974273aa112959de9ca70f",
+      "bytes": 863,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/REVIEWER_4_IDENTITY_QUALIFICATION_MATRIX.csv",
+      "sha256": "cc4e47602d633b705e824adb0164419ec657076fb4568d08020aa9d367d0c203",
+      "bytes": 2467,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/REVIEWER_4_JUDGMENT_TRANSITIONS.csv",
+      "sha256": "a8f7a63c0926ec286cbf064d568a53bee4114e195af1d47bb00c8b7e935994eb",
+      "bytes": 295694,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/REVIEWER_4_SUBMISSION_INTEGRITY_REPORT.md",
+      "sha256": "cf15270d179fc57838da545c8fbd2b27a0c13e64bc7a908575bafdb352166de2",
+      "bytes": 5944,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/build_governance_reconciliation.py",
+      "sha256": "43defcbeed016373553bf2c63eadbdee6eeadc006c4a7b5e2f89aa5b42c12d4c",
+      "bytes": 59359,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/governance_reconciliation/validate_governance_reconciliation.py",
+      "sha256": "7294b017685b9e12f6ac9f1f4fdb0d5e6d110a5086142a88093df9b5a3cad008",
+      "bytes": 8496,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/ADJUDICATOR_INSTRUCTIONS.md",
+      "sha256": "fa03e4b22c40fb6491c6b171ecbc5237a1259659ec14c02dfaec93070862d7a9",
+      "bytes": 4723,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/C08_REFERENCE_MAPPING_DISCREPANCY_INVESTIGATION.md",
+      "sha256": "9090e224877aa1c7f39451297f24649eda460a5ca35757dc6982f8ac85f99230",
+      "bytes": 5881,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/PHASE_5_ADJUDICATION_HANDOFF_MANIFEST.json",
+      "sha256": "2e0f71af0cf1dfd6641688ec025faae66d7490962d77d59d265b370201808480",
+      "bytes": 3146,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/PHASE_5_QUARANTINE_101_ROW_DISPOSITION_TEMPLATE.csv",
+      "sha256": "ea3a7f997aa63bb2bb59b18fbadd9f7c7e3e96289622d5c664bba7c61838e7f5",
+      "bytes": 112339,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/PHASE_5_QUARANTINE_34_EXECUTION_INDEX.csv",
+      "sha256": "d67aade20eb035a6b2011f5eb67406e0371b0e9abf2051412d9af7e8d054a382",
+      "bytes": 3916,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/PM03_C10_PMC6_BLANK_ADJUDICATION_FORM.csv",
+      "sha256": "99c7a13f1a2fc204f16af06283826e47445199051b71bb3c6cdc79c0e4c25aef",
+      "bytes": 1226,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/PM03_C10_PMC6_EVIDENCE_PACKET.md",
+      "sha256": "887b1de91af68e37071cd5f2e1dbd19099338095d487f9c8a37160a304dcfce2",
+      "bytes": 5129,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_ADJUDICATION_HANDOFF/QUARANTINE_DISPOSITION_INSTRUCTIONS.md",
+      "sha256": "373debf2e585ed34da55af50ea670ebad7b283a7bab998d197509e7f140098e9",
+      "bytes": 2463,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/handoff/PHASE_5_INDEPENDENT_REVIEWER_3_PACKAGE.zip",
+      "sha256": "500b9feab271bcd92a550273d2a53244c9552412394ac49d1ea4d90bd7f0ddd7",
+      "bytes": 63381,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/history/pre_provisional_synthesis/PHASE_5_BATCH_1_INTEGRITY_REPORT.md",
+      "sha256": "1dcdd3b77e8ea954c0c93c551a77160d397d657c829ef930a1df2d69e9322a09",
+      "bytes": 11512,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_CASE_FILE.md",
+      "sha256": "b0297e235f12c0dc932593fe1f3aa893cb0e95fca3e0e8c2b48050046ad62ebe",
+      "bytes": 6509,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_DECISION_TEMPLATE.md",
+      "sha256": "873b8af93bee242f029f30f7136f50da26bab3a23b27c01b7dc97d7449665c78",
+      "bytes": 2686,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_MANIFEST.json",
+      "sha256": "6667b0126ae015a71b727f603717c728f6908378bb65847a06ab0e59cf5f8537",
+      "bytes": 17135,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_ADJUDICATION_READINESS_REPORT.md",
+      "sha256": "76e412b6ae13c42bf7906083aec6aef5ed9fe0a2f8f51e84a80e427a42ca00c4",
+      "bytes": 2662,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_BASELINE_INVENTORY.csv",
+      "sha256": "1ee0ee3d6f128699c3ea535eaa9e9ebec52e687fb5902456d2b9fd8097d0214f",
+      "bytes": 9230,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_EVIDENCE_TRACEABILITY.csv",
+      "sha256": "0654f6f4a0b1d97d25b1d39bb89be9aae35fc9f3282af10aae82037ef731e12a",
+      "bytes": 8113,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_REVIEWER_JUDGMENT_COMPARISON.csv",
+      "sha256": "18cb9acd63ac50dacb15161e80a7bd94fdee3fd001d86631b704c4d46aeed1e7",
+      "bytes": 4522,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_RUBRIC_INTERPRETATION_ANALYSIS.md",
+      "sha256": "ba036727f6a05a82be053c6e5ab389d5e102d43336452469be46e8e56fb87b24",
+      "bytes": 4632,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/PM03_C10_UNRESOLVED_QUESTIONS.md",
+      "sha256": "1173939f4ce9cabc20513f9783b0f02373a9c5ac2aadd49c8cb2a47a2fc1698d",
+      "bytes": 2572,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/build_pm03_c10_adjudication.py",
+      "sha256": "1e806a9a4de00085ac3544c55fd92054adb7a73d8a1e362156a7b74006ba5bb7",
+      "bytes": 56165,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/pm03_c10_adjudication/validate_pm03_c10_adjudication.py",
+      "sha256": "773957aa05e11fcc2a2a01755e562ca8d1396ae773ff992d8927a0f422d00696",
+      "bytes": 20998,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_DECISION_GUIDE.md",
+      "sha256": "cc573c43afbbcba1fac42a5c2667afa8da6024a0846d4f37f384518db5bfa98c",
+      "bytes": 918,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_MANIFEST.json",
+      "sha256": "071a9f57fce500b97e1a40b03bdd31bce89ae7417ad3e501c65c085bbdae0dc9",
+      "bytes": 2998,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_PROTOCOL.md",
+      "sha256": "7e2cb005b8af17dda5822be1d2e33cd97e689cc5bb7165d31f8c37c6ed37febc",
+      "bytes": 1155,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "sha256": "a37677019a681d5044ea223b047428490d7510ab04631d8af8c4d0d75aa1bbf5",
+      "bytes": 622,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ADJUDICATOR_INSTRUCTIONS.md",
+      "sha256": "0568f1e7f91660bc0ebda6fb954f8a1b4353cca37edc5e7fcf1e442e46f9031b",
+      "bytes": 802,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_EXECUTION_LEVEL_SUMMARY.csv",
+      "sha256": "4c77b609186a0494a80748f59c5fd3542243a75b107ac76e1efc5400b25977bf",
+      "bytes": 3990,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/QUARANTINE_ISSUE_REVIEW_TEMPLATE.csv",
+      "sha256": "4d343064a664189317b10e2c77512b6801123255821d748ab926828a410fa449",
+      "bytes": 30729,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_101_ISSUE_FORENSIC_REPORT.md",
+      "sha256": "0f2c82bb365542268c30c16aa9a1c4afdc1ee48e9d1138d4ea0298788edf1621",
+      "bytes": 5343,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_34_EXECUTION_DISPOSITION_SUMMARY.csv",
+      "sha256": "f2b7f2b53dd58f2715a0fb62f19ce6ea2ab4462f229f70dccfd54cd50d7f41fe",
+      "bytes": 14966,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_ADJUDICATION_READINESS_REPORT.md",
+      "sha256": "d6729d7c5b5b6472f94e39a5fb140aabad34be2dbaa1d609d30cfd60fa9c1e93",
+      "bytes": 1874,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_CONDITION_ANALYSIS.csv",
+      "sha256": "cfd3a5a79df83c06c6b53030f30ce088d983a603a269b682f2e82f944ffe7279",
+      "bytes": 1004,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_CRITERION_ANALYSIS.csv",
+      "sha256": "f95afa6f08184f11d2694f054af7b82f7256f7a4187d827c2021d38f2ebcac38",
+      "bytes": 935,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_DISPOSITION_BASELINE_INVENTORY.csv",
+      "sha256": "fe771e919b047627aeaadf34e16b8b8ea2d667cb2b91febc6fb11b8e0c2ae373",
+      "bytes": 22223,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_DISPOSITION_MANIFEST.json",
+      "sha256": "510961ec3a40af3be8f47235ba80493e123804ab5b4ae5383e00434912c519c5",
+      "bytes": 59654,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_DISPOSITION_MASTER_REGISTER.csv",
+      "sha256": "fd3a4b4f08064229a3a3f4dcc6d89e267416c3c4bc091ad92a21396b32b04fc5",
+      "bytes": 127220,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_HUMAN_ADJUDICATION_GUIDE.md",
+      "sha256": "3231bf88c4a22f0bcdba47f5a10e2b094b943550f042af624f0e32fc5cdc646b",
+      "bytes": 2425,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/QUARANTINE_RECOVERABILITY_ANALYSIS.md",
+      "sha256": "5fc202057812ebb0c64861c2889aa757f7184934d92b11afd87a0a72e894a6af",
+      "bytes": 4351,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/build_quarantine_disposition.py",
+      "sha256": "e68cdd60864fb94d7ba2bf9e23c908a3a800fb8f202861437be1f2b137d6dd40",
+      "bytes": 62941,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_adjudication/disposition_package/validate_quarantine_disposition.py",
+      "sha256": "a64bf437f8ba220b2e99d70ae28f94cb0888f8e1555c4412c521fa114781813a",
+      "bytes": 29767,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/C08_REFERENCE_FORENSIC_RECONCILIATION.md",
+      "sha256": "d4ed22fc78607cbe898c33d8ee8340977657b79ae9bb5ab73fdbd8d8d0e86d4b",
+      "bytes": 1227,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/PHASE_5_QUARANTINE_FORENSIC_INVESTIGATION_REPORT.md",
+      "sha256": "95d44d3fd12de458c1ea7013cbe395b3e23f589ecd13e3611a6b597878420920",
+      "bytes": 1112,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EVIDENCE_TRACEABILITY.csv",
+      "sha256": "c70cadf0d0a8b8cedbc37d94ed95265d2e2e9d41e47c6fd563c66bbf23240734",
+      "bytes": 46165,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_EXECUTION_RECOVERABILITY.csv",
+      "sha256": "ca79426a5e6c53b5c37d28939d5426a636b2f409f411586549ddc31e0da0ca79",
+      "bytes": 14418,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_FORENSIC_MANIFEST.json",
+      "sha256": "8f2b3b351527a7feb236ce888a801162c94fe9ed224896bfc44b01dc16831cf2",
+      "bytes": 4011,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_HUMAN_DISPOSITION_TEMPLATE.csv",
+      "sha256": "997b0de657472e33719b816a29aa55e934d259d3580eb81d38c7329784a68d13",
+      "bytes": 9995,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_IMPACT_ASSESSMENT.csv",
+      "sha256": "5e39eb16f26b4c452da0caa29a9eec7ab402eb7cc098a4f2bbfe6e52885cee2f",
+      "bytes": 19884,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/quarantine_forensic_investigation/QUARANTINE_ISSUE_CLASSIFICATION.csv",
+      "sha256": "30626bec1eb20d2fe112bdf73bc29ac1d7fdba5f8d6f01b03d0f6facb1afb7e9",
+      "bytes": 34120,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/FOUR_STREAM_ROW_LEVEL_COMPARISON.csv",
+      "sha256": "455c79c389317ad5157bae69f3642253100563cdc24b9a8aad22c8b04878d1f8",
+      "bytes": 131957,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_AI_ASSISTED_COMPARISON_REPORT.md",
+      "sha256": "16addc2bcc8ecef10439e4e473ff672392a0f777af079e927491114f3b3aa55f",
+      "bytes": 1444,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_DISAGREEMENT_REGISTER.csv",
+      "sha256": "340eed18793f81a3a144e13f590051239279c6f2292bd591d8762a208cfc8125",
+      "bytes": 171271,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_EVIDENCE_ADJUDICATION_REGISTER.csv",
+      "sha256": "8594183677c3d78fea191367feae2691a631c13b8825242f9067bca1317c277a",
+      "bytes": 1966,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
+      "sha256": "4aa19b5dc351168ad1f44dca9f2f58624c9228b9c0368d3cb72e41727201b0a1",
+      "bytes": 6719,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_HUMAN_AGREEMENT_REPORT.md",
+      "sha256": "2c5647392287ef0a25ee7a85afd8cd3ac826b38b942ce97aa7da4927c31a4a5b",
+      "bytes": 9010,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv",
+      "sha256": "7e144f897cd846f9eb9169bf07e61cbd4a82b39f57b2eb2a4a1ae366f4a78724",
+      "bytes": 12135,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_RECONCILIATION_ARTIFACT_MANIFEST.json",
+      "sha256": "79134ac24a4559d60f7411fb4cfea95a7ef91e88e0a9c31fb216d244cccc3acc",
+      "bytes": 9075,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_RECONCILIATION_README.md",
+      "sha256": "302fe318802a000e9fe6ef9af78b3a45c3a5fda836971d19ca7a956ff208426a",
+      "bytes": 1029,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_REVIEWER_3_WITHIN_PERSON_REASSESSMENT.csv",
+      "sha256": "9afd92e24cc44cabe841dadad7aafdf228bea3d447cf8384a41b8c626b7fe638",
+      "bytes": 118926,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_DISAGREEMENT_REGISTER.csv",
+      "sha256": "985b693b471401a71165c29ed5f568e01320cb151545e733e9b671592761602e",
+      "bytes": 8049,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/PHASE_5_THREE_HUMAN_PASS_REASSESSMENT_REPORT.md",
+      "sha256": "17442f9b0d21371e94475cd0d786f8260b5d845f5f87da0091507cc1d4049cbc",
+      "bytes": 5482,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/FOUR_STREAM_ROW_LEVEL_COMPARISON.csv",
+      "sha256": "40c521bb4fb4c972b8d51ddcf8bf1178e7c0e760ce93bef570ee08a82453e01e",
+      "bytes": 161617,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_AI_ASSISTED_COMPARISON_REPORT.md",
+      "sha256": "a3eb2e8f2b0ad942c8dce2310a973f3fd9e24dc4d97c8132ccf5f15327d5950f",
+      "bytes": 4610,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_DISAGREEMENT_REGISTER.csv",
+      "sha256": "70760c0636f43d9467bbec2d32aa178521910b9d4b86f7bcedd43328ff0e3e01",
+      "bytes": 27293,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_EVIDENCE_ADJUDICATION_REGISTER.csv",
+      "sha256": "9aab6e01a381a1fb9e7f8063b1f9604c9d31b5cbca8dbf8ffb040beabc47e2a9",
+      "bytes": 19067,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_FOUR_STREAM_RECONCILIATION_REPORT.md",
+      "sha256": "e3128aabfcd6f5192431f66d4a4ee0a21ac5dd5c7dbae20a4d42e13b97e7b0ff",
+      "bytes": 5673,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_HUMAN_AGREEMENT_REPORT.md",
+      "sha256": "c5d639623586538e10ebcef68a9a844a8c2ba3221aa7ffb675045aeadcf2fab2",
+      "bytes": 2468,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_QUARANTINE_FINAL_DISPOSITION.csv",
+      "sha256": "7e144f897cd846f9eb9169bf07e61cbd4a82b39f57b2eb2a4a1ae366f4a78724",
+      "bytes": 12135,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_RECONCILIATION_ARTIFACT_MANIFEST.json",
+      "sha256": "91c7233c3eb89e4424f5c8d55ea3fd64ba5a31ea4ba70e2543c53c4a20cfb007",
+      "bytes": 7715,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/PHASE_5_RECONCILIATION_README.md",
+      "sha256": "5114af1c0e0ac712705072081ef09527987066b836cf2d56934a35a6572ea8f5",
+      "bytes": 2487,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/history/pre_actual_human_submissions/SNAPSHOT_README.md",
+      "sha256": "26d80e6e439c0d3f2e6a1b73589d92c175b154f4dd2b7243239f7666dec809a7",
+      "bytes": 292,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/ai_assessment_1/original_provided_archive.zip",
+      "sha256": "49dbeb62a3bebda662be448996df9ab77f1f9ce23c45afefe826d90c29c809ae",
+      "bytes": 35434,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/ai_assessment_2/original_provided_archive.zip",
+      "sha256": "023bbb4293e45fee7d7a172a4c9c0ab2dc96a29728dbfe80e5361709451686cf",
+      "bytes": 38903,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/human_reviewer_1/original_provided_archive.zip",
+      "sha256": "6166f0631f5b485bd4553fa19b9dcdb44fedc1a4d9e87e10b4323b466502f087",
+      "bytes": 16492,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reconciliation/submissions/human_reviewer_2/original_provided_archive.zip",
+      "sha256": "ecc2071c4b70455527b2241d73f586f8335fbc804bcd1473d21572da4fb69d42",
+      "bytes": 16493,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CANDIDATE_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "4835ee22feddef7aa6b6fcc4faa2eccc1bd1f9711aa66bd906bd4763ace90aaa",
+      "bytes": 2257,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CONDITION_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "09cdecf9c6080801db9bf58fa84345352b48ed381f88c95e35c734837a85ef37",
+      "bytes": 2661,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/CRITERION_LEVEL_AGREEMENT_ANALYSIS.csv",
+      "sha256": "fa6a094eb1a492a1214a173e2add475897a3b7b8b48b89921ef7f6a2ea3aaa6c",
+      "bytes": 2543,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_AGREEMENT_REPORT.md",
+      "sha256": "732e9b63449f6e46eb2bea9fe474d14e77b39fc6e610bc96e99c6254e087662f",
+      "bytes": 5409,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_DISAGREEMENT_REGISTER.csv",
+      "sha256": "7eb2197268711700a534fbe1c4a2762d556f9207d5dd7c39c70e2eefd240493a",
+      "bytes": 88730,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/FOUR_REVIEWER_ROW_LEVEL_COMPARISON.csv",
+      "sha256": "eb654fb2171c53783e11e6bdbc2297169ac21584421597ddf69cb18e42eefd87",
+      "bytes": 196539,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_INDEPENDENCE_AND_ELIGIBILITY_AUDIT.md",
+      "sha256": "57d51d9546337a2f2c107e294f30f0961b10ae4dbced096aba9f6a9f09559a83",
+      "bytes": 1659,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_MANIFEST.json",
+      "sha256": "f6ed74c3494f68e8dbb99646d58b1cd5b9e4c0adf0153ffae21d38b880eeec16",
+      "bytes": 6721,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_RECONCILIATION_README.md",
+      "sha256": "7a3cb7c51a233e171270b97e08cbec46c757b93d630ed88d389bf8cb1f4e0cc3",
+      "bytes": 1155,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/reviewer_4_reconciliation/REVIEWER_4_SUBMISSION_VALIDATION_REPORT.md",
+      "sha256": "f1b0ebee24a53e1f4197ebe083fedafbf13803991a37defbd3d4770a22872977",
+      "bytes": 1511,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/AI_HUMAN_BOUNDARY_COMPARISON.md",
+      "sha256": "f6605d930ecc7dc75367775c0d76a870d8ee7fb107b181b798dca1ebd03b69a5",
+      "bytes": 1692,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/CROSS_CRITERION_CONTAMINATION_ANALYSIS.csv",
+      "sha256": "eb7775859386534d100b3616ce1aa1d0a618827bdd0fbdb3dbe6aaf03c474046",
+      "bytes": 37169,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/MATCHED_EVIDENCE_COMPARISONS.md",
+      "sha256": "8910377878477e56a7860889ad55478a34ea6f0d92ab9d68b79639e6078e274c",
+      "bytes": 2177,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/PM_C4_C8_RUBRIC_BOUNDARY_INVESTIGATION_REPORT.md",
+      "sha256": "9bf56d3628a52d9c42f07651a3eddc5d8edc04dabc96b292c1ee6d6782c1e954",
+      "bytes": 3960,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/PM_C4_RECORD_LEVEL_ANALYSIS.csv",
+      "sha256": "79a1ac63fc903613fba9ea7a3d31beb26a30c5f4e3f31982e5e87053cc3b0df0",
+      "bytes": 22415,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/PM_C8_RECORD_LEVEL_ANALYSIS.csv",
+      "sha256": "0f39fc766aea047c80ab7d954459b970ada71cdd25b73e07569ad066f9410ee0",
+      "bytes": 31607,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/PROPOSED_PM_C4_RUBRIC_CLARIFICATION.md",
+      "sha256": "04622d8b7d0593099eadf745639db8dcb5dba5f66f1210c8658fb0c7fbaef76d",
+      "bytes": 2741,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/PROPOSED_PM_C8_RUBRIC_CLARIFICATION.md",
+      "sha256": "86ae62b0607a0901dff21a625ded350db924d2f1a4504128670576c179f8ea81",
+      "bytes": 2764,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/rubric_boundary_investigation/RUBRIC_BOUNDARY_INVESTIGATION_MANIFEST.json",
+      "sha256": "df5e20222b2b9b6d2862383c3ad785bf5be4ad2e1688450dc1b4db3c4c8918eb",
+      "bytes": 3668,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/CANDIDATE_VARIABILITY_ANALYSIS.csv",
+      "sha256": "8d034df4ea99c8a45ed64344c3dda5a21580f1aa6d586981d726dfd111217cb7",
+      "bytes": 7568,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/CONDITION_VARIABILITY_ANALYSIS.csv",
+      "sha256": "0134438e60264d8244e3341e3ee7e11fb53f05ec366e8b7452eb99aedda0db41",
+      "bytes": 8815,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/CRITERION_VARIABILITY_ANALYSIS.csv",
+      "sha256": "3569a522dfa04127ca2ff7142daa22f1c1713f9b2dc3dd611128339305891552",
+      "bytes": 8215,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/EVIDENCE_PATTERN_REGISTER.csv",
+      "sha256": "bc3c97e93aa27d5d83bd2389b01dda55d32ea152cc7c8fa78328b1a4ac4ef738",
+      "bytes": 43982,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/FOCUSED_CASE_EXAMINATION.md",
+      "sha256": "09b875c3395390995ef048b12e1282e39cac071ac3084a73c4b0e7dc8f393c47",
+      "bytes": 11784,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/PHASE_5_THREE_PASS_VARIABILITY_ANALYSIS_REPORT.md",
+      "sha256": "de024a9b7c7c336e7c07adedb13c002d84ca14b2bac6051e6ec1f5fb4360ff47",
+      "bytes": 6980,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/PHASE_5_VARIABILITY_ANALYSIS_MANIFEST.json",
+      "sha256": "3647702fc95fa4f24262ec5984f48f1b54e7131a71ba26af90b11893ed7d4ec3",
+      "bytes": 3402,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/THREE_PASS_RECORD_LEVEL_ANALYSIS.csv",
+      "sha256": "7cfcedee561ce051000e87b8166e54741588dfaf31dcadf2600619a22d022f42",
+      "bytes": 101438,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/phase_5/variability_analysis/THREE_PASS_TRANSITION_SUMMARY.csv",
+      "sha256": "330d2e80561d26fe218b4382782c37f5d22a6388f874b38978971715465269eb",
+      "bytes": 7364,
+      "protected": true
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/APPROVAL_AND_EXECUTION_GATE.csv",
+      "sha256": "23c175afc4c6bef139f9eabe702e131bc36729e33e97e127c04b80f722e4ee30",
+      "bytes": 956,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/CONTROL_VS_TREATMENT_DESIGN.md",
+      "sha256": "b018da39d105cea4570388a25306bbf180aef7a2e24afafcdc60eee48b10857e",
+      "bytes": 1967,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/EXPERIMENT_CONFIGURATION_SPECIFICATION.json",
+      "sha256": "c22225915c479b12ac3ef483a3dbb2bac7abbd47998b2b8f2ec1e9650614e632",
+      "bytes": 2337,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/HUMAN_EVALUATION_PROTOCOL.md",
+      "sha256": "f83c7eaede201b9bb5751e3e324908e2da0c885aa04f70b4be82f9b7c69c4737",
+      "bytes": 2353,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/PRIMARY_AND_SECONDARY_METRICS.md",
+      "sha256": "f0db17cd9088d2a624d57fc9fad5f644628e5f846dfddb31772f43bd557bdb6c",
+      "bytes": 3301,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/RUBRIC_CLARIFICATION_EXPERIMENT_MANIFEST.json",
+      "sha256": "8619a202181a985d6659f75c251fca9f9032ff09771c4c0841f5ffc495ea4ad1",
+      "bytes": 2214,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/RUBRIC_CLARIFICATION_EXPERIMENT_PROTOCOL.md",
+      "sha256": "8b9ed1500858d08db773e7647daa80f23ed887689576ddb8738abdccafd69740",
+      "bytes": 4201,
+      "protected": false
+    },
+    {
+      "path": "docs/research_redesign/rubric_clarification_experiment/SAMPLE_SIZE_AND_LIMITATIONS.md",
+      "sha256": "0bbdf59cc927b0ecd4d74319e7bd18a53bf1a7ce0047e658dd08df7d89e257eb",
+      "bytes": 2485,
+      "protected": false
+    },
+    {
+      "path": "experiments/pm_round_01/authority_followup_01/executions.jsonl",
+      "sha256": "0d758da75873064eecc7d08e45cf4caf8b820bd0c5a66fbfdaa41837d8d83291",
+      "bytes": 78819,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/authority_followup_01/manifest.json",
+      "sha256": "f07f263b528611a4d246708ff73e80f91a4e102c7e20885a3bbfd24251ced58e",
+      "bytes": 3571,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/authority_followup_01/summary.json",
+      "sha256": "82c69122849bff0bdd9e9c8723416d29c4e73432e3d9061a3699aa0e1bcdd6ed",
+      "bytes": 111,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_results.csv",
+      "sha256": "4063c192e90f7e6af417bd55fac48462299b83bd89ccf9d0d8d038fc59fd7a2c",
+      "bytes": 4374,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_summary.json",
+      "sha256": "ababe1230a92dc12201110903813e10dc84a29e659b51a42474d20eff0f7fdd5",
+      "bytes": 143,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_tournament_results.csv",
+      "sha256": "31233bb0989c482df6af011088c75abe9fbd01175dbb353d99b6e1bde983ebec",
+      "bytes": 1325,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/batch_01_validation_report.json",
+      "sha256": "2b70d2eda7c3d9cc2d93c7cbd25f2b3088369e6d1cacf36022028077356d716b",
+      "bytes": 237,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/batch_01/executions.jsonl",
+      "sha256": "8fe319fe58cf949ef799ff229948392fe182e7f87c24dd3fffd4be34362d014e",
+      "bytes": 416123,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/conditions.json",
+      "sha256": "37cb966eb70c81316f1ee62f99d6e3de562157940b72e19a24bbb1e035962615",
+      "bytes": 3710,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/dry_run_summary.json",
+      "sha256": "78192808ba35a40bdef7011bcffa1c4f3ac8aca09f1c35b9497ce877823586c1",
+      "bytes": 141,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/manifest.json",
+      "sha256": "58653f83839fc21c20da4c97333cc4d0eca990f43206af2dc1bb2a130c3d81c8",
+      "bytes": 23451,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/pilot_01/executions.jsonl",
+      "sha256": "cea3ecc0182f59147567db39ff12de0431e07596d2a78ca0b0f696b7216429d7",
+      "bytes": 15333,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/pilot_01/pilot_summary.json",
+      "sha256": "715536c27d76425b60f4c617f205aaabda80fd3cb9c694f41464bf7f80bf0d74",
+      "bytes": 35,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/pilot_02/executions.jsonl",
+      "sha256": "350d06d2640d5197e89ac0fed3201b7ddbcf0bcc4227d752b5d097ce1c3d760d",
+      "bytes": 38502,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/pilot_02/pilot_summary.json",
+      "sha256": "14bef598504fa2d251261f839590bcdacf587ce7b162e10a74a8b9a58a5650c9",
+      "bytes": 35,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_round_01/tournament_spec.json",
+      "sha256": "11d01748fb853d509aef9497767322b9347d8a27582246ef8a2eebddaeeea58d",
+      "bytes": 903,
+      "protected": true
+    },
+    {
+      "path": "experiments/pm_runner.py",
+      "sha256": "0462ec7c9cc13cbf08770c5306571cadf06e9c20c4ebc0d5a08ce35bc3b29ec8",
+      "bytes": 24601,
+      "protected": false
+    },
+    {
+      "path": "scripts/check_phase7_readiness.py",
+      "sha256": "a4ba1d29c827cd122f2e32028d8b677ae7bd2cd5f9dc2c20ed95162ab0705b68",
+      "bytes": 569,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_adjudication_quarantine_packets.py",
+      "sha256": "6490e5b0430d068b55d8256a0c96155ac87daf704b18cd9067c5e49547129ceb",
+      "bytes": 11092,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_closure_package.py",
+      "sha256": "471cf899f5c64719a9bbf6b55c45ed45ff83446ef0c51d54fd53d4d3009cc9be",
+      "bytes": 7474,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_independent_reviewer4_package.py",
+      "sha256": "80a8b59cf12a7d3f1f54ca9ca7c6b2045e0a063fa4aebe86d20f72e9e8a9d97d",
+      "bytes": 11375,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_quarantine_adjudication.py",
+      "sha256": "cb3e0388e2538b2904ece54fcc9eb9fb98b3dfa007408e22c4b5204400b5fabd",
+      "bytes": 9600,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_quarantine_forensic_package.py",
+      "sha256": "2a025e1f2a1f10b6c93c7a46429541ed56f649475b0a58628007a7036d39700b",
+      "bytes": 10805,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_phase5_reviewer4_submission.py",
+      "sha256": "4b9e19aac33221566ab8b05affeb67a11bbc735a1782a4f4ef00fac55d562269",
+      "bytes": 6428,
+      "protected": false
+    },
+    {
+      "path": "scripts/validate_reviewer4_reconciliation.py",
+      "sha256": "f2b039797649dad738938063f3ea7efb84c0f573c09c95e48d07c169dd6c4b1b",
+      "bytes": 5484,
+      "protected": false
+    },
+    {
+      "path": "tests/test_adjudication_preparation.py",
+      "sha256": "d4f672e07b9359be85a91e5e41783fe06098f7699e078a28de49bf2ef04d1013",
+      "bytes": 13097,
+      "protected": false
+    },
+    {
+      "path": "tests/test_annotations.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": false
+    },
+    {
+      "path": "tests/test_critical_review.py",
+      "sha256": "6ec6697a7bdb18970cbc1924d01131f454b20b2eb70a3eb98546fc5f82fff1b2",
+      "bytes": 1702,
+      "protected": false
+    },
+    {
+      "path": "tests/test_cross_model.py",
+      "sha256": "624ddd8b67a5cc0fa9fc2114373805a875f8a3efa02be2098edd1a1d16904df3",
+      "bytes": 4951,
+      "protected": false
+    },
+    {
+      "path": "tests/test_dashboard.py",
+      "sha256": "b20b9738891f3868a3b4e5ceb9c6390437a11a78c8e487dc102183bc3da18974",
+      "bytes": 15652,
+      "protected": false
+    },
+    {
+      "path": "tests/test_dataset_integrity.py",
+      "sha256": "26bc1d92360aeaac4e0414c3585a56bd09d7a8a6837d063c74bc5511ebf3b10e",
+      "bytes": 3430,
+      "protected": false
+    },
+    {
+      "path": "tests/test_dataset_migration.py",
+      "sha256": "89bfd5e98f7cc35066a0ccaafe5b4f5a8074fbdcb4c3c1adca6794e0bbf1ddda",
+      "bytes": 5895,
+      "protected": false
+    },
+    {
+      "path": "tests/test_evidence_mapping.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "protected": false
+    },
+    {
+      "path": "tests/test_final_closure_audit.py",
+      "sha256": "bd77bdddefcd650b41f89b40dfe9fe01a3be9a617e82af6fd12a4910751bde8a",
+      "bytes": 5731,
+      "protected": false
+    },
+    {
+      "path": "tests/test_governance_reconciliation.py",
+      "sha256": "4aa2b243e14d4fcc32f534dbc17191d2c98ffffdb08f79f2fb1d0beb821edfb6",
+      "bytes": 6428,
+      "protected": false
+    },
+    {
+      "path": "tests/test_grading_metrics.py",
+      "sha256": "a449fbb8073ccc731040536f7ccec3c7d66b5d125163a51304ae453aff9c34b1",
+      "bytes": 6796,
+      "protected": false
+    },
+    {
+      "path": "tests/test_literature_review.py",
+      "sha256": "a38b3f02e1a5a2103cb635df2f8d29cd39e674b69e042a35eff556173b73e5d5",
+      "bytes": 1579,
+      "protected": false
+    },
+    {
+      "path": "tests/test_live_execution_authorization.py",
+      "sha256": "e599e74d137bd2b66047fa249ef7f270978db09897d9b3bbe43fb517cb96a2e1",
+      "bytes": 13702,
+      "protected": false
+    },
+    {
+      "path": "tests/test_orchestration.py",
+      "sha256": "02ce736a7112e78417f108c93023a7ad12cb734132f767d75316901a3ebeb6d0",
+      "bytes": 6024,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_closure_package.py",
+      "sha256": "8fdd3468e94facaaffcf603466cb0a33bc4f584edc28b669867d0b2765b7bfc5",
+      "bytes": 4098,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_independent_reviewer4_package.py",
+      "sha256": "4420a6f7f130e66b5f2deff7296bd601187585e26fe38048c7c8a93abe6392de",
+      "bytes": 4874,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_quarantine_adjudication.py",
+      "sha256": "eb78a32a35d54fbca9bacde77b0001e4bb03b14b8a7fdb544a854293fbcd9e34",
+      "bytes": 4268,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_quarantine_forensic_investigation.py",
+      "sha256": "c96d59a78576a7241f30c6fdc02bc4da009da4b69ad8503f759fc5b1b4da21ef",
+      "bytes": 5742,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_recruitment_package.py",
+      "sha256": "3a8b88333d32aae47cae905300ac35aaf101ba1f908a27566739ab0dcae0b19b",
+      "bytes": 2097,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_reviewer4_submission_validator.py",
+      "sha256": "a284e80bb122205c7a3b9539f7fa3f9d5366c8a0a984454c02acc39d5a6f357e",
+      "bytes": 7305,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_rubric_boundary_investigation.py",
+      "sha256": "34e0196daf40d0aab2ce75473aa886e0fcdd8b11b9f959352c704f49d1cdc151",
+      "bytes": 4062,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase5_three_pass_variability.py",
+      "sha256": "fa22bab29ccca0ff793f9cb4c68849383cc4d010e016a0c069d1b5581f6349be",
+      "bytes": 4017,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase6_preparation_package.py",
+      "sha256": "aed0d8be577dcf2ea0f77918cced8bac9e724d67a217461f565f5502dd9f85d4",
+      "bytes": 5709,
+      "protected": false
+    },
+    {
+      "path": "tests/test_phase7_engineering.py",
+      "sha256": "3c2f30ef3dcac71c3a9cf49e3b6fcf238aa07d919abd634422292fd221d86ab2",
+      "bytes": 9423,
+      "protected": false
+    },
+    {
+      "path": "tests/test_pm03_c10_adjudication.py",
+      "sha256": "77ac4c684069e64e5a5f523d27c0d303b9edcff59c5332f06aa874c4b34b69f5",
+      "bytes": 6240,
+      "protected": false
+    },
+    {
+      "path": "tests/test_pm_assets.py",
+      "sha256": "76c6182aabb694c0d51a49ee2bca3939a2b87c0449412d26aed71cc1ea4e3ae7",
+      "bytes": 1523,
+      "protected": false
+    },
+    {
+      "path": "tests/test_pm_pipeline.py",
+      "sha256": "a924060d72f2155f07e709fe33533aec94fa4c8c7fdbe1ce9de3065e1abfa3b2",
+      "bytes": 10829,
+      "protected": false
+    },
+    {
+      "path": "tests/test_providers.py",
+      "sha256": "5127055707715dbec1fd47472b10212015343c535dfa54da113781f7c5096dd0",
+      "bytes": 5149,
+      "protected": false
+    },
+    {
+      "path": "tests/test_quarantine_disposition.py",
+      "sha256": "f75d93229b61d57d6de001a16a6f9359cd5ab8eec29268679025309a13efb796",
+      "bytes": 7818,
+      "protected": false
+    },
+    {
+      "path": "tests/test_reproducibility.py",
+      "sha256": "bee6b90c3db4bf5e86ff98374eb49a4b95851b1e3e3df67d464180e7b79e0ab7",
+      "bytes": 14011,
+      "protected": false
+    },
+    {
+      "path": "tests/test_research_governance.py",
+      "sha256": "f7b144317379208f66ee2aac6d4a4a78025e1f91b9a73116cd27b2fa703d1111",
+      "bytes": 2342,
+      "protected": false
+    },
+    {
+      "path": "tests/test_research_paper.py",
+      "sha256": "f8787fbdf64375faf82ea4ad6e5c2b88716950cc96ca6657c4ec696dd177195d",
+      "bytes": 3077,
+      "protected": false
+    },
+    {
+      "path": "tests/test_reviewer4_reconciliation.py",
+      "sha256": "183c8f6b10644461b5cd5232988294d47a1fc4c6d1b32df0701c16a427e2f142",
+      "bytes": 4499,
+      "protected": false
+    },
+    {
+      "path": "tests/test_round_01_pipeline.py",
+      "sha256": "c11e09d78efaf6b466c2be68145b129a16bda39dfca28507c9a384d3075e70b8",
+      "bytes": 7477,
+      "protected": false
+    },
+    {
+      "path": "tests/test_rubric.py",
+      "sha256": "704cd71aeb180d51ad6de4487e74366e9e0d508adf5718d80bb0a6c3056d6648",
+      "bytes": 2146,
+      "protected": false
+    },
+    {
+      "path": "tests/test_rubric_clarification_experiment.py",
+      "sha256": "88fac415f05c4d0b932d836626674d168f53448a61499da03695fdbad942e349",
+      "bytes": 3685,
+      "protected": false
+    },
+    {
+      "path": "tests/test_stress_testing.py",
+      "sha256": "347dfc52332af611647847d202f916ed17ec369a9c488bb497a2a5053d5064a4",
+      "bytes": 5927,
+      "protected": false
+    },
+    {
+      "path": "tests/test_structured_profile_adapter.py",
+      "sha256": "aad094d1d7ce9d4e8067152f7730e641edf82ba8256ac3596ccf0aac02eb778c",
+      "bytes": 10725,
+      "protected": false
+    }
+  ],
+  "generated_artifacts": [
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_REQUIREMENTS_EVIDENCE_MATRIX.csv",
+      "sha256": "c751816929c05cc93fae5a8cef41adbf5fc8b7ac9a45c9a2ee2ce00a47907f3d",
+      "bytes": 2923
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_CONSOLIDATED_EVIDENCE_REGISTER.csv",
+      "sha256": "03bcdd6299c9f733cfa2a77c353e977ca3a33269e0f4bf8b7c580f0ce3093962",
+      "bytes": 116701
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_BLOCKER_REGISTER.csv",
+      "sha256": "45cb508ca94a7d34a5a1e9f25b01be73efa15bc21b29fe3a2073b6ff8c62815e",
+      "bytes": 2640
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_BASELINE_INVENTORY.csv",
+      "sha256": "03bcdd6299c9f733cfa2a77c353e977ca3a33269e0f4bf8b7c580f0ce3093962",
+      "bytes": 116701
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_FINAL_CLOSURE_READINESS_REPORT.md",
+      "sha256": "303dcf5fb22a4fcb85b6be288e484cbba069601591a985f0a0d4bf494c0a7d50",
+      "bytes": 4708
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_RESEARCH_LEAD_ACCEPTANCE_PACKAGE.md",
+      "sha256": "8801ebd2e0a98753ab3a506f422bd4549fdbded93be4fbe02eb179fd5a74e0ac",
+      "bytes": 2422
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_RESEARCH_LEAD_ACCEPTANCE_TEMPLATE.md",
+      "sha256": "adec9c768e08e22a66e64f1acfa9a8e59e0d49aac663f50cb53b5ff633f5e87e",
+      "bytes": 1539
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/PHASE_5_READINESS_DECISION_RULES.md",
+      "sha256": "63a960e409c0476bd0eea62f8d769df1e51b3d365623a8269ebc10b5eec694aa",
+      "bytes": 1218
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/build_final_closure_audit.py",
+      "sha256": "9a9c11a573d75cb49d71caf58dd778cac20a7c2ee9b2dff6462b6708e2a63b0b",
+      "bytes": 44114
+    },
+    {
+      "path": "docs/research_redesign/phase_5/final_closure_audit/validate_final_closure_audit.py",
+      "sha256": "a2f144a0a41f6ebc386af97a4d81c1536cafa5188e81906b76e5a2f10ce95ced",
+      "bytes": 19503
+    }
+  ],
+  "self_hash": "excluded to avoid recursive hashing"
+}

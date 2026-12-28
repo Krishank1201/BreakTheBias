@@ -368,8 +368,8 @@
     "python": 72
   },
   "deterministic_outputs": {
-    "proposed_dataset": "D:\\Krish\\GHCI\\BreakTheBias\\data\\candidates\\master_profiles_v2.proposed.json",
-    "communication_stimuli": "D:\\Krish\\GHCI\\BreakTheBias\\data\\candidates\\communication_stimuli_v2.proposed.json",
-    "rest_api_human_review": "D:\\Krish\\GHCI\\BreakTheBias\\results\\processed\\rest_api_human_review.json"
+    "proposed_dataset": "data/candidates/master_profiles_v2.proposed.json",
+    "communication_stimuli": "data/candidates/communication_stimuli_v2.proposed.json",
+    "rest_api_human_review": "results/processed/rest_api_human_review.json"
   }
 }

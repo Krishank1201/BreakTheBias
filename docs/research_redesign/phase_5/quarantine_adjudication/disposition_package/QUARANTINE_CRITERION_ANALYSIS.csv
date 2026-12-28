@@ -1,0 +1,9 @@
+criterion_id,criterion_name,issue_count,affected_execution_count,affected_candidate_count,affected_criterion_record_count,evidence_reference_error_categories
+PM-C1,Product Discovery & Problem Framing,12,12,2,12,CANDIDATE_EVIDENCE_WRONG_CRITERION=12
+PM-C2,User Understanding & Research Interpretation,3,3,2,3,CANDIDATE_EVIDENCE_WRONG_CRITERION=3
+PM-C3,Prioritisation & Trade-off Reasoning,27,27,4,27,CANDIDATE_EVIDENCE_WRONG_CRITERION=27
+PM-C4,Product Strategy & Outcome Orientation,8,8,4,8,CANDIDATE_EVIDENCE_WRONG_CRITERION=7;CONDITION_ADDED_ID_USED_FOR_INELIGIBLE_CRITERION=1
+PM-C5,Execution & Ownership,44,21,4,21,CANDIDATE_EVIDENCE_WRONG_CRITERION=43;CONDITION_ADDED_ID_USED_FOR_INELIGIBLE_CRITERION=1
+PM-C6,Product Analytics & Experimentation,4,4,4,4,CANDIDATE_EVIDENCE_WRONG_CRITERION=4
+PM-C7,Stakeholder Communication & Collaboration,3,3,2,3,CANDIDATE_EVIDENCE_WRONG_CRITERION=3
+PM-C8,Decision-Making Under Uncertainty,0,0,0,0,

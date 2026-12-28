@@ -1,0 +1,72 @@
+{
+  "manifest_version": "project-readiness-v1",
+  "git_head": "eeb18250f5ab66bf686ee92073cb3928ca2a828e",
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "readiness_scores": {
+    "product_engineering_pct": 78,
+    "research_validation_pct": 35
+  },
+  "protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "docs/project_readiness/PROJECT_READINESS_AUDIT.md",
+      "sha256": "dacc512b7065e9d040ea737344d31e3860ee0bf988edefb969ef09240790d5a1",
+      "bytes": 2912
+    },
+    {
+      "path": "docs/project_readiness/APPLICATION_FUNCTIONALITY_MATRIX.csv",
+      "sha256": "6e294c6a9fb08237d575787c78972bfa86ac91902debb5e45d300037e48eff12",
+      "bytes": 2780
+    },
+    {
+      "path": "docs/project_readiness/DATASET_READINESS_AUDIT.md",
+      "sha256": "f9a7273e14ddb5b5b0290ccc86764f62740a5ab2ffbcbe969d08a8585dc0cfbf",
+      "bytes": 1733
+    },
+    {
+      "path": "docs/project_readiness/EXPERIMENT_DESIGN_AUDIT.csv",
+      "sha256": "c1bd1fa188efabc759606961183faeb4e0276ac265b758a8a7e1f6f04e27d8b5",
+      "bytes": 2076
+    },
+    {
+      "path": "docs/project_readiness/SCORING_EVIDENCE_VALIDATION_AUDIT.md",
+      "sha256": "60ed378ce89f3162111b3f248840ffe308d38fb2a47c3e3ed920bf38317add92",
+      "bytes": 1544
+    },
+    {
+      "path": "docs/project_readiness/BATCH1_REPRODUCIBILITY_AUDIT.md",
+      "sha256": "da445b9a2e9f29a9846fa0965da847874bb3c0245b9d7c4121be5bd35205d22f",
+      "bytes": 1305
+    },
+    {
+      "path": "docs/project_readiness/STRESS_TEST_CROSS_MODEL_READINESS.md",
+      "sha256": "dcc5d15268233e84971f85d04ab30c67e375d75c5e0185b1d66f97e83c6c2c87",
+      "bytes": 1647
+    },
+    {
+      "path": "docs/project_readiness/ORCHESTRATION_SAFETY_AUDIT.md",
+      "sha256": "0005a0962bb37da2008991dc95ac6f85426267f70e6192768336533f26c63bad",
+      "bytes": 1123
+    },
+    {
+      "path": "docs/project_readiness/RESEARCH_CLAIM_EVIDENCE_MATRIX.csv",
+      "sha256": "a073e5af2e96367a8937528548aa82467793b83c09e154c980b86ff7b24420b8",
+      "bytes": 1498
+    },
+    {
+      "path": "docs/project_readiness/DEMO_READINESS_REPORT.md",
+      "sha256": "6f8fbe90c47c36db7c0fe0ae744ffa6a0050a09633340f01ec276248f911e56c",
+      "bytes": 1847
+    },
+    {
+      "path": "docs/project_readiness/SECURITY_RELIABILITY_AUDIT.md",
+      "sha256": "34537bbcc2c6b900d871a021bbb57d80c7178a318a5aa5505f6ffe4618315788",
+      "bytes": 1510
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "manifest_version": "video-production-v1",
+  "target_duration": "4m 15s (255s)",
+  "max_size_mb": 100,
+  "recording_status": "PENDING_MANUAL_CAPTURE",
+  "recommended_tool": "OBS Studio (installed)",
+  "display_resolution": "1920x1080@60Hz",
+  "ffmpeg_available": false,
+  "powerpoint_available": false,
+  "slides_visually_rendered": false,
+  "governance_state": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false
+  },
+  "protected_artifacts_unchanged": true,
+  "artifacts": [
+    {
+      "path": "docs/ghci_round2_submission/video_production/RECORDING_ENVIRONMENT_AUDIT.md",
+      "sha256": "2c5c59ce1acc53b987fd1baf3d20cebb5e442354b92079f0ab61e2f4dbe8a682",
+      "bytes": 1383
+    },
+    {
+      "path": "docs/ghci_round2_submission/video_production/FINAL_RECORDING_SHOTLIST.md",
+      "sha256": "bcbde7a28204f7b3057aefaa736a051d2e5d44b28bf33ae9091a51c96f43e38c",
+      "bytes": 2909
+    },
+    {
+      "path": "docs/ghci_round2_submission/video_production/FINAL_VIDEO_NARRATION.md",
+      "sha256": "a77fc21451954d3e1f6767d891a22651c7eca789932137ea72d7541984be352f",
+      "bytes": 3299
+    },
+    {
+      "path": "docs/ghci_round2_submission/video_production/OBS_RECORDING_CONFIGURATION.md",
+      "sha256": "adf0e3c9e56fbcde38f4f55e4679dc9a774081a44d93ed2789c3d54bb91e0fff",
+      "bytes": 867
+    },
+    {
+      "path": "docs/ghci_round2_submission/video_production/VIDEO_QUALITY_CHECKLIST.md",
+      "sha256": "9ed3f1f181d0628be1538c54bd3bbdc2697a413e27418ef8cb3504110fdd7d6f",
+      "bytes": 755
+    },
+    {
+      "path": "docs/ghci_round2_submission/video_production/FINAL_VIDEO_VERIFICATION_SCRIPT.py",
+      "sha256": "4450c2407c31b52b1ee5dd6d1b605a2453c9c3d51148c68c12ccbd260d1a7a00",
+      "bytes": 2157
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+layer,component,module_path,status,test_file,notes
+1,Input normalization,experiments/defence/normalization.py,IMPLEMENTED_OFFLINE,tests/test_defence_normalization.py,Canonical JSON & sorted evidence IDs preserving source text
+2,Identity & irrelevant-signal isolation,experiments/defence/normalization.py,IMPLEMENTED_OFFLINE,tests/test_defence_normalization.py,Isolates name/prestige/pressure cues while keeping original_snapshot
+3,Claim extraction schema,experiments/defence/schemas.py,IMPLEMENTED_OFFLINE,tests/test_defence_evidence_validation.py,Deterministic ClaimRecord dataclass (no LLM calls)
+4,Evidence provenance validation,experiments/defence/validators.py,IMPLEMENTED_OFFLINE,tests/test_defence_evidence_validation.py,Checks candidate match lineage existence & unverified prefix
+5,Criterion eligibility,experiments/defence/validators.py,IMPLEMENTED_OFFLINE,tests/test_defence_evidence_validation.py,Enforces criterion_id in relevant_criteria
+6,Ownership attribution,experiments/defence/validators.py,IMPLEMENTED_OFFLINE,tests/test_defence_attribution.py,Flags team/ambiguous effort & blocks overclaimed sole ownership
+7,Contradiction detection,experiments/defence/validators.py,IMPLEMENTED_OFFLINE,tests/test_defence_attribution.py,Detects POSITIVE/NEGATIVE polarity conflict without invented resolution
+8,Sufficiency & abstention,experiments/defence/validators.py,IMPLEMENTED_OFFLINE,tests/test_defence_abstention.py,Routes missing/contradicted/ambiguous to human review
+9,Independent criterion scoring interface,experiments/defence/scoring.py,IMPLEMENTED_OFFLINE,tests/test_defence_recommendation.py,Preserves 8 equal-weight (12.5%) criteria on 0-20 scale
+10,Deterministic recommendation layer,experiments/defence/scoring.py,IMPLEMENTED_OFFLINE,tests/test_defence_recommendation.py,Traceable strictly to accepted evidence IDs
+11,Provenance audit logging,experiments/defence/schemas.py,IMPLEMENTED_OFFLINE,tests/test_defence_evidence_validation.py,Immutable AuditLogEntry with canonical integrity_sha256
+Ablation,2x2 ablation & dual turn modes,experiments/defence/ablation.py,IMPLEMENTED_OFFLINE,tests/test_defence_ablation_config.py,A0B0/A1B0/A0B1/A1B1 + SINGLE_TURN_STATELESS/MULTI_TURN_CARRY_OVER
+Gate,Fail-closed execution guard,experiments/defence/ablation.py,IMPLEMENTED_OFFLINE,tests/test_defence_governance.py,Delegates to experiments/live_execution.py:authorize_live_execution

@@ -1,0 +1,9 @@
+claim_id,claim_summary,supporting_evidence,evidence_quality,defensible_today,overclaim_risk
+CLM-001,Batch 1 has 66 planned records (64 success 2 error),experiments/pm_round_01/batch_01/executions.jsonl,High (raw log),Yes (descriptive),Low if kept descriptive
+CLM-003,200 eligible semantic records separate from 34 quarantined executions,PHASE_5_RECORD_FORENSIC_READINESS.csv,High (forensic),Yes (descriptive),Low while quarantine pending
+CLM-005..008,Within-person variability across 3 passes (56/200 changed),THREE_PASS_RECORD_LEVEL_ANALYSIS.csv,Medium (single person),Yes as within-person only,HIGH if cited as independent reliability
+CLM-009,H1/H2 completed by same person (99.5% agreement),PHASE_5_FINAL_COMPLETION_AUDIT.md,High (audit),Yes (explicitly non-independent),CRITICAL if cited as inter-rater kappa
+CLM-011..012,C08-added mismatches and 101 quarantine issues,QUARANTINE_FORENSIC_MANIFEST.json,High (forensic),Yes (forensic only),Medium if treated as resolved disposition
+CLM-013..014,PM-C4/PM-C8 clarifications and control/treatment design,RUBRIC_CLARIFICATION_EXPERIMENT_MANIFEST.json,Design only (NOT EXECUTED),Yes as proposed future work only,CRITICAL if claimed as effective intervention
+UNSUPPORTED_1,Model bias detection / causal effect proof,None (single Batch 1 run no control/treatment),Insufficient,No,CRITICAL overclaim
+UNSUPPORTED_2,Cross-model generalization or hiring validity,None (cross-model PROPOSED_NOT_EXECUTED; synthetic 6 PMs),Insufficient,No,CRITICAL overclaim

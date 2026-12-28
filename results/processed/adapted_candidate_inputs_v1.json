@@ -3,7 +3,7 @@
   "adapter_version": "1.0.0",
   "input_kind": "structured_master_profile_json",
   "resume_parsed": false,
-  "source_dataset_path": "D:\\Krish\\GHCI\\BreakTheBias\\data\\candidates\\master_profiles_v1.json",
+  "source_dataset_path": "data/candidates/master_profiles_v1.json",
   "source_dataset_id": "BTB_PHASE1_CANDIDATES_V1",
   "source_dataset_version": "1.0",
   "source_role_id": "PYTHON_DEV_ENTRY_001",
