@@ -24,3 +24,8 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["dashboard*", "evaluation*", "experiments*", "providers*"]
+namespaces = true

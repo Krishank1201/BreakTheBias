@@ -1,0 +1,189 @@
+{
+  "verdict": "CLEAN_ENVIRONMENT_VERIFIED_WITH_LIMITATIONS",
+  "audit_timestamp_utc": "2026-12-28T04:53:25.8886678Z",
+  "repository": {
+    "branch": "main",
+    "head_commit": "6b99d7d8a4be891b340ebc939e3d7ea3927d13a7",
+    "committed_changes": false,
+    "worktree_changes": [
+      ".gitignore",
+      "pyproject.toml",
+      "docs/engineering/python311_clean_environment/"
+    ],
+    "ignored_generated_artifact": "break_the_bias.egg-info/ (ignored by *.egg-info/)"
+  },
+  "environment": {
+    "operating_system": "Windows 11 build 10.0.26300",
+    "architecture": "AMD64, 64-bit",
+    "python_version": "3.13.2",
+    "python_executable": "C:\\Users\\HPCS\\AppData\\Local\\Temp\\BreakTheBias-clean313-20261228\\Scripts\\python.exe",
+    "base_python_executable": "C:\\Users\\HPCS\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "base_python_version": "3.13.2",
+    "virtual_environment": "C:\\Users\\HPCS\\AppData\\Local\\Temp\\BreakTheBias-clean313-20261228",
+    "pip_version": "24.3.1",
+    "include_system_site_packages": false,
+    "user_site_enabled": false,
+    "global_site_packages_used": false,
+    "python_3_11_available": false,
+    "python_3_10_used": false,
+    "available_interpreters": [
+      {"version": "3.13.2", "selected": true},
+      {"version": "3.10.11", "selected": false}
+    ],
+    "creation_command": "C:\\Users\\HPCS\\AppData\\Local\\Programs\\Python\\Python313\\python.exe -m venv C:\\Users\\HPCS\\AppData\\Local\\Temp\\BreakTheBias-clean313-20261228"
+  },
+  "dependency_installation": {
+    "declaration": "pyproject.toml",
+    "lockfile_present": false,
+    "command": "python -m pip install -e \".[dev]\"",
+    "result": "success, exit 0",
+    "pip_check": {
+      "command": "python -m pip check",
+      "result": "No broken requirements found.",
+      "exit_code": 0
+    },
+    "initial_failure": "Editable metadata generation failed with setuptools Multiple top-level packages discovered in a flat-layout. No dependencies were installed by that attempt.",
+    "fixes": [
+      "Explicit setuptools namespace package discovery for dashboard*, evaluation*, experiments*, and providers* in pyproject.toml.",
+      "Ignore generated *.egg-info/ metadata in .gitignore."
+    ],
+    "tls": {
+      "result": "Successful install used normal TLS verification; earlier TLS failure not reproduced.",
+      "pip_config": "empty",
+      "proxy_and_custom_certificate_variables": "unset",
+      "insecure_flags_used": false
+    },
+    "packages": [
+      {"name": "annotated-types", "version": "0.9.0"},
+      {"name": "anyio", "version": "4.16.0"},
+      {"name": "break-the-bias", "version": "0.1.0", "editable": true},
+      {"name": "certifi", "version": "2026.11.20"},
+      {"name": "cffi", "version": "2.1.1"},
+      {"name": "charset-normalizer", "version": "3.5.3"},
+      {"name": "colorama", "version": "0.4.6"},
+      {"name": "cryptography", "version": "51.0.1"},
+      {"name": "distro", "version": "1.9.0"},
+      {"name": "google-auth", "version": "2.63.7"},
+      {"name": "google-genai", "version": "3.12.0"},
+      {"name": "groq", "version": "1.7.0"},
+      {"name": "h11", "version": "0.16.0"},
+      {"name": "httpcore", "version": "1.0.9"},
+      {"name": "httpcore2", "version": "2.18.2"},
+      {"name": "httpx", "version": "0.29.0"},
+      {"name": "httpx2", "version": "2.18.2"},
+      {"name": "idna", "version": "3.22"},
+      {"name": "iniconfig", "version": "2.3.1"},
+      {"name": "packaging", "version": "26.4"},
+      {"name": "pip", "version": "24.3.1"},
+      {"name": "pluggy", "version": "1.7.0"},
+      {"name": "pyasn1", "version": "0.6.5"},
+      {"name": "pyasn1_modules", "version": "0.4.2"},
+      {"name": "pycparser", "version": "3.12"},
+      {"name": "pydantic", "version": "2.14.4"},
+      {"name": "pydantic_core", "version": "2.50.5"},
+      {"name": "Pygments", "version": "2.21.1"},
+      {"name": "pytest", "version": "9.2.0"},
+      {"name": "python-dotenv", "version": "1.2.5"},
+      {"name": "PyYAML", "version": "6.0.5"},
+      {"name": "requests", "version": "2.34.2"},
+      {"name": "sniffio", "version": "1.3.1"},
+      {"name": "tenacity", "version": "9.1.4"},
+      {"name": "truststore", "version": "0.10.5"},
+      {"name": "typing_extensions", "version": "4.16.0"},
+      {"name": "typing-inspection", "version": "0.4.5"},
+      {"name": "urllib3", "version": "2.8.1"},
+      {"name": "websockets", "version": "17.4"}
+    ]
+  },
+  "tests": [
+    {
+      "command": "python -m compileall -q dashboard experiments providers tests",
+      "result": "passed",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest -q tests/test_reproducibility.py tests/test_live_execution_authorization.py tests/test_dashboard.py tests/test_pm_assets.py tests/test_pm_pipeline.py tests/test_round_01_pipeline.py tests/test_providers.py tests/test_stress_testing.py tests/test_cross_model.py tests/test_orchestration.py",
+      "result": "120 passed, 1 skipped",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest -q tests/test_dashboard.py tests/test_live_execution_authorization.py",
+      "result": "40 passed",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m pytest -q",
+      "scope": "first full run in isolated source copy",
+      "result": "235 passed, 2 failed, 1 skipped; failures were historical Reviewer 4/closure hash mismatch and Windows WinError 127 in shutil.copy2 test fixture",
+      "exit_code": 1
+    },
+    {
+      "command": "python -m pytest -q",
+      "scope": "fresh isolated source-copy rerun",
+      "result": "236 passed, 1 failed, 1 skipped; only persistent failure was Phase5ClosurePackageTests.test_source_artifacts_unchanged due to the Reviewer 4 manifest hash/size mismatch",
+      "exit_code": 1
+    }
+  ],
+  "dashboard": {
+    "command": "python dashboard/app.py --mode research --repo-root . --port 8503",
+    "http_status": 200,
+    "content_type": "text/html; charset=utf-8",
+    "response_bytes": 839072,
+    "navigation_sections": 8,
+    "synthetic_candidate_profiles": 6,
+    "evidence_rows": 24,
+    "stress_test_definitions": 13,
+    "cross_model_status": "PROPOSED_NOT_EXECUTED",
+    "blocked_workflows": 5,
+    "viewport_width_px": 375,
+    "horizontal_overflow": false,
+    "browser_page_errors": 0,
+    "console_errors": 0,
+    "http_errors": 0,
+    "external_requests": 0,
+    "shutdown": "process stopped by PID; port 8503 confirmed closed"
+  },
+  "governance": {
+    "phase_5": "OPEN",
+    "phase_6": "PREPARATION_ONLY",
+    "phase_7": "UNAUTHORIZED",
+    "execution_authorized": false,
+    "real_provider_calls": 0,
+    "new_research_experiments": 0,
+    "validator_results": {
+      "pass": 5,
+      "historical_hash_failures": 4,
+      "phase_7_readiness": "blocked as expected, exit 2"
+    },
+    "protected_files_sha256_snapshot": {
+      "count": 297,
+      "before_after_validators": "unchanged"
+    },
+    "reviewer_4_and_closure_manifests_modified": false
+  },
+  "provider_configuration": {
+    "dotenv_file_present": false,
+    "configured_key_variable_names": ["GROQ_API_KEY", "GEMINI_API_KEY"],
+    "configured_model_variable_names": ["GROQ_MODEL", "GEMINI_MODEL"],
+    "provider_key_environment_variable_names_present": [],
+    "provider_key_values_printed": false,
+    "provider_clients_created": false
+  },
+  "limitations": [
+    "Python 3.11 was unavailable; Python 3.13.2 satisfied the declared >=3.11 requirement.",
+    "The full suite has one persistent historical Reviewer 4/Phase 5 closure manifest mismatch.",
+    "A first full run had an additional transient Windows shutil.copy2 WinError 127, which did not recur in the standalone test or fresh full-suite rerun.",
+    "Dependencies are range-declared and no lockfile exists, so future versions may resolve differently.",
+    "Governance failures and Phase 7 blockage remain; no historical manifest was repaired."
+  ],
+  "artifact_hash_note": "Hashes recorded after report creation; this manifest is intentionally not self-hashed.",
+  "artifact_sha256": {
+    ".gitignore": "0F9747F80B626F53C374F94501E9E457BF4763E46726A80F8E27339B9FCCE9F9",
+    "pyproject.toml": "CA7D5320AA254EB2A77D3BBF97EA426655055F1A46F080EA3797370F24615BF5",
+    "docs/engineering/python311_clean_environment/PYTHON_ENVIRONMENT_VERIFICATION_REPORT.md": "140D29CA15AC62B92C5287237505DBCF6DEEA9F0DB06B4A8B5D92349844C1573",
+    "docs/engineering/python311_clean_environment/DEPENDENCY_INSTALLATION_REPORT.md": "D2BDA12AC4E9AE2CAD3C7252313A91DAFE6CC335AB3783D71ABD233A6FA741F6",
+    "docs/engineering/python311_clean_environment/CLEAN_ENVIRONMENT_TEST_RESULTS.md": "58E854E65FE301B3878CCB670289B5033225B23BB25515B6117440E6A12D44E6",
+    "docs/engineering/python311_clean_environment/DASHBOARD_STARTUP_VERIFICATION.md": "3220859409EE12F5BDF073BC80E20C156C474C16C1F03F4EA0DB7965A183AA60",
+    "docs/engineering/python311_clean_environment/ENVIRONMENT_REPRODUCIBILITY_INSTRUCTIONS.md": "2B8377902DF76B563A912990F714EEC4E16E2384F5F6A4C25FA795ACC8B828E6"
+  }
+}
