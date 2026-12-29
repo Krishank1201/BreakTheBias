@@ -5,7 +5,8 @@ from __future__ import annotations
 import csv
 import hashlib
 import json
-from pathlib import Path
+import re
+from pathlib import Path, PurePosixPath, PureWindowsPath
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,6 +15,27 @@ PROFILES = ROOT / "data/candidates/pm_master_profiles_v1.json"
 RUBRIC = ROOT / "configs/pm_rubric_v1.json"
 CONDITIONS = ROOT / "experiments/pm_round_01/conditions.json"
 READINESS = ROOT / "docs/research_redesign/phase_5/PHASE_5_RECORD_FORENSIC_READINESS.csv"
+EXPECTED_DELIVERABLES = frozenset({
+    "PHASE_6_READINESS_AND_GAP_REPORT.md",
+    "PHASE_6_SOURCE_EVIDENCE_REFERENCE_INDEX.csv",
+    "PHASE_6_REVIEWER_ONBOARDING_CHECKLIST.csv",
+    "PHASE_6_REVIEWER_1_HANDOFF_INSTRUCTIONS.md",
+    "PHASE_6_REVIEWER_2_HANDOFF_INSTRUCTIONS.md",
+    "PHASE_6_ADJUDICATION_WORKFLOW.md",
+    "PHASE_6_STATISTICAL_ANALYSIS_PLAN.md",
+    "PHASE_6_APPROVAL_GATE.csv",
+    "PHASE_6_REVIEWER_1_BLIND_TEMPLATE.csv",
+    "PHASE_6_REVIEWER_2_BLIND_TEMPLATE.csv",
+    "PHASE_6_ADJUDICATION_TEMPLATE.csv",
+    "PHASE_6_PREPARATION_MANIFEST.json",
+})
+EXPECTED_COUNTS = {
+    "candidates": 6,
+    "criteria": 8,
+    "source_evidence_cells": 48,
+    "reviewer_template_cells": 48,
+    "adjudication_template_cells": 48,
+}
 
 
 def read_csv(path: Path) -> list[dict[str, str]]:
@@ -25,21 +47,179 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def is_sha256(value: object) -> bool:
+    return isinstance(value, str) and re.fullmatch(r"[0-9a-fA-F]{64}", value) is not None
+
+
+def is_safe_relative_path(value: object) -> bool:
+    if not isinstance(value, str) or not value:
+        return False
+    posix_path = PurePosixPath(value)
+    windows_path = PureWindowsPath(value)
+    return not (
+        posix_path.is_absolute()
+        or windows_path.is_absolute()
+        or bool(windows_path.root)
+        or bool(windows_path.drive)
+        or ".." in posix_path.parts
+        or ".." in windows_path.parts
+    )
+
+
+def validate_manifest(package_dir: Path, errors: list[str]) -> None:
+    manifest_path = package_dir / "PHASE_6_PREPARATION_MANIFEST.json"
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        errors.append(f"Manifest JSON could not be read: {exc}")
+        return
+
+    if not isinstance(manifest, dict):
+        errors.append("Manifest must be a JSON object")
+        return
+
+    required_fields = {
+        "manifest_type",
+        "status",
+        "phase6_status",
+        "execution_authorized",
+        "counts",
+        "source_artifacts",
+        "deliverables",
+        "manifest_self_hash",
+    }
+    missing_fields = required_fields - manifest.keys()
+    if missing_fields:
+        errors.append(f"Manifest is missing required fields: {sorted(missing_fields)}")
+
+    if manifest.get("manifest_type") != "PHASE_6_PREPARATION_PACKAGE":
+        errors.append("Manifest type mismatch")
+    if manifest.get("status") != "PREPARATION_ONLY":
+        errors.append("Manifest status must remain PREPARATION_ONLY")
+    if manifest.get("phase6_status") != "PREPARATION_ONLY":
+        errors.append("Manifest phase6_status must remain PREPARATION_ONLY")
+    if manifest.get("execution_authorized") is not False:
+        errors.append("Manifest execution authorization must remain false")
+    if manifest.get("manifest_self_hash") != "excluded to avoid recursive hashing":
+        errors.append("Manifest self-hash policy is missing or invalid")
+
+    counts = manifest.get("counts")
+    if not isinstance(counts, dict):
+        errors.append("Manifest counts must be an object")
+    else:
+        if any(type(counts.get(key)) is not int for key in EXPECTED_COUNTS):
+            errors.append("Manifest counts contain missing or invalid integer values")
+        if counts != EXPECTED_COUNTS:
+            errors.append("Manifest population counts mismatch")
+
+    source_artifacts = manifest.get("source_artifacts")
+    if not isinstance(source_artifacts, list):
+        errors.append("Manifest source_artifacts must be an array")
+    else:
+        for position, item in enumerate(source_artifacts):
+            if not isinstance(item, dict):
+                errors.append(f"Manifest source_artifacts[{position}] must be an object")
+                continue
+            if not is_safe_relative_path(item.get("path")):
+                errors.append(f"Manifest source_artifacts[{position}] has an unsafe path")
+            if not is_sha256(item.get("sha256")):
+                errors.append(f"Manifest source_artifacts[{position}] has an invalid SHA-256")
+            if type(item.get("bytes")) is not int or item["bytes"] < 0:
+                errors.append(f"Manifest source_artifacts[{position}] has an invalid byte size")
+
+    deliverables = manifest.get("deliverables")
+    if not isinstance(deliverables, list):
+        errors.append("Manifest deliverables must be an array")
+        return
+
+    seen_keys: set[str] = set()
+    listed_paths: set[str] = set()
+    parsed_items: list[tuple[str, dict[str, object]]] = []
+    for position, item in enumerate(deliverables):
+        if not isinstance(item, dict):
+            errors.append(f"Manifest deliverables[{position}] must be an object")
+            continue
+
+        missing_item_fields = {"path", "sha256", "bytes"} - item.keys()
+        if missing_item_fields:
+            errors.append(
+                f"Manifest deliverables[{position}] is missing fields: {sorted(missing_item_fields)}"
+            )
+        raw_path = item.get("path")
+        if not isinstance(raw_path, str):
+            errors.append(f"Manifest deliverables[{position}] path must be a string")
+            continue
+        listed_paths.add(raw_path)
+        if not is_safe_relative_path(raw_path):
+            errors.append(f"Manifest deliverables[{position}] has an absolute or traversing path: {raw_path!r}")
+            continue
+
+        path_key = raw_path.replace("\\", "/").casefold()
+        if path_key in seen_keys:
+            errors.append(f"Duplicate manifest deliverable path: {raw_path}")
+        seen_keys.add(path_key)
+        parsed_items.append((raw_path, item))
+
+        item_hash = item.get("sha256")
+        if raw_path == "PHASE_6_PREPARATION_MANIFEST.json":
+            if item_hash != "excluded" and not is_sha256(item_hash):
+                errors.append("Manifest self SHA-256 must be excluded or a valid SHA-256")
+        elif not is_sha256(item_hash):
+            errors.append(f"Manifest deliverable has an invalid SHA-256: {raw_path}")
+        if type(item.get("bytes")) is not int or item["bytes"] < 0:
+            errors.append(f"Manifest deliverable has an invalid byte size: {raw_path}")
+
+        candidate = package_dir / raw_path
+        if any(part.is_symlink() for part in (candidate, *candidate.parents)):
+            errors.append(f"Manifest deliverable path uses a symbolic link: {raw_path}")
+        try:
+            candidate.resolve(strict=False).relative_to(package_dir.resolve())
+        except (OSError, ValueError):
+            errors.append(f"Manifest deliverable path escapes the package: {raw_path}")
+
+    missing_paths = EXPECTED_DELIVERABLES - listed_paths
+    unexpected_paths = listed_paths - EXPECTED_DELIVERABLES
+    if missing_paths:
+        errors.append(f"Manifest is missing deliverables: {sorted(missing_paths)}")
+    if unexpected_paths:
+        errors.append(f"Manifest has unexpected deliverables: {sorted(unexpected_paths)}")
+
+    for relative_path, item in parsed_items:
+        if relative_path not in EXPECTED_DELIVERABLES:
+            continue
+        path = package_dir / relative_path
+        if path.is_symlink():
+            errors.append(f"Deliverable must not be a symbolic link: {relative_path}")
+            continue
+        if not path.is_file():
+            errors.append(f"Manifest deliverable file is missing: {relative_path}")
+            continue
+        recorded_size = item.get("bytes")
+        if type(recorded_size) is not int or recorded_size < 0:
+            continue
+        try:
+            actual_size = path.stat().st_size
+            actual_hash = sha256(path)
+        except OSError as exc:
+            errors.append(f"Manifest deliverable could not be read: {relative_path}: {exc}")
+            continue
+        if recorded_size != actual_size:
+            errors.append(f"Deliverable byte-size mismatch: {relative_path}")
+        expected_hash = item.get("sha256")
+        if expected_hash != "excluded" and is_sha256(expected_hash) and actual_hash != expected_hash:
+            errors.append(f"Deliverable SHA-256 mismatch: {relative_path}")
+
+
 def main() -> int:
     errors: list[str] = []
-    required = [
-        "PHASE_6_READINESS_AND_GAP_REPORT.md",
-        "PHASE_6_SOURCE_EVIDENCE_REFERENCE_INDEX.csv",
-        "PHASE_6_REVIEWER_ONBOARDING_CHECKLIST.csv",
-        "PHASE_6_REVIEWER_1_HANDOFF_INSTRUCTIONS.md",
-        "PHASE_6_REVIEWER_2_HANDOFF_INSTRUCTIONS.md",
-        "PHASE_6_ADJUDICATION_WORKFLOW.md",
-        "PHASE_6_STATISTICAL_ANALYSIS_PLAN.md",
-        "PHASE_6_APPROVAL_GATE.csv",
-        "PHASE_6_PREPARATION_MANIFEST.json",
-    ]
-    for name in required:
-        if not (OUT / name).is_file():
+    if any(part.is_symlink() for part in (OUT, *OUT.parents)):
+        print(json.dumps({"status": "FAIL", "errors": ["Phase 6 package path must not traverse symbolic links"]}, indent=2))
+        return 1
+    for name in EXPECTED_DELIVERABLES:
+        path = OUT / name
+        if path.is_symlink():
+            errors.append(f"package deliverable must not be a symbolic link: {name}")
+        elif not path.is_file():
             errors.append(f"missing required deliverable: {name}")
     if errors:
         print(json.dumps({"status": "FAIL", "errors": errors}, indent=2))
@@ -179,27 +359,7 @@ def main() -> int:
         if term in all_index_text:
             errors.append(f"Forbidden Phase 6 leakage term in source index: {term}")
 
-    manifest_path = OUT / "PHASE_6_PREPARATION_MANIFEST.json"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("phase6_status") != "PREPARATION_ONLY":
-        errors.append("Manifest must remain PREPARATION_ONLY")
-    if manifest.get("execution_authorized") is not False:
-        errors.append("Manifest execution authorization must remain false")
-    if manifest["counts"] != {
-        "candidates": 6,
-        "criteria": 8,
-        "source_evidence_cells": 48,
-        "reviewer_template_cells": 48,
-        "adjudication_template_cells": 48,
-    }:
-        errors.append("Manifest population counts mismatch")
-
-    for item in manifest["deliverables"]:
-        path = OUT / item["path"]
-        if not path.is_file():
-            errors.append(f"Missing manifest deliverable: {item['path']}")
-        elif item["sha256"] != "excluded" and (sha256(path) != item["sha256"] or path.stat().st_size != item["bytes"]):
-            errors.append(f"Deliverable hash/size mismatch: {item['path']}")
+    validate_manifest(OUT, errors)
 
     result = {
         "status": "FAIL" if errors else "PASS_PREPARATION_ONLY",

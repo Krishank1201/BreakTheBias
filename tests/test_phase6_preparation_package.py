@@ -1,9 +1,11 @@
 import csv
 import hashlib
+import io
 import json
 import sys
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from unittest.mock import patch
 from pathlib import Path
 
@@ -21,12 +23,48 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 class Phase6PreparationPackageTests(unittest.TestCase):
     @staticmethod
-    def package_snapshot(package: Path) -> dict[Path, bytes]:
+    def package_snapshot(package: Path) -> dict[Path, tuple[str, bytes | str | None]]:
         return {
-            path.relative_to(package): path.read_bytes()
+            path.relative_to(package): (
+                ("symlink", str(path.readlink()))
+                if path.is_symlink()
+                else ("file", path.read_bytes())
+                if path.is_file()
+                else ("directory", None)
+            )
             for path in package.rglob("*")
-            if path.is_file()
         }
+
+    @staticmethod
+    def read_manifest(package: Path) -> dict:
+        return json.loads((package / "PHASE_6_PREPARATION_MANIFEST.json").read_text(encoding="utf-8"))
+
+    @staticmethod
+    def write_manifest(package: Path, manifest: object) -> None:
+        path = package / "PHASE_6_PREPARATION_MANIFEST.json"
+        path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+    def assert_validation_fails_unchanged(self, package: Path, expected_error: str | None = None) -> list[str]:
+        before = self.package_snapshot(package)
+        output = io.StringIO()
+        with patch.object(validator, "OUT", package), redirect_stdout(output):
+            self.assertEqual(validator.main(), 1)
+        result = json.loads(output.getvalue())
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(self.package_snapshot(package), before)
+        if expected_error is not None:
+            self.assertTrue(
+                any(expected_error in error for error in result["errors"]),
+                result["errors"],
+            )
+        return result["errors"]
+
+    @staticmethod
+    def build_temp_package(temporary_dir: str) -> Path:
+        package = Path(temporary_dir) / "package"
+        package.mkdir()
+        builder.run(package)
+        return package
 
     def test_exact_6_by_8_population(self):
         index = read_rows(validator.OUT / "PHASE_6_SOURCE_EVIDENCE_REFERENCE_INDEX.csv")
@@ -126,6 +164,107 @@ class Phase6PreparationPackageTests(unittest.TestCase):
             }
             self.assertEqual(after, before)
             self.assertEqual(manifest_path.read_bytes(), manifest_before)
+
+    def test_manifest_inventory_matches_exact_expected_set(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            manifest = self.read_manifest(package)
+            self.assertEqual(
+                {item["path"] for item in manifest["deliverables"]},
+                validator.EXPECTED_DELIVERABLES,
+            )
+
+    def test_missing_manifest_deliverable_fails_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            manifest = self.read_manifest(package)
+            manifest["deliverables"].pop()
+            self.write_manifest(package, manifest)
+            self.assert_validation_fails_unchanged(package, "missing deliverables")
+
+    def test_unexpected_manifest_deliverable_fails_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            manifest = self.read_manifest(package)
+            manifest["deliverables"].append({"path": "EXTRA.txt", "sha256": "0" * 64, "bytes": 0})
+            self.write_manifest(package, manifest)
+            self.assert_validation_fails_unchanged(package, "unexpected deliverables")
+
+    def test_duplicate_manifest_paths_fail_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            manifest = self.read_manifest(package)
+            manifest["deliverables"][1]["path"] = manifest["deliverables"][0]["path"]
+            self.write_manifest(package, manifest)
+            self.assert_validation_fails_unchanged(package, "Duplicate manifest deliverable path")
+
+    def test_absolute_and_traversing_manifest_paths_fail_without_mutation(self):
+        for unsafe_path in ("../outside.csv", "/outside.csv", r"C:\\outside.csv"):
+            with self.subTest(path=unsafe_path), tempfile.TemporaryDirectory() as temporary_dir:
+                package = self.build_temp_package(temporary_dir)
+                manifest = self.read_manifest(package)
+                manifest["deliverables"][0]["path"] = unsafe_path
+                self.write_manifest(package, manifest)
+                self.assert_validation_fails_unchanged(package, "absolute or traversing path")
+
+    def test_symlink_deliverable_is_rejected_without_mutation_when_supported(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            link_path = package / "PHASE_6_REVIEWER_1_BLIND_TEMPLATE.csv"
+            link_path.unlink()
+            target = package / "PHASE_6_REVIEWER_2_BLIND_TEMPLATE.csv"
+            try:
+                link_path.symlink_to(target.name)
+            except (NotImplementedError, OSError) as exc:
+                self.skipTest(f"Symbolic links are unavailable: {exc}")
+            self.assert_validation_fails_unchanged(package, "symbolic link")
+
+    def test_modified_deliverable_hash_and_size_fail_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            deliverable = package / "PHASE_6_READINESS_AND_GAP_REPORT.md"
+            with deliverable.open("ab") as handle:
+                handle.write(b"changed")
+            errors = self.assert_validation_fails_unchanged(package)
+            self.assertTrue(any("byte-size mismatch" in error for error in errors), errors)
+            self.assertTrue(any("SHA-256 mismatch" in error for error in errors), errors)
+
+    def test_incorrect_manifest_self_size_fails_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            manifest = self.read_manifest(package)
+            self_item = next(
+                item for item in manifest["deliverables"]
+                if item["path"] == "PHASE_6_PREPARATION_MANIFEST.json"
+            )
+            self_item["bytes"] += 1
+            self.write_manifest(package, manifest)
+            self.assert_validation_fails_unchanged(package, "byte-size mismatch: PHASE_6_PREPARATION_MANIFEST.json")
+
+    def test_malformed_manifest_json_fails_without_mutation(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = self.build_temp_package(temporary_dir)
+            (package / "PHASE_6_PREPARATION_MANIFEST.json").write_text("{malformed", encoding="utf-8")
+            self.assert_validation_fails_unchanged(package, "Manifest JSON could not be read")
+
+    def test_malformed_manifest_structures_fail_without_mutation(self):
+        for mutation in ("top-level", "missing-counts", "deliverables-not-array", "missing-entry-field"):
+            with self.subTest(mutation=mutation), tempfile.TemporaryDirectory() as temporary_dir:
+                package = self.build_temp_package(temporary_dir)
+                manifest = self.read_manifest(package)
+                if mutation == "top-level":
+                    malformed: object = []
+                elif mutation == "missing-counts":
+                    del manifest["counts"]
+                    malformed = manifest
+                elif mutation == "deliverables-not-array":
+                    manifest["deliverables"] = {"path": "x"}
+                    malformed = manifest
+                else:
+                    del manifest["deliverables"][0]["bytes"]
+                    malformed = manifest
+                self.write_manifest(package, malformed)
+                self.assert_validation_fails_unchanged(package)
 
     def test_deterministic_rebuild_and_manifest_hashes(self):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
