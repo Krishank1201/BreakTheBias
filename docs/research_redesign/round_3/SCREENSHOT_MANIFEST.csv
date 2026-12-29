@@ -1,0 +1,4 @@
+filename,viewport,device_emulation,page_captured,capture_timestamp_utc,visually_inspected
+e2e_evaluation_result_1440x900.png,1440x900,CDP loopback HTTP mobile=False dsf=1,Completed 8-criterion offline evaluation result,2026-12-29T18:11:38.600831+00:00,YES
+e2e_saved_history_1440x900.png,1440x900,CDP loopback HTTP mobile=False dsf=1,Saved evaluation history table before reload,2026-12-29T18:11:39.844939+00:00,YES
+mobile_a11y_44px_390x844.png,390x844,CDP loopback HTTP mobile=True dsf=1,Mobile overview with 44x44 touch targets,2026-12-29T18:11:40.911885+00:00,YES

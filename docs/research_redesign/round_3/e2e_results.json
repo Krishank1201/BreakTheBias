@@ -1,0 +1,135 @@
+{
+  "base_url": "http://127.0.0.1:56970",
+  "steps": {
+    "step1_open_dashboard": "Break the Bias \u2014 Unified Research Platform",
+    "step2_topbar_title": "Candidates",
+    "step3_candidate_loaded": true,
+    "step4_evidence_rows": 4,
+    "step5_claims_validated_count": 7,
+    "step5_claim_validated_status": "CLAIMS_VALIDATED",
+    "step6_submit_status": "COMPLETED_OFFLINE",
+    "step7_execution_authorized": false,
+    "step8_criterion_count": 8,
+    "step9_pmc8_raw_score_is_null": true,
+    "step10_recommendation": "HUMAN_REVIEW",
+    "step10_human_review_required": null,
+    "step10_save_btn_visible": true,
+    "step11_saved_rows_before_reload": 1,
+    "step12_saved_rows_after_reload": 1
+  },
+  "accessibility_390x844": {
+    "toggleWidth": 44,
+    "toggleHeight": 44,
+    "toggleAriaExpanded": "false",
+    "applyHeight": 44,
+    "hasAriaLive": true,
+    "horizontalOverflow": false
+  },
+  "http_requests": [
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/catalog",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/favicon.ico",
+      "status": 404
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/evidence?candidate_id=PM01",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/candidate?candidate_id=PM01",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/evidence?candidate_id=PM01",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/validate-claims",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/submit",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/evaluation/save",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/saved",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/catalog",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/evaluation/saved",
+      "status": 200
+    }
+  ],
+  "console_errors": [
+    "network: Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "js_exceptions": [],
+  "temp_store_files": 1
+}

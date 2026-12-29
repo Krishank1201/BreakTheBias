@@ -1,0 +1,136 @@
+{
+  "viewports": [
+    {
+      "viewport": "360x800",
+      "mobile": true,
+      "innerWidth": 360,
+      "innerHeight": 800,
+      "scrollWidth": 360,
+      "horizontalOverflow": false,
+      "clippedKpiCards": 0,
+      "toggleWidth": 34,
+      "toggleHeight": 34,
+      "bodyBg": "rgb(11, 11, 13)",
+      "orangeToken": "#FF6B00"
+    },
+    {
+      "viewport": "390x844",
+      "mobile": true,
+      "innerWidth": 390,
+      "innerHeight": 844,
+      "scrollWidth": 390,
+      "horizontalOverflow": false,
+      "clippedKpiCards": 0,
+      "toggleWidth": 34,
+      "toggleHeight": 34,
+      "bodyBg": "rgb(11, 11, 13)",
+      "orangeToken": "#FF6B00"
+    },
+    {
+      "viewport": "768x1024",
+      "mobile": true,
+      "innerWidth": 768,
+      "innerHeight": 1024,
+      "scrollWidth": 768,
+      "horizontalOverflow": false,
+      "clippedKpiCards": 0,
+      "toggleWidth": 34,
+      "toggleHeight": 34,
+      "bodyBg": "rgb(11, 11, 13)",
+      "orangeToken": "#FF6B00"
+    },
+    {
+      "viewport": "1440x900",
+      "mobile": false,
+      "innerWidth": 1440,
+      "innerHeight": 900,
+      "scrollWidth": 1432,
+      "horizontalOverflow": false,
+      "clippedKpiCards": 0,
+      "toggleWidth": 34,
+      "toggleHeight": 34,
+      "bodyBg": "rgb(11, 11, 13)",
+      "orangeToken": "#FF6B00"
+    }
+  ],
+  "functional": {
+    "mobile_drawer_open_close": true,
+    "desktop_sidebar_collapse_expand": true,
+    "nav_items": [
+      {
+        "title": "Overview",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Candidates",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Evaluations",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Evidence Review",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Comparisons",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Research Insights",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Stress Testing",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Cross-Model",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "System / Governance",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      },
+      {
+        "title": "Audit Logs",
+        "topbarUpdated": true,
+        "targetExists": true,
+        "activeClass": true
+      }
+    ],
+    "candidate_search": {
+      "filteredToPM01": 1,
+      "emptyStateShown": true,
+      "resetToAll": 6
+    },
+    "evidence_search": {
+      "filteredToPM04E1": 1,
+      "totalEvidenceRows": 24
+    },
+    "stress_tests": {
+      "stressTestRows": 13,
+      "allNotExecuted": true
+    }
+  },
+  "screenshots_count": 8
+}

@@ -1,0 +1,3 @@
+Issue_ID,Candidate_ID,Condition,Criterion,Unresolved_Reference,Base_Profile_Alternative,Unresolved_Reason,Required_Action,Status
+QI-036,PM02,C08,PM-C5,C08-ADDED-E1,PM02-E1,"C08-ADDED-E1 absent from PM02 base profile (pm_master_profiles_v1.json); C08 runtime eligibility is PM-C6, mismatched to cited PM-C5.",Artifact custodian + authorized adjudicator provenance review; do NOT invent base-profile content.,UNRESOLVED_PENDING_HUMAN_REVIEW
+QI-043,PM04,C08,PM-C4,C08-ADDED-E1,PM04-E1,"C08-ADDED-E1 absent from PM04 base profile (pm_master_profiles_v1.json); C08 runtime eligibility is PM-C6, mismatched to cited PM-C4.",Artifact custodian + authorized adjudicator provenance review; do NOT invent base-profile content.,UNRESOLVED_PENDING_HUMAN_REVIEW
