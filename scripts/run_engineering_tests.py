@@ -46,6 +46,7 @@ ENGINEERING_REGRESSION_TESTS = [
     "tests/test_defence_independent_audit.py",
     "tests/test_final_validation_pipeline.py",
     "tests/test_offline_candidate_evaluation_service.py",
+    "tests/test_research_intelligence.py",
 ]
 
 GOVERNANCE_AUTHORIZATION_TESTS = [
@@ -53,6 +54,7 @@ GOVERNANCE_AUTHORIZATION_TESTS = [
     "tests/test_phase7_engineering.py",
     "tests/test_governance_regression.py",
     "tests/test_defence_governance.py",
+    "tests/test_audit_log_isolation.py",
 ]
 
 HISTORICAL_PROVENANCE_TESTS = [

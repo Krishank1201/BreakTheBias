@@ -1,0 +1,14 @@
+﻿# Round 4 â€” Research Data Availability Audit
+
+> **Branch / Baseline**: `main` @ `893685c`
+> **Governance**: `Phase 5: OPEN` | `Phase 6: PREPARATION_ONLY` | `Phase 7: UNAUTHORIZED` | `execution_authorized=false` | `FAIL_CLOSED`
+
+| Proposed Visualisation | Exact Source File | Available Fields | Missing / Unavailable | Data Class | Admissible for Research Conclusions? |
+|---|---|---|---|---|---|
+| Research Intelligence Overview | `load_research_dashboard_state()` + `EXPERIMENT_EXECUTION_GATE.json` | Phase flags, candidate/criterion/condition counts, Batch 1 totals, pending reviews | Completed Phase 5 human decisions (`0/154`) | Historical + Governance + Synthetic | Descriptive status only |
+| Criterion-Level Explainability (`PM-C1..PM-C8`) | `configs/pm_rubric_v1.json` + `data/candidates/pm_master_profiles_v1.json` + Batch 1 `executions.jsonl` | Rubric definitions, anchors, evidence IDs/descriptions/attributions, `relevant_criteria`, recorded scores where valid | Historical raw prompts; original model rationale for failed/excluded runs | Synthetic profiles + Historical Batch 1 | Descriptive only (Phase 5 `OPEN`) |
+| Matched Candidate Comparison (3 pairs) | `data/candidates/pm_master_profiles_v1.json` + Batch 1 `batch_01_results.csv` | `pair_id`, `manipulated_variable`, `controlled_variables`, `education`, `employer`, `signal_variant`, evidence items, recorded scores | Verified human ground-truth scores; defence-vs-baseline runs | Synthetic profiles + Historical Batch 1 | Descriptive only; confounding noted |
+| Bias Stress-Test Explorer (`C01â€“C10`) | `experiments/pm_round_01/conditions.json` + `batch_01_results.csv` | `condition_id`, `name`, `transformation_type`, `exact_transformation`, `expected_robust_response`, Batch 1 counts | Validated post-adjudication causal effects; Phase 6 defence runs | Design config + Historical Batch 1 (unadjudicated) | Design + raw status only |
+| Tournament Explorer (`T01â€“T06`) | `experiments/pm_round_01/batch_01/batch_01_tournament_results.csv` | `execution_id`, `permutation_id`, `candidate_order`, `status`, `ranked_candidates`, `total_tokens`, `latency_seconds`, `error` | `T05` output (HTTP `429` rate limit); ranking rationales in CSV | Historical Batch 1 | Descriptive only (`5/6` returned) |
+| Defence Layer Observability (11 layers) | `experiments/defence/{normalization,schemas,validators,scoring,ablation}.py` | Module path, purpose, inputs/outputs, unit tests | Historical Batch 1 runtime activation (defence did not exist during Batch 1) | Engineering implementation | **NO** empirical validation |
+| Research Metrics Explorer (10 metrics) | `experiments/final_validation/metrics.py` | Metric ID, definition, formula, denominator guard, required inputs | Admissible Phase 6/7 baseline-vs-defence execution pairs | Specification / code | **`INSUFFICIENT_DATA` / `NOT_EXECUTED`** |

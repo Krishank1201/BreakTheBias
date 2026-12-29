@@ -559,6 +559,58 @@ def test_offline_evaluation_interface_is_rendered_and_labels_scores_as_human_ent
     assert 'id="saved-evaluations"' in page
 
 
+def test_research_dashboard_orange_black_shell_and_tokens():
+    """Verify the modernised Orange & Black UI shell preserves real navigation and design tokens."""
+    page = render_research_dashboard_html(REPO_ROOT)
+    for token in (
+        "--bg-main:#0B0B0D",
+        "--bg-secondary:#121214",
+        "--bg-elevated:#1A1A1D",
+        "--border:#29292E",
+        "--orange:#FF6B00",
+        "--orange-bright:#FF8533",
+        "--text-main:#F5F5F5",
+        "--text-secondary:#A1A1AA",
+        "--text-muted:#71717A",
+        "--success:#22C55E",
+        "--warning:#F59E0B",
+        "--error:#EF4444",
+    ):
+        assert token in page, f"Missing design token: {token}"
+    for shell_marker in (
+        'id="sidebar"',
+        'id="sidebar-toggle"',
+        'id="topbar-section-title"',
+        "Overview",
+        "Candidates",
+        "Evaluations",
+        "Evidence Review",
+        "Comparisons",
+        "Research Insights",
+        "System / Governance",
+        "Audit Logs",
+        "Phase 5: OPEN",
+        "OFFLINE · READ-ONLY",
+        "@media(max-width:960px)",
+        "@media(max-width:640px)",
+    ):
+        assert shell_marker in page, f"Missing UI shell marker: {shell_marker}"
+
+
+def test_research_dashboard_accessibility_and_duplicate_submit_guards():
+    """Verify 44x44 touch targets, focus-visible, aria-live, Escape handling, and submit guards."""
+    page = render_research_dashboard_html(REPO_ROOT)
+    assert "width:44px;height:44px" in page
+    assert "min-height:44px" in page
+    assert ":focus-visible" in page
+    assert 'aria-expanded="false"' in page
+    assert 'aria-live="polite"' in page
+    assert "ev.key==='Escape'" in page
+    assert "if(btn.disabled)return;btn.disabled=true" in page
+    assert "btn.textContent='Evaluating...'" in page
+    assert "btn.textContent='Saving...'" in page
+
+
 def test_offline_evaluation_claim_submission_validates_and_rejects_bad_references():
     handler = _research_dashboard_handler(REPO_ROOT)
     status, _, result = _evaluation_post(handler, "/api/evaluation/validate-claims", {

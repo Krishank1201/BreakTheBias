@@ -1,0 +1,8 @@
+filename,viewport,device_emulation,page_captured,capture_timestamp_utc,visually_inspected
+overview_round4_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Research Intelligence Overview,2026-12-29T18:16:49.560628+00:00,CAPTURED_NOT_OPENED
+explainability_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Criterion-Level Explainability (PM-C1..PM-C8),2026-12-29T18:16:50.248764+00:00,YES
+matched_pairs_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Matched Candidate Pair Comparison,2026-12-29T18:16:50.946375+00:00,YES
+conditions_c01_c10_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Bias Stress-Test Explorer (C01–C10),2026-12-29T18:16:51.383278+00:00,YES
+tournaments_t01_t06_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Tournament Explorer (T01–T06),2026-12-29T18:16:51.859161+00:00,YES
+defence_layers_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Defence Layer Observability (11 layers),2026-12-29T18:16:52.316030+00:00,YES
+metrics_explorer_1440x900.png,1440x900,CDP Emulation.setDeviceMetricsOverride mobile=False dsf=1,Research Metrics Explorer (10 metrics),2026-12-29T18:16:52.797317+00:00,YES
