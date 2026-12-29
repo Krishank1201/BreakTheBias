@@ -213,8 +213,5 @@ def main() -> int:
         "execution_authorized": False,
         "errors": errors,
     }
-    manifest["validation_status"] = result["status"]
-    manifest["validation"] = result
-    manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(result, indent=2))
     return 1 if errors else 0

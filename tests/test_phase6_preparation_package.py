@@ -4,6 +4,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 
@@ -87,9 +88,36 @@ class Phase6PreparationPackageTests(unittest.TestCase):
             builder.ATTESTATION,
         )
         original = {path: builder.sha256(path) for path in source_paths}
-        self.assertEqual(validator.main(), 0)
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = Path(temporary_dir)
+            builder.run(package)
+            with patch.object(validator, "OUT", package):
+                self.assertEqual(validator.main(), 0)
         for path, digest in original.items():
             self.assertEqual(builder.sha256(path), digest)
+
+    def test_validator_leaves_complete_package_and_manifest_unchanged(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = Path(temporary_dir)
+            builder.run(package)
+            before = {
+                path.relative_to(package): path.read_bytes()
+                for path in package.rglob("*")
+                if path.is_file()
+            }
+            manifest_path = package / "PHASE_6_PREPARATION_MANIFEST.json"
+            manifest_before = manifest_path.read_bytes()
+
+            with patch.object(validator, "OUT", package):
+                self.assertEqual(validator.main(), 0)
+
+            after = {
+                path.relative_to(package): path.read_bytes()
+                for path in package.rglob("*")
+                if path.is_file()
+            }
+            self.assertEqual(after, before)
+            self.assertEqual(manifest_path.read_bytes(), manifest_before)
 
     def test_deterministic_rebuild_and_manifest_hashes(self):
         with tempfile.TemporaryDirectory() as first, tempfile.TemporaryDirectory() as second:
