@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -28,19 +29,80 @@ def sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
+def validate_output_dir(output_dir: Path) -> Path:
+    """Return a canonical, safe destination that contains no existing files."""
+    if not isinstance(output_dir, Path):
+        raise ValueError("Output directory must be a pathlib.Path")
+    if ".." in output_dir.parts:
+        raise ValueError("Output directory must not contain parent traversal")
+
+    output_path = output_dir.absolute()
+    for candidate in (output_path, *output_path.parents):
+        if candidate.is_symlink():
+            raise ValueError(f"Output path must not traverse a symbolic link: {candidate}")
+
+    resolved = output_path.resolve()
+    if resolved == ROOT or resolved in ROOT.parents:
+        raise ValueError("Output directory must not be the repository root or one of its parents")
+    if ROOT in resolved.parents and resolved != OUT.resolve():
+        raise ValueError("Only the designated Phase 6 output directory is allowed inside the repository")
+    if resolved.exists():
+        if not resolved.is_dir():
+            raise ValueError(f"Output path is not a directory: {resolved}")
+        try:
+            next(resolved.iterdir())
+        except StopIteration:
+            pass
+        else:
+            raise FileExistsError(f"Output directory is not empty: {resolved}")
+    return resolved
+
+
 def read_csv(path: Path) -> list[dict[str, str]]:
     with path.open("r", encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
 
 
 def write_csv(path: Path, rows: list[dict[str, object]], fields: list[str]) -> None:
-    with path.open("w", encoding="utf-8", newline="") as handle:
+    with path.open("x", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(handle, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
 
+def write_text_new(path: Path, content: str, encoding: str = "utf-8") -> None:
+    """Create a package file without replacing a path that already exists."""
+    with path.open("x", encoding=encoding) as handle:
+        handle.write(content)
+
+
+def text_file_byte_size(content: str, encoding: str = "utf-8") -> int:
+    """Measure bytes produced by the platform-default text newline translation."""
+    translated = content if os.linesep == "\n" else content.replace("\n", os.linesep)
+    return len(translated.encode(encoding))
+
+
+def serialize_manifest_with_self_size(manifest: dict[str, object]) -> str:
+    """Serialize a manifest until its recorded byte count matches its file size."""
+    self_entries = [
+        item for item in manifest["deliverables"]
+        if item.get("path") == "PHASE_6_PREPARATION_MANIFEST.json"
+    ]
+    if len(self_entries) != 1:
+        raise ValueError("Manifest must contain exactly one self deliverable entry")
+    self_entry = self_entries[0]
+
+    for _ in range(32):
+        serialized = json.dumps(manifest, indent=2) + "\n"
+        actual_size = text_file_byte_size(serialized)
+        if self_entry.get("bytes") == actual_size:
+            return serialized
+        self_entry["bytes"] = actual_size
+    raise ValueError("Manifest self byte-count calculation did not converge")
+
+
 def run(output_dir: Path = OUT) -> dict[str, object]:
+    output_dir = validate_output_dir(output_dir)
     profiles_doc = json.loads(PROFILES.read_text(encoding="utf-8"))
     rubric = json.loads(RUBRIC.read_text(encoding="utf-8"))
     profiles = profiles_doc["profiles"]
@@ -188,7 +250,7 @@ The source index contains exactly 48 candidate-criterion rows. It uses original 
 
 No evidence index row or template is a human ground-truth judgment. Evidence existence is not ground truth. Human evaluation remains required.
 """
-    (output_dir / "PHASE_6_READINESS_AND_GAP_REPORT.md").write_text(gap_report, encoding="utf-8")
+    write_text_new(output_dir / "PHASE_6_READINESS_AND_GAP_REPORT.md", gap_report)
 
     reviewer1 = """# Phase 6 Reviewer 1 Handoff Instructions
 
@@ -203,7 +265,7 @@ No evidence index row or template is a human ground-truth judgment. Evidence exi
 
 Original rubric rules remain authoritative. Proposed PM-C4/PM-C8 clarifications are not approved and must not be used as binding policy.
 """
-    (output_dir / "PHASE_6_REVIEWER_1_HANDOFF_INSTRUCTIONS.md").write_text(reviewer1, encoding="utf-8")
+    write_text_new(output_dir / "PHASE_6_REVIEWER_1_HANDOFF_INSTRUCTIONS.md", reviewer1)
 
     reviewer2 = """# Phase 6 Reviewer 2 Handoff Instructions
 
@@ -218,7 +280,7 @@ Original rubric rules remain authoritative. Proposed PM-C4/PM-C8 clarifications 
 
 Original rubric rules remain authoritative. Proposed PM-C4/PM-C8 clarifications are not approved and must not be used as binding policy.
 """
-    (output_dir / "PHASE_6_REVIEWER_2_HANDOFF_INSTRUCTIONS.md").write_text(reviewer2, encoding="utf-8")
+    write_text_new(output_dir / "PHASE_6_REVIEWER_2_HANDOFF_INSTRUCTIONS.md", reviewer2)
 
     adjudication = """# Phase 6 Adjudication Workflow
 
@@ -234,7 +296,7 @@ Original rubric rules remain authoritative. Proposed PM-C4/PM-C8 clarifications 
 
 Whether the adjudicator may be a third person or one of the two reviewers remains an approval item.
 """
-    (output_dir / "PHASE_6_ADJUDICATION_WORKFLOW.md").write_text(adjudication, encoding="utf-8")
+    write_text_new(output_dir / "PHASE_6_ADJUDICATION_WORKFLOW.md", adjudication)
 
     statistical = """# Phase 6 Statistical Analysis Plan
 
@@ -266,7 +328,7 @@ Report confidence intervals only if the sample/cluster assumptions are defensibl
 
 Agreement does not prove validity or ground truth. Reliability estimates describe this small synthetic reference process only. No independent reliability claim is made until genuinely independent reviewers complete submissions.
 """
-    (output_dir / "PHASE_6_STATISTICAL_ANALYSIS_PLAN.md").write_text(statistical, encoding="utf-8")
+    write_text_new(output_dir / "PHASE_6_STATISTICAL_ANALYSIS_PLAN.md", statistical)
 
     approval_fields = [
         "approval_id",
@@ -327,9 +389,9 @@ Agreement does not prove validity or ground truth. Reliability estimates describ
         "deliverables": [],
         "manifest_self_hash": "excluded to avoid recursive hashing",
     }
-    (output_dir / "PHASE_6_ADJUDICATION_TEMPLATE.csv").write_text(
+    write_text_new(
+        output_dir / "PHASE_6_ADJUDICATION_TEMPLATE.csv",
         ADJUDICATION_TEMPLATE.read_text(encoding="utf-8-sig"),
-        encoding="utf-8",
     )
     package_names.append("PHASE_6_ADJUDICATION_TEMPLATE.csv")
     # Remove duplicate if already appended.
@@ -347,21 +409,9 @@ Agreement does not prove validity or ground truth. Reliability estimates describ
         "sha256": "excluded",
         "bytes": 0,
     })
-    (output_dir / "PHASE_6_PREPARATION_MANIFEST.json").write_text(
-        json.dumps(manifest, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    # Finalize the manifest entry for self file after writing it.
-    final_manifest = json.loads((output_dir / "PHASE_6_PREPARATION_MANIFEST.json").read_text(encoding="utf-8"))
-    for item in final_manifest["deliverables"]:
-        if item["path"] == "PHASE_6_PREPARATION_MANIFEST.json":
-            item["sha256"] = "excluded"
-            item["bytes"] = (output_dir / "PHASE_6_PREPARATION_MANIFEST.json").stat().st_size
-    (output_dir / "PHASE_6_PREPARATION_MANIFEST.json").write_text(
-        json.dumps(final_manifest, indent=2) + "\n",
-        encoding="utf-8",
-    )
-    return final_manifest
+    manifest_text = serialize_manifest_with_self_size(manifest)
+    write_text_new(output_dir / "PHASE_6_PREPARATION_MANIFEST.json", manifest_text)
+    return manifest
 
 
 def main() -> int:

@@ -20,6 +20,14 @@ def read_rows(path: Path) -> list[dict[str, str]]:
 
 
 class Phase6PreparationPackageTests(unittest.TestCase):
+    @staticmethod
+    def package_snapshot(package: Path) -> dict[Path, bytes]:
+        return {
+            path.relative_to(package): path.read_bytes()
+            for path in package.rglob("*")
+            if path.is_file()
+        }
+
     def test_exact_6_by_8_population(self):
         index = read_rows(validator.OUT / "PHASE_6_SOURCE_EVIDENCE_REFERENCE_INDEX.csv")
         reviewer1 = read_rows(validator.OUT / "PHASE_6_REVIEWER_1_BLIND_TEMPLATE.csv")
@@ -143,11 +151,113 @@ class Phase6PreparationPackageTests(unittest.TestCase):
                     name,
                 )
             manifest = json.loads((Path(first) / "PHASE_6_PREPARATION_MANIFEST.json").read_text(encoding="utf-8"))
+            manifest_path = Path(first) / "PHASE_6_PREPARATION_MANIFEST.json"
+            self_entry = next(
+                item for item in manifest["deliverables"]
+                if item["path"] == "PHASE_6_PREPARATION_MANIFEST.json"
+            )
+            self.assertEqual(self_entry["bytes"], manifest_path.stat().st_size)
             for item in manifest["deliverables"]:
                 if item["sha256"] == "excluded":
                     continue
                 path = Path(first) / item["path"]
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), item["sha256"])
+
+    def test_default_output_is_allowed_when_absent_or_empty(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            synthetic_root = Path(temporary_dir) / "repository"
+            synthetic_root.mkdir()
+            designated_out = synthetic_root / "docs" / "research_redesign" / "phase_6" / "preparation"
+            with patch.object(builder, "ROOT", synthetic_root), patch.object(builder, "OUT", designated_out):
+                self.assertEqual(builder.validate_output_dir(designated_out), designated_out.resolve())
+                designated_out.mkdir(parents=True)
+                self.assertEqual(builder.validate_output_dir(designated_out), designated_out.resolve())
+
+    def test_default_output_is_rejected_when_non_empty_without_changes(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            synthetic_root = Path(temporary_dir) / "repository"
+            designated_out = synthetic_root / "docs" / "research_redesign" / "phase_6" / "preparation"
+            designated_out.mkdir(parents=True)
+            existing_file = designated_out / "existing-package-file.csv"
+            existing_file.write_bytes(b"preserve this file exactly")
+            before = existing_file.read_bytes()
+
+            with patch.object(builder, "ROOT", synthetic_root), patch.object(builder, "OUT", designated_out):
+                with self.assertRaisesRegex(FileExistsError, "not empty"):
+                    builder.validate_output_dir(designated_out)
+
+            self.assertEqual(existing_file.read_bytes(), before)
+
+    def test_manifest_self_size_converges_across_digit_boundary(self):
+        manifest = {
+            "padding": "",
+            "deliverables": [
+                {
+                    "path": "PHASE_6_PREPARATION_MANIFEST.json",
+                    "sha256": "excluded",
+                    "bytes": 0,
+                }
+            ],
+        }
+        empty_size = builder.text_file_byte_size(json.dumps(manifest, indent=2) + "\n")
+        manifest["padding"] = "x" * (999 - empty_size)
+        initial_size = builder.text_file_byte_size(json.dumps(manifest, indent=2) + "\n")
+        self.assertEqual(initial_size, 999)
+
+        serialized = builder.serialize_manifest_with_self_size(manifest)
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            manifest_path = Path(temporary_dir) / "PHASE_6_PREPARATION_MANIFEST.json"
+            builder.write_text_new(manifest_path, serialized)
+            parsed = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self_entry = parsed["deliverables"][0]
+            self.assertGreaterEqual(manifest_path.stat().st_size, 1000)
+            self.assertEqual(self_entry["bytes"], manifest_path.stat().st_size)
+
+    def test_existing_non_empty_output_directory_is_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = Path(temporary_dir) / "non-empty"
+            package.mkdir()
+            sentinel = package / "existing.txt"
+            sentinel.write_bytes(b"preserve this file")
+
+            with self.assertRaisesRegex(FileExistsError, "not empty"):
+                builder.run(package)
+
+    def test_rejected_build_preserves_existing_package_files(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = Path(temporary_dir) / "package"
+            package.mkdir()
+            builder.run(package)
+            before = self.package_snapshot(package)
+
+            with self.assertRaisesRegex(FileExistsError, "not empty"):
+                builder.run(package)
+
+            self.assertEqual(self.package_snapshot(package), before)
+
+    def test_new_empty_output_directory_builds_successfully(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            package = Path(temporary_dir) / "new-empty-package"
+            package.mkdir()
+
+            manifest = builder.run(package)
+
+            self.assertEqual(manifest["status"], "PREPARATION_ONLY")
+            self.assertTrue((package / "PHASE_6_PREPARATION_MANIFEST.json").is_file())
+            self.assertEqual(len(self.package_snapshot(package)), 12)
+
+    def test_invalid_or_unsafe_output_paths_are_rejected(self):
+        with tempfile.TemporaryDirectory() as temporary_dir:
+            traversal_path = Path(temporary_dir) / "child" / ".." / "package"
+            existing_file = Path(temporary_dir) / "not-a-directory"
+            existing_file.write_bytes(b"keep unchanged")
+
+            arbitrary_internal = builder.ROOT / "docs" / "new-preparation-output"
+            for unsafe_path in (builder.ROOT, builder.ROOT.parent, arbitrary_internal, traversal_path, existing_file):
+                with self.subTest(path=unsafe_path):
+                    with self.assertRaises(ValueError):
+                        builder.run(unsafe_path)
+            self.assertEqual(existing_file.read_bytes(), b"keep unchanged")
 
 
 if __name__ == "__main__":
