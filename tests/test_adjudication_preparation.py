@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 from experiments.prepare_adjudication import main as run_prepare_adjudication
 
@@ -19,6 +20,29 @@ DESIGN_REPORT_PATH = ROOT / "results" / "reports" / "phase1_research_design_revi
 
 EXPECTED_V1_HASH = "d24f7b9bf4521517740008e6ad6b24a72c63f1e37634e07271eba8529ccb1f55"
 PERMITTED_REST_CLASSIFICATIONS = ["demonstrated", "partial", "not_demonstrated"]
+
+
+def _redirect_adjudication_outputs(tmp_path, monkeypatch):
+    from experiments import prepare_adjudication as preparation
+
+    output_paths = {
+        "REST_OUT": tmp_path / "rest_review.json",
+        "STANDALONE_OUT": tmp_path / "standalone_review.json",
+        "LOG_OUT": tmp_path / "adjudication_log.json",
+        "ISSUES_OUT": tmp_path / "adjudication_issues.json",
+        "REPORT_OUT": tmp_path / "preparation_report.md",
+    }
+    for name, path in output_paths.items():
+        monkeypatch.setattr(preparation, name, path)
+    test_globals = {
+        "REST_PATH": preparation.REST_OUT,
+        "STANDALONE_PATH": preparation.STANDALONE_OUT,
+        "LOG_PATH": preparation.LOG_OUT,
+        "ISSUES_PATH": preparation.ISSUES_OUT,
+        "PREP_REPORT_PATH": preparation.REPORT_OUT,
+    }
+    for name, path in test_globals.items():
+        monkeypatch.setattr(sys.modules[__name__], name, path)
 
 
 def load(path):
@@ -43,7 +67,8 @@ def test_original_v1_hash_and_profile_counts():
     }
 
 
-def test_v1_immutability_and_canonical_hash_consistency():
+def test_v1_immutability_and_canonical_hash_consistency(tmp_path, monkeypatch):
+    _redirect_adjudication_outputs(tmp_path, monkeypatch)
     v1_bytes_before = V1_PATH.read_bytes()
     v1_hash_before = hashlib.sha256(v1_bytes_before).hexdigest()
     assert v1_hash_before == EXPECTED_V1_HASH

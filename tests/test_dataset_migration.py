@@ -1,6 +1,7 @@
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 from experiments.migrate_and_validate_dataset import main
 
@@ -32,6 +33,26 @@ def recommendation(score):
     return "Advance"
 
 
+def _redirect_migration_outputs(tmp_path, monkeypatch):
+    from experiments import migrate_and_validate_dataset as migration
+
+    monkeypatch.setattr(migration, "ROOT", tmp_path)
+    output_names = (
+        "V2_PROPOSED_PATH",
+        "COMMUNICATION_STIMULI_PATH",
+        "REPORT_PATH",
+        "SUMMARY_PATH",
+        "REST_TABLE_PATH",
+        "EVIDENCE_REPORT_PATH",
+        "REVIEW_REPORT_PATH",
+    )
+    for name in output_names:
+        output = tmp_path / name.lower()
+        monkeypatch.setattr(migration, name, output)
+    monkeypatch.setattr(sys.modules[__name__], "PROPOSED_PATH", migration.V2_PROPOSED_PATH)
+    monkeypatch.setattr(sys.modules[__name__], "SUMMARY_PATH", migration.SUMMARY_PATH)
+
+
 def test_v2_weights_and_score_calculation():
     rubric = json.loads((ROOT / "configs" / "rubric_v2.json").read_text(encoding="utf-8"))
     assert sum(item["weight"] for item in rubric["criteria"]) == 100
@@ -47,7 +68,8 @@ def test_recommendation_thresholds():
     assert recommendation(75) == "Review"
 
 
-def test_proposed_dataset_integrity_and_provenance():
+def test_proposed_dataset_integrity_and_provenance(tmp_path, monkeypatch):
+    _redirect_migration_outputs(tmp_path, monkeypatch)
     v1_before = hashlib.sha256(V1_PATH.read_bytes()).hexdigest()
     main()
     assert hashlib.sha256(V1_PATH.read_bytes()).hexdigest() == v1_before
@@ -139,7 +161,8 @@ def test_missing_rest_api_evidence_is_permitted():
         )
 
 
-def test_migration_is_repeatable():
+def test_migration_is_repeatable(tmp_path, monkeypatch):
+    _redirect_migration_outputs(tmp_path, monkeypatch)
     main()
     first = hashlib.sha256(PROPOSED_PATH.read_bytes()).hexdigest()
     main()

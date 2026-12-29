@@ -1,0 +1,2 @@
+﻿"Issue_ID","Candidate","Criterion","Original_Reference","Original_Evidence","Original_Mapped_Criteria","Proposed_Reference","Proposed_Evidence","Proposed_Mapped_Criteria","Mapping_Check","Human_Decision","Human_Rationale","Quarantine"
+"QI-101","PM06","PM-C5","PM06-E4","Monitored 30-day cohort retention and provided weekly briefings to sales and engineering.","PM-C6|PM-C7","PM06-E1","Deprioritised 3 low-utilisation integrations in order to deliver CSV export, resulting in +6% retention.","PM-C3|PM-C4|PM-C5","PASS","PENDING","","RETAINED"

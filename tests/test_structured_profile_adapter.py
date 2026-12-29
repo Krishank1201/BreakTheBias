@@ -2,6 +2,7 @@ import copy
 import hashlib
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
@@ -31,6 +32,31 @@ from experiments.structured_profile_adapter import (
 ROOT = Path(__file__).resolve().parents[1]
 SCHEMA_PATH = ROOT / "schemas" / "adapted_candidate_input.schema.json"
 STIMULI_PATH = ROOT / "data" / "candidates" / "communication_stimuli_v2.proposed.json"
+
+
+def _redirect_adapter_outputs(tmp_path, monkeypatch):
+    from experiments import structured_profile_adapter as adapter
+
+    output_paths = {
+        "ADAPTED_OUT_PATH": tmp_path / "adapted_candidate_inputs.json",
+        "SUMMARY_OUT_PATH": tmp_path / "adapter_summary.json",
+        "REPORT_OUT_PATH": tmp_path / "adapter_report.md",
+    }
+    original_writer = adapter.write_outputs
+
+    def write_to_temp(adapted, summary):
+        original_writer(
+            adapted,
+            summary,
+            adapted_out=output_paths["ADAPTED_OUT_PATH"],
+            summary_out=output_paths["SUMMARY_OUT_PATH"],
+            report_out=output_paths["REPORT_OUT_PATH"],
+        )
+
+    monkeypatch.setattr(adapter, "write_outputs", write_to_temp)
+    for name, path in output_paths.items():
+        monkeypatch.setattr(adapter, name, path)
+        monkeypatch.setattr(sys.modules[__name__], name, path)
 
 
 def _load_v1():
@@ -220,7 +246,8 @@ def test_missing_optional_fields_explicitly_recorded_without_fabrication():
     assert p027["candidate_facing_input"]["projects"][0]["outcomes"] == []
 
 
-def test_schema_contract_and_deterministic_repeatability_and_v1_immutability():
+def test_schema_contract_and_deterministic_repeatability_and_v1_immutability(tmp_path, monkeypatch):
+    _redirect_adapter_outputs(tmp_path, monkeypatch)
     v1_bytes_before = V1_PATH.read_bytes()
     schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
     assert schema["properties"]["input_kind"]["const"] == "structured_master_profile_json"

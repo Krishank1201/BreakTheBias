@@ -13,5 +13,6 @@ __pycache__/
 *.tmp
 *.bak
 *.orig
+data/local_evaluations/
 .DS_Store
 Thumbs.db

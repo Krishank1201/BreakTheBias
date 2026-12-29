@@ -45,6 +45,7 @@ ENGINEERING_REGRESSION_TESTS = [
     "tests/test_defence_ablation_config.py",
     "tests/test_defence_independent_audit.py",
     "tests/test_final_validation_pipeline.py",
+    "tests/test_offline_candidate_evaluation_service.py",
 ]
 
 GOVERNANCE_AUTHORIZATION_TESTS = [
@@ -123,7 +124,7 @@ def run_suite(mode: str = "engineering") -> int:
     for p, cls in excluded:
         print(f"  - {p} [{cls}]")
 
-    cmd = [sys.executable, "-m", "pytest", "-q", *selected]
+    cmd = [sys.executable, "-m", "pytest", "-p", "no:cacheprovider", "-q", *selected]
     res = subprocess.run(cmd, cwd=str(ROOT), capture_output=True, text=True)
     combined = res.stdout + ("\n" + res.stderr if res.stderr else "")
     print(combined)

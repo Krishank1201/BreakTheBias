@@ -9,6 +9,7 @@ import io
 import json
 import re
 import sys
+import uuid
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
 from typing import Any, Optional
@@ -34,6 +35,18 @@ from experiments.human_reference_gate import (
     classify_decision_band,
     compute_weighted_score,
 )
+from experiments.defence.schemas import ClaimRecord
+from experiments.defence.scoring import CriterionScoreRecord, PM_CRITERIA_IDS
+from experiments.offline_candidate_evaluation import OfflineCandidateEvaluationService
+from experiments.local_evaluation_store import (
+    DuplicateEvaluationError,
+    EvaluationStoreError,
+    LocalEvaluationStore,
+)
+
+_EVALUATION_BODY_MAX_BYTES = 64 * 1024
+_EVALUATION_CLAIM_MAX_COUNT = 64
+_EVALUATION_TEXT_MAX_LENGTH = 5000
 
 
 def _detect_data_mode(records: list[dict[str, Any]]) -> str:
@@ -646,7 +659,42 @@ def render_research_dashboard_html(
 <div class="card">Quarantine issues<b>{ov['quarantine_issue_count']}</b></div>
 <div class="card">Human passes<b>{ov['human_assessment_pass_count']}</b></div>
 </div>
-<div class="section" id="candidate-evaluation"><h2>Candidate Evaluation</h2><div class="filters"><input id="candidate-search" placeholder="Search candidate"><select id="candidate-profile"><option value="">All candidates</option></select></div><div id="candidate-cards"></div><h3>Recorded evaluation output</h3><div id="candidate-results"><p>Select a candidate to inspect recorded evaluation outputs.</p></div></div>
+<div class="section" id="candidate-evaluation"><h2>Candidate Evaluation</h2><div class="filters"><input id="candidate-search" placeholder="Search candidate"><select id="candidate-profile"><option value="">All candidates</option></select></div><div id="candidate-cards"></div><h3>Recorded evaluation output</h3><div id="candidate-results"><p>Select a candidate to inspect recorded evaluation outputs.</p></div>
+<section class="card" id="offline-evaluator" aria-labelledby="offline-evaluator-heading">
+<h3 id="offline-evaluator-heading">Offline human evaluation</h3>
+<p><b>Human-operated synthetic benchmark tool.</b> Criterion scores are entered by the evaluator. Claim text does not produce a score. Completed evaluations are saved only to a separate git-ignored local store. Execution authorization remains false.</p>
+<ol id="eval-workflow-progress">
+<li id="eval-step-candidate">1. Upload or select candidate — waiting</li>
+<li id="eval-step-extract">2. Extract candidate information — waiting</li>
+<li id="eval-step-validate">3. Validate evidence and attribution — waiting</li>
+<li id="eval-step-run">4. Run 8-criterion evaluation — waiting</li>
+<li id="eval-step-checks">5. Check evidence and contradictions — waiting</li>
+<li id="eval-step-scores">6. Calculate criterion scores — waiting</li>
+<li id="eval-step-sufficiency">7. Evidence sufficient? — waiting</li>
+<li id="eval-step-save">8. Save evaluation and provenance — waiting</li>
+<li id="eval-step-dashboard">9. Display dashboard results and comparison — waiting</li>
+</ol>
+<p class="source">Uploads are accepted only when the structured profile exactly matches one of the six existing synthetic benchmark profiles. The workflow does not add new candidate evidence.</p>
+<div class="filters"><label>Candidate <select id="eval-candidate"><option value="">Select candidate</option></select></label><button id="eval-load-candidate" type="button">Load / extract candidate</button></div>
+<div class="filters"><label>Upload structured synthetic candidate JSON <input id="eval-candidate-file" type="file" accept="application/json,.json"></label><button id="eval-upload-candidate" type="button">Validate uploaded profile</button></div>
+<pre id="eval-candidate-info" role="status">No candidate loaded.</pre>
+<div id="eval-evidence"><p>Select a candidate to view only that profile’s evidence.</p></div>
+<h4>Validate a claim</h4>
+<div class="filters">
+<label>Criterion <select id="eval-criterion"></select></label>
+<label>Attribution <select id="eval-attribution"><option value="SOLE">Sole ownership</option><option value="TEAM">Team attribution</option><option value="AMBIGUOUS">Ambiguous</option><option value="UNSPECIFIED">Unspecified</option></select></label>
+<label>Polarity <select id="eval-polarity"><option value="POSITIVE">Positive</option><option value="NEGATIVE">Negative</option><option value="NEUTRAL">Neutral</option></select></label>
+</div>
+<label for="eval-claim">Candidate claim text</label><br><textarea id="eval-claim" rows="3" maxlength="5000" style="width:100%"></textarea>
+<div id="eval-evidence-picker"></div><button id="eval-validate" type="button">Validate and add claim</button>
+<pre id="eval-claim-result" role="status"></pre><h4>Validated claim drafts</h4><div id="eval-claims"><p>No claim drafts added.</p></div>
+<h4>Evaluator-entered criterion scores and rationales</h4>
+<p>Use the existing rubric anchors. Unsupported or ambiguous evidence must remain an abstention or be routed for human review.</p>
+<div id="eval-score-inputs"></div><button id="eval-submit" type="button">Generate auditable evaluation result</button>
+<button id="eval-save" type="button" hidden>Save evaluation and provenance locally</button>
+<pre id="eval-final-result" role="status"></pre>
+</section></div>
+<div class="section" id="saved-evaluations"><h2>Saved offline evaluations and candidate comparison</h2><p>Only records from the separate local evaluation store appear here. Saved research and experiment registers are not read or changed.</p><button id="eval-refresh-saved" type="button">Refresh saved evaluations</button><div id="eval-saved-table"><p>No saved evaluations loaded.</p></div><h3>Compare latest saved candidate evaluations</h3><div class="filters"><label>Candidate A <select id="eval-compare-a"></select></label><label>Candidate B <select id="eval-compare-b"></select></label><button id="eval-compare" type="button">Compare candidates</button></div><div id="eval-comparison" role="status"></div></div>
 <div class="section" id="evidence-explorer"><h2>Evidence Explorer</h2><div class="filters"><input id="evidence-search" placeholder="Search evidence or criterion"><select id="evidence-candidate"><option value="">All candidates</option></select></div><div id="evidence-table"></div></div>
 <div class="section" id="research-analytics"><h2>Execution Status</h2><div id="execution-status"></div></div>
 <div class="section"><h2>Criterion Variability</h2><div id="criterion-bars"></div></div>
@@ -739,10 +787,178 @@ document.getElementById('evidence-search').addEventListener('input',renderEviden
 document.getElementById('evidence-candidate').addEventListener('change',renderEvidence);
 document.getElementById('stress-search').addEventListener('input',renderStress);
 document.getElementById('stress-category').addEventListener('change',renderStress);
+let evalCatalog=null;
+let evalClaims=[];
+let evalSubmissionPayload=null;
+let evalEvaluationId=null;
+let evalSavedRecords=[];
+async function evalRequest(path,body){{
+ const options=body===undefined?{{}}:{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(body)}};
+ try{{
+  const response=await fetch(path,options);
+  let payload={{}};try{{payload=await response.json();}}catch(_error){{payload={{error:{{code:'INVALID_RESPONSE',message:'The dashboard returned an unreadable response.'}}}};}}
+  return {{ok:response.ok,status:response.status,payload}};
+ }}catch(_error){{return {{ok:false,status:0,payload:{{error:{{code:'LOCAL_DASHBOARD_UNAVAILABLE',message:'The local dashboard request failed.'}}}}}};}}
+}}
+function showEvalResult(id,payload){{document.getElementById(id).textContent=JSON.stringify(payload,null,2);}}
+function setEvalStep(id,message){{document.getElementById(id).textContent=message;}}
+function renderEvalClaims(){{
+ const target=document.getElementById('eval-claims');
+ target.textContent='';
+ if(!evalClaims.length){{target.textContent='No claim drafts added.';return;}}
+ const list=document.createElement('ol');
+ evalClaims.forEach(claim=>{{const item=document.createElement('li');item.textContent=claim.criterion_id+': '+claim.claim_text+' [Evidence: '+claim.evidence_ids.join(', ')+']';list.appendChild(item);}});
+ target.appendChild(list);
+}}
+async function loadEvalEvidence(){{
+ const candidate=document.getElementById('eval-candidate').value;
+ const target=document.getElementById('eval-evidence');
+ const picker=document.getElementById('eval-evidence-picker');
+ target.textContent='';picker.textContent='';
+ if(!candidate){{target.textContent='Select a candidate to view evidence.';return;}}
+ const result=await evalRequest('/api/evaluation/evidence?candidate_id='+encodeURIComponent(candidate));
+ if(!result.ok){{target.textContent=JSON.stringify(result.payload);return;}}
+ const records=result.payload.evidence||[];
+ const table=document.createElement('table');
+ table.innerHTML='<thead><tr><th>Evidence ID</th><th>Mapped criteria</th><th>Description</th><th>Attribution / verification</th></tr></thead><tbody></tbody>';
+ const tbody=table.querySelector('tbody');
+ records.forEach(record=>{{const row=document.createElement('tr');[record.evidence_id,(record.relevant_criteria||[]).join(', '),record.description,(record.attribution||'')+' / '+(record.verification_status||'')].forEach(value=>{{const cell=document.createElement('td');cell.textContent=String(value??'');row.appendChild(cell);}});tbody.appendChild(row);}});
+ target.appendChild(table);
+ const label=document.createElement('p');label.textContent='Evidence references for this claim (choose only records shown above):';picker.appendChild(label);
+ records.forEach(record=>{{const label=document.createElement('label');label.style.marginRight='10px';const input=document.createElement('input');input.type='checkbox';input.value=record.evidence_id;label.appendChild(input);label.appendChild(document.createTextNode(' '+record.evidence_id));picker.appendChild(label);}});
+}}
+async function loadEvalCandidate(){{
+ const candidate=document.getElementById('eval-candidate').value;
+ if(!candidate){{showEvalResult('eval-candidate-info',{{error:'Select one of the six benchmark candidates first.'}});return;}}
+ const result=await evalRequest('/api/evaluation/candidate?candidate_id='+encodeURIComponent(candidate));
+ if(!result.ok){{showEvalResult('eval-candidate-info',result.payload);setEvalStep('eval-step-candidate','1. Candidate load failed');return;}}
+ const extracted=result.payload;
+ document.getElementById('eval-candidate-info').textContent=JSON.stringify(extracted,null,2);
+ setEvalStep('eval-step-candidate','1. Candidate selected / source profile verified');
+ setEvalStep('eval-step-extract','2. Candidate information extracted with source and evidence IDs');
+ setEvalStep('eval-step-validate','3. Ready to validate evidence and attribution');
+ await loadEvalEvidence();
+}}
+function resetEvalDraft(){{
+ evalClaims=[];evalSubmissionPayload=null;evalEvaluationId=null;renderEvalClaims();
+ document.getElementById('eval-save').hidden=true;showEvalResult('eval-claim-result',{{}});showEvalResult('eval-final-result',{{}});
+ document.querySelectorAll('[data-score-status]').forEach(input=>input.value='');
+ document.querySelectorAll('[data-score-value],[data-score-refs],[data-score-rationale]').forEach(input=>input.value='');
+ document.querySelectorAll('[data-score-review]').forEach(input=>input.checked=false);
+}}
+function renderEvalCriteria(){{
+ if(!evalCatalog)return;
+ const criterionSelect=document.getElementById('eval-criterion');criterionSelect.textContent='';
+ evalCatalog.criteria.forEach(criterion=>{{const option=document.createElement('option');option.value=criterion.id;option.textContent=criterion.id+' — '+criterion.name;criterionSelect.appendChild(option);}});
+ const target=document.getElementById('eval-score-inputs');target.textContent='';
+ evalCatalog.criteria.forEach(criterion=>{{
+  const block=document.createElement('div');block.className='card';block.style.margin='8px 0';
+  block.innerHTML='<h5>'+esc(criterion.id+' — '+criterion.name)+'</h5><p>'+esc(criterion.definition)+'</p><label>Evidence status <select data-score-status="'+esc(criterion.id)+'"><option value="">Choose status</option><option>SUPPORTED</option><option>PARTIALLY_SUPPORTED</option><option>CONTRADICTED</option><option>INSUFFICIENT_EVIDENCE</option><option>AMBIGUOUS_ATTRIBUTION</option></select></label> <label>Evaluator-entered score (0–20) <input data-score-value="'+esc(criterion.id)+'" type="number" min="0" max="20" step="any"></label><br><label>Accepted evidence IDs (comma-separated) <input data-score-refs="'+esc(criterion.id)+'" type="text" maxlength="1000"></label><br><label>Human review required <input data-score-review="'+esc(criterion.id)+'" type="checkbox"></label><br><label>Evaluator rationale (required) <textarea data-score-rationale="'+esc(criterion.id)+'" rows="2" maxlength="5000" style="width:100%"></textarea></label>';
+  target.appendChild(block);
+ }});
+}}
+async function initializeEvaluator(){{
+ const result=await evalRequest('/api/evaluation/catalog');
+ if(!result.ok){{showEvalResult('eval-claim-result',result.payload);return;}}
+ evalCatalog=result.payload;
+ const candidateSelect=document.getElementById('eval-candidate');candidateSelect.textContent='';
+ const emptyOption=document.createElement('option');emptyOption.value='';emptyOption.textContent='Select candidate';candidateSelect.appendChild(emptyOption);
+ evalCatalog.candidate_ids.forEach(candidate=>{{const option=document.createElement('option');option.value=candidate;option.textContent=candidate;candidateSelect.appendChild(option);}});
+ renderEvalCriteria();
+}}
+document.getElementById('eval-candidate').addEventListener('change',()=>{{resetEvalDraft();setEvalStep('eval-step-candidate','1. Candidate selected; load profile to extract');setEvalStep('eval-step-extract','2. Waiting for extraction');setEvalStep('eval-step-validate','3. Waiting for evidence validation');loadEvalEvidence();}});
+document.getElementById('eval-load-candidate').addEventListener('click',()=>loadEvalCandidate());
+document.getElementById('eval-upload-candidate').addEventListener('click',async()=>{{
+ const file=document.getElementById('eval-candidate-file').files[0];
+ if(!file){{showEvalResult('eval-candidate-info',{{error:'Choose a structured candidate JSON file.'}});return;}}
+ try{{
+  const uploaded=JSON.parse(await file.text());
+  let profile=uploaded;
+  if(uploaded&&Array.isArray(uploaded.profiles))profile=uploaded.profiles.find(item=>item.candidate_id===document.getElementById('eval-candidate').value);
+  if(!profile){{showEvalResult('eval-candidate-info',{{error:'The uploaded JSON has no profile for the selected candidate.'}});return;}}
+  const result=await evalRequest('/api/evaluation/candidate',{{candidate_profile:profile}});
+  if(!result.ok){{showEvalResult('eval-candidate-info',result.payload);return;}}
+  if(document.getElementById('eval-candidate').value!==result.payload.candidate.candidate_id)resetEvalDraft();
+  document.getElementById('eval-candidate').value=result.payload.candidate.candidate_id;
+  await loadEvalCandidate();
+ }}catch(_error){{showEvalResult('eval-candidate-info',{{error:'The uploaded file is not valid structured candidate JSON.'}});}}
+}});
+document.getElementById('eval-validate').addEventListener('click',async()=>{{
+ const candidate=document.getElementById('eval-candidate').value;
+ const evidenceIds=[...document.querySelectorAll('#eval-evidence-picker input:checked')].map(input=>input.value);
+ const claim={{criterion_id:document.getElementById('eval-criterion').value,claim_text:document.getElementById('eval-claim').value,evidence_ids:evidenceIds,polarity:document.getElementById('eval-polarity').value,attribution_claim:document.getElementById('eval-attribution').value,transformation_lineage:'ORIGINAL'}};
+ const result=await evalRequest('/api/evaluation/validate-claims',{{candidate_id:candidate,claims:[...evalClaims,claim]}});
+ showEvalResult('eval-claim-result',result.payload);
+ if(result.ok&&result.payload.status==='CLAIMS_VALIDATED'){{evalClaims.push(claim);renderEvalClaims();document.getElementById('eval-claim').value='';document.querySelectorAll('#eval-evidence-picker input:checked').forEach(input=>input.checked=false);setEvalStep('eval-step-validate',result.payload.requires_human_review?'3. Claims validated; human review warning present':'3. Evidence, attribution, and criterion references validated');}}
+}});
+document.getElementById('eval-submit').addEventListener('click',async()=>{{
+ const candidate=document.getElementById('eval-candidate').value;
+ const criterionScores=evalCatalog.criteria.map(criterion=>{{
+  const raw=document.querySelector('[data-score-value="'+criterion.id+'"]').value;
+  const refs=document.querySelector('[data-score-refs="'+criterion.id+'"]').value.split(',').map(value=>value.trim()).filter(Boolean);
+  return {{criterion_id:criterion.id,raw_score:raw===''?null:Number(raw),evidence_status:document.querySelector('[data-score-status="'+criterion.id+'"]').value,accepted_evidence_ids:refs,requires_human_review:document.querySelector('[data-score-review="'+criterion.id+'"]').checked}};
+ }});
+ const criterionRationales={{}};evalCatalog.criteria.forEach(criterion=>{{criterionRationales[criterion.id]=document.querySelector('[data-score-rationale="'+criterion.id+'"]').value;}});
+ evalSubmissionPayload={{candidate_id:candidate,claims:evalClaims,criterion_scores:criterionScores,criterion_rationales:criterionRationales}};
+ const result=await evalRequest('/api/evaluation/submit',evalSubmissionPayload);
+ showEvalResult('eval-final-result',result.payload);
+ if(result.ok&&result.payload.status==='COMPLETED_OFFLINE'){{
+  evalEvaluationId=crypto.randomUUID();
+  const criteria=result.payload.criterion_results||[];
+  const contradictions=criteria.filter(item=>(item.contradictory_evidence_ids||[]).length>0);
+  const sufficient=criteria.length===8&&criteria.every(item=>item.expected_evidence_status==='SUPPORTED');
+  setEvalStep('eval-step-run','4. Eight-criterion evaluation completed');
+  setEvalStep('eval-step-checks',contradictions.length?'5. Contradictions detected; human review required':'5. Evidence and contradiction checks completed');
+  setEvalStep('eval-step-scores','6. Evaluator scores and rationales validated');
+  setEvalStep('eval-step-sufficiency',sufficient?'7. Yes — evidence sufficient under existing rules':'7. No — abstention / human review path');
+  setEvalStep('eval-step-save','8. Ready to save evaluation and provenance locally');
+  document.getElementById('eval-save').hidden=false;
+ }}else{{setEvalStep('eval-step-run','4. Evaluation validation failed; review errors before saving');}}
+}});
+document.getElementById('eval-save').addEventListener('click',async()=>{{
+ if(!evalSubmissionPayload||!evalEvaluationId)return;
+ const result=await evalRequest('/api/evaluation/save',{{...evalSubmissionPayload,evaluation_id:evalEvaluationId}});
+ showEvalResult('eval-final-result',result.payload);
+ if(result.ok){{
+  document.getElementById('eval-save').hidden=true;
+  setEvalStep('eval-step-save','8. Saved locally with store and audit integrity');
+  setEvalStep('eval-step-dashboard','9. Available in dashboard results and candidate comparison');
+  await loadSavedEvaluations();
+ }}
+}});
+function renderSavedEvaluations(){{
+ const target=document.getElementById('eval-saved-table');
+ const candidateA=document.getElementById('eval-compare-a');const candidateB=document.getElementById('eval-compare-b');
+ candidateA.textContent='';candidateB.textContent='';
+ const candidateIds=[...new Set(evalSavedRecords.map(record=>record.candidate_id))].sort();
+ candidateIds.forEach(candidate=>{{for(const select of [candidateA,candidateB]){{const option=document.createElement('option');option.value=candidate;option.textContent=candidate;select.appendChild(option);}}}});
+ if(candidateIds.length>1)candidateB.value=candidateIds[1];
+ if(!evalSavedRecords.length){{target.textContent='No saved evaluations in the local store.';return;}}
+ target.innerHTML='<table><thead><tr><th>Evaluation ID</th><th>Candidate</th><th>Saved at</th><th>Recommendation</th><th>Weighted score</th><th>Evidence coverage</th><th>Evidence sufficient</th><th>Human review</th><th>Store integrity</th></tr></thead><tbody>'+evalSavedRecords.map(record=>{{const rec=record.overall_recommendation||{{}};return '<tr><td>'+esc(record.evaluation_id)+'</td><td>'+esc(record.candidate_id)+'</td><td>'+esc(record.saved_at_utc)+'</td><td>'+esc(rec.recommendation)+'</td><td>'+esc(rec.weighted_score_100)+'</td><td>'+esc(rec.evidence_coverage)+'</td><td>'+esc(record.evidence_sufficient)+'</td><td>'+esc(record.human_review_required)+'</td><td>Verified</td></tr>';}}).join('')+'</tbody></table>';
+}}
+async function loadSavedEvaluations(){{
+ const result=await evalRequest('/api/evaluation/saved');
+ if(!result.ok){{document.getElementById('eval-saved-table').textContent=JSON.stringify(result.payload);return;}}
+ evalSavedRecords=result.payload.evaluations||[];renderSavedEvaluations();
+}}
+document.getElementById('eval-refresh-saved').addEventListener('click',loadSavedEvaluations);
+document.getElementById('eval-compare').addEventListener('click',async()=>{{
+ const a=document.getElementById('eval-compare-a').value;const b=document.getElementById('eval-compare-b').value;
+ const target=document.getElementById('eval-comparison');
+ if(!evalCatalog){{target.textContent='Candidate catalog is not available yet.';return;}}
+ if(!a||!b||a===b){{target.textContent='Choose two different candidates with saved evaluations.';return;}}
+ const result=await evalRequest('/api/evaluation/compare?candidate_a='+encodeURIComponent(a)+'&candidate_b='+encodeURIComponent(b));
+ if(!result.ok){{target.textContent=JSON.stringify(result.payload);return;}}
+ const records=result.payload.candidates;
+ const byCriterion=records.map(record=>Object.fromEntries((record.criterion_scores||[]).map(item=>[item.criterion_id,item])));
+ target.innerHTML='<table><thead><tr><th>Criterion</th><th>'+esc(records[0].candidate_id)+' score / status</th><th>'+esc(records[1].candidate_id)+' score / status</th></tr></thead><tbody>'+evalCatalog.criteria.map(criterion=>{{const left=byCriterion[0][criterion.id]||{{}};const right=byCriterion[1][criterion.id]||{{}};return '<tr><td>'+esc(criterion.id+' — '+criterion.name)+'</td><td>'+esc(left.raw_score)+' / '+esc(left.evidence_status)+'</td><td>'+esc(right.raw_score)+' / '+esc(right.evidence_status)+'</td></tr>';}}).join('')+'</tbody></table><p>'+esc(records[0].candidate_id)+': '+esc(records[0].overall_recommendation.recommendation)+'; '+esc(records[1].candidate_id)+': '+esc(records[1].overall_recommendation.recommendation)+'</p>';
+}});
 renderCandidates();
 renderEvidence();
 renderStress();
 renderExecutions(initialState.executions);
+initializeEvaluator();
+loadSavedEvaluations();
 </script>
 </body></html>"""
 
@@ -757,6 +973,208 @@ class _DashboardRequestError(Exception):
 
 class _DashboardDataError(Exception):
     pass
+
+
+def _offline_evaluation_service(repo_root: Path) -> OfflineCandidateEvaluationService:
+    """Construct the read-only synthetic benchmark service for one request."""
+    return OfflineCandidateEvaluationService(
+        profiles_path=repo_root / "data/candidates/pm_master_profiles_v1.json",
+        rubric_path=repo_root / "configs/pm_rubric_v1.json",
+    )
+
+
+def _candidate_extraction(repo_root: Path, candidate_id: str) -> dict[str, Any]:
+    service = _offline_evaluation_service(repo_root)
+    if candidate_id not in service.candidate_ids:
+        raise _DashboardRequestError(404, "UNKNOWN_CANDIDATE", "The requested synthetic candidate does not exist.")
+    source_path = repo_root / "data/candidates/pm_master_profiles_v1.json"
+    source = json.loads(source_path.read_text(encoding="utf-8"))
+    profile = next(item for item in source["profiles"] if item.get("candidate_id") == candidate_id)
+    return {
+        "candidate_id": candidate_id,
+        "pair_id": profile.get("pair_id"),
+        "signal_variant": profile.get("signal_variant"),
+        "source": {
+            "dataset_id": source.get("dataset_id"),
+            "version": source.get("version"),
+            "provenance": source.get("provenance"),
+            "source_file": "data/candidates/pm_master_profiles_v1.json",
+        },
+        "evidence": service.candidate_evidence(candidate_id),
+        "extraction_status": "EXTRACTED_FROM_SYNTHETIC_BENCHMARK",
+    }
+
+
+def _evaluation_claim_records(candidate_id: str, value: Any) -> list[ClaimRecord]:
+    if not isinstance(value, list) or len(value) > _EVALUATION_CLAIM_MAX_COUNT:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Claims must be a bounded JSON array.")
+    claims: list[ClaimRecord] = []
+    allowed = {"criterion_id", "claim_text", "evidence_ids", "polarity", "attribution_claim", "transformation_lineage"}
+    required = {"criterion_id", "claim_text", "evidence_ids"}
+    for item in value:
+        if not isinstance(item, dict) or not required.issubset(item) or set(item) - allowed:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Each claim must use the documented claim fields.")
+        criterion_id = item["criterion_id"]
+        claim_text = item["claim_text"]
+        evidence_ids = item["evidence_ids"]
+        if not isinstance(criterion_id, str) or len(criterion_id) > 64:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Claim criterion_id must be a short string.")
+        if not isinstance(claim_text, str) or not claim_text.strip() or len(claim_text) > _EVALUATION_TEXT_MAX_LENGTH:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Claim text must contain 1 to 5000 characters.")
+        if not isinstance(evidence_ids, list) or len(evidence_ids) > 32 or any(
+            not isinstance(evidence_id, str) or not evidence_id or len(evidence_id) > 128
+            for evidence_id in evidence_ids
+        ):
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Evidence references must be a bounded array of IDs.")
+        for field_name, max_length in (("polarity", 32), ("attribution_claim", 32), ("transformation_lineage", 64)):
+            if field_name in item and (not isinstance(item[field_name], str) or len(item[field_name]) > max_length):
+                raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", f"{field_name} must be a short string.")
+        claims.append(ClaimRecord(
+            candidate_id=candidate_id,
+            criterion_id=criterion_id,
+            claim_text=claim_text,
+            evidence_ids=tuple(evidence_ids),
+            polarity=item.get("polarity", "POSITIVE"),
+            attribution_claim=item.get("attribution_claim", "SOLE"),
+            transformation_lineage=item.get("transformation_lineage", "ORIGINAL"),
+        ))
+    return claims
+
+
+def _evaluation_payload(payload: Any, *, require_claim: bool) -> tuple[str, list[ClaimRecord]]:
+    if not isinstance(payload, dict) or set(payload) - {"candidate_id", "claims", "criterion_scores", "criterion_rationales", "evaluation_id"}:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "The request must be a JSON object with supported fields only.")
+    candidate_id = payload.get("candidate_id")
+    if not isinstance(candidate_id, str) or not candidate_id.strip() or len(candidate_id) > 64:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "candidate_id must be a short non-empty string.")
+    claims = _evaluation_claim_records(candidate_id, payload.get("claims"))
+    if require_claim and not claims:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "At least one claim is required for claim validation.")
+    return candidate_id, claims
+
+
+def _parse_evaluation_submission(
+    payload: Any,
+    *,
+    require_evaluation_id: bool = False,
+) -> tuple[str, list[ClaimRecord], list[CriterionScoreRecord], dict[str, str], str | None]:
+    candidate_id, claims = _evaluation_payload(payload, require_claim=False)
+    expected_keys = {"candidate_id", "claims", "criterion_scores", "criterion_rationales"}
+    if require_evaluation_id:
+        expected_keys.add("evaluation_id")
+    if set(payload) != expected_keys:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Final evaluation requires claims, criterion_scores, and criterion_rationales.")
+    raw_scores = payload.get("criterion_scores")
+    if not isinstance(raw_scores, list) or len(raw_scores) > 16:
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "criterion_scores must be a bounded JSON array.")
+    scores: list[CriterionScoreRecord] = []
+    allowed = {"criterion_id", "raw_score", "evidence_status", "accepted_evidence_ids", "requires_human_review"}
+    for item in raw_scores:
+        if not isinstance(item, dict) or set(item) != allowed:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Each score must use the documented criterion score fields.")
+        criterion_id = item["criterion_id"]
+        raw_score = item["raw_score"]
+        status = item["evidence_status"]
+        refs = item["accepted_evidence_ids"]
+        review = item["requires_human_review"]
+        if not isinstance(criterion_id, str) or len(criterion_id) > 64:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "Score criterion_id must be a short string.")
+        if raw_score is not None and (isinstance(raw_score, bool) or not isinstance(raw_score, (int, float))):
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "raw_score must be a number or null.")
+        if not isinstance(status, str) or len(status) > 64:
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "evidence_status must be a short string.")
+        if not isinstance(refs, list) or len(refs) > 32 or any(not isinstance(ref, str) or not ref or len(ref) > 128 for ref in refs):
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "accepted_evidence_ids must be a bounded array of IDs.")
+        if not isinstance(review, bool):
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "requires_human_review must be a JSON boolean.")
+        scores.append(CriterionScoreRecord(criterion_id, raw_score, status, tuple(refs), review))
+    rationales = payload.get("criterion_rationales")
+    if not isinstance(rationales, dict) or len(rationales) > 16 or any(
+        not isinstance(key, str) or len(key) > 64 or not isinstance(value, str) or len(value) > _EVALUATION_TEXT_MAX_LENGTH
+        for key, value in rationales.items()
+    ):
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "criterion_rationales must map criterion IDs to bounded text.")
+    if set(rationales) != set(PM_CRITERIA_IDS) or any(not rationale.strip() for rationale in rationales.values()):
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "A non-empty evaluator rationale is required for each PM criterion.")
+    evaluation_id = payload.get("evaluation_id")
+    if require_evaluation_id and (not isinstance(evaluation_id, str) or len(evaluation_id) > 64):
+        raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "evaluation_id must be a UUID string.")
+    if require_evaluation_id:
+        try:
+            if str(uuid.UUID(evaluation_id)) != evaluation_id.lower():
+                raise ValueError
+        except (ValueError, AttributeError, TypeError):
+            raise _DashboardRequestError(400, "INVALID_EVALUATION_INPUT", "evaluation_id must use UUID formatting.") from None
+    return candidate_id, claims, scores, rationales, evaluation_id
+
+
+def _read_local_json_post(handler: BaseHTTPRequestHandler) -> Any:
+    host = handler.headers.get("Host", "")
+    try:
+        host_parts = urlsplit("//" + host)
+    except ValueError:
+        host_parts = None
+    if (
+        host_parts is None
+        or host_parts.hostname not in {"127.0.0.1", "localhost", "::1"}
+        or host_parts.username
+        or host_parts.password
+        or host_parts.path
+        or host_parts.query
+        or host_parts.fragment
+    ):
+        raise _DashboardRequestError(403, "LOCAL_REQUEST_REQUIRED", "Evaluation submissions are accepted only from the local dashboard.")
+    origin = handler.headers.get("Origin")
+    if origin is not None:
+        try:
+            origin_parts = urlsplit(origin)
+        except ValueError:
+            origin_parts = None
+        if (
+            origin_parts is None
+            or origin_parts.scheme != "http"
+            or origin_parts.netloc.lower() != host.lower()
+            or origin_parts.path not in {"", "/"}
+            or origin_parts.query
+            or origin_parts.fragment
+        ):
+            raise _DashboardRequestError(403, "CROSS_ORIGIN_REQUEST_REJECTED", "Evaluation submissions require a same-origin local request.")
+    if handler.headers.get("Transfer-Encoding") is not None:
+        raise _DashboardRequestError(400, "INVALID_REQUEST_BODY", "Transfer-Encoding is not supported for evaluation submissions.")
+    lengths = handler.headers.get_all("Content-Length", [])
+    if len(lengths) != 1:
+        raise _DashboardRequestError(411, "CONTENT_LENGTH_REQUIRED", "A single Content-Length header is required.")
+    try:
+        length = int(lengths[0], 10)
+    except (TypeError, ValueError):
+        raise _DashboardRequestError(400, "INVALID_CONTENT_LENGTH", "Content-Length must be a valid non-negative integer.") from None
+    if length < 0:
+        raise _DashboardRequestError(400, "INVALID_CONTENT_LENGTH", "Content-Length must be a valid non-negative integer.")
+    if length > _EVALUATION_BODY_MAX_BYTES:
+        raise _DashboardRequestError(413, "REQUEST_TOO_LARGE", "Evaluation request bodies are limited to 65536 bytes.")
+    content_type = handler.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+    if content_type != "application/json":
+        raise _DashboardRequestError(415, "JSON_REQUIRED", "Evaluation submissions require application/json.")
+    raw = handler.rfile.read(length)
+    if len(raw) != length:
+        raise _DashboardRequestError(400, "INVALID_REQUEST_BODY", "The request body ended before Content-Length bytes were received.")
+
+    def unique_object(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
+        result: dict[str, Any] = {}
+        for key, value in pairs:
+            if key in result:
+                raise ValueError("duplicate JSON object key")
+            result[key] = value
+        return result
+
+    try:
+        return json.loads(
+            raw.decode("utf-8"),
+            object_pairs_hook=unique_object,
+            parse_constant=lambda _value: (_ for _ in ()).throw(ValueError("invalid JSON constant")),
+        )
+    except (UnicodeError, json.JSONDecodeError, ValueError):
+        raise _DashboardRequestError(400, "MALFORMED_JSON", "The request body must contain valid, unambiguous JSON.") from None
 
 
 def _send_response(
@@ -985,7 +1403,73 @@ def _research_dashboard_handler(repo_root: Path) -> type[BaseHTTPRequestHandler]
             try:
                 parsed = urlsplit(self.path)
                 path = parsed.path
-                if path == "/api/research":
+                if path == "/api/evaluation/catalog":
+                    if parsed.query:
+                        raise _DashboardRequestError(400, "UNEXPECTED_QUERY_PARAMETERS", "This endpoint does not accept query parameters.")
+                    service = _offline_evaluation_service(repo_root)
+                    rubric = json.loads((repo_root / "configs/pm_rubric_v1.json").read_text(encoding="utf-8"))
+                    criteria = [
+                        {"id": item["id"], "name": item["name"], "definition": item["definition"]}
+                        for item in rubric["criteria"]
+                    ]
+                    body = json.dumps({
+                        "candidate_ids": service.candidate_ids,
+                        "criteria": criteria,
+                        "execution_mode": "OFFLINE_DETERMINISTIC_SYNTHETIC",
+                        "execution_authorized": False,
+                        "records_persisted": False,
+                    })
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/evaluation/candidate":
+                    try:
+                        values = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True)
+                    except ValueError:
+                        raise _DashboardRequestError(400, "INVALID_QUERY", "The candidate query is malformed.") from None
+                    if set(values) != {"candidate_id"} or len(values["candidate_id"]) != 1 or not values["candidate_id"][0]:
+                        raise _DashboardRequestError(400, "INVALID_QUERY_PARAMETER", "Exactly one candidate_id is required.")
+                    body = json.dumps(_candidate_extraction(repo_root, values["candidate_id"][0]), ensure_ascii=False)
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/evaluation/evidence":
+                    try:
+                        values = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True)
+                    except ValueError:
+                        raise _DashboardRequestError(400, "INVALID_QUERY", "The evidence query is malformed.") from None
+                    if set(values) != {"candidate_id"} or len(values["candidate_id"]) != 1 or not values["candidate_id"][0]:
+                        raise _DashboardRequestError(400, "INVALID_QUERY_PARAMETER", "Exactly one candidate_id is required.")
+                    service = _offline_evaluation_service(repo_root)
+                    candidate_id = values["candidate_id"][0]
+                    if candidate_id not in service.candidate_ids:
+                        raise _DashboardRequestError(404, "UNKNOWN_CANDIDATE", "The requested synthetic candidate does not exist.")
+                    body = json.dumps({"candidate_id": candidate_id, "evidence": service.candidate_evidence(candidate_id)})
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/evaluation/saved":
+                    if parsed.query:
+                        raise _DashboardRequestError(400, "UNEXPECTED_QUERY_PARAMETERS", "This endpoint does not accept query parameters.")
+                    records = LocalEvaluationStore(repo_root).list_records()
+                    body = json.dumps({"evaluations": records, "execution_authorized": False}, ensure_ascii=False)
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/evaluation/compare":
+                    try:
+                        values = parse_qs(parsed.query, keep_blank_values=True, strict_parsing=True)
+                    except ValueError:
+                        raise _DashboardRequestError(400, "INVALID_QUERY", "The comparison query is malformed.") from None
+                    if set(values) != {"candidate_a", "candidate_b"} or any(len(items) != 1 or not items[0] for items in values.values()):
+                        raise _DashboardRequestError(400, "INVALID_QUERY_PARAMETER", "One candidate_a and one candidate_b are required.")
+                    candidate_a, candidate_b = values["candidate_a"][0], values["candidate_b"][0]
+                    if candidate_a == candidate_b:
+                        raise _DashboardRequestError(400, "INVALID_COMPARISON", "Choose two different candidates to compare.")
+                    records = LocalEvaluationStore(repo_root).list_records()
+                    latest_by_candidate: dict[str, dict[str, Any]] = {}
+                    for record in records:
+                        latest_by_candidate.setdefault(record["candidate_id"], record)
+                    if candidate_a not in latest_by_candidate or candidate_b not in latest_by_candidate:
+                        raise _DashboardRequestError(404, "COMPARISON_EVALUATION_MISSING", "Both candidates need a saved evaluation before comparison.")
+                    body = json.dumps({
+                        "candidates": [latest_by_candidate[candidate_a], latest_by_candidate[candidate_b]],
+                        "execution_authorized": False,
+                    }, ensure_ascii=False)
+                    content_type = "application/json; charset=utf-8"
+                elif path == "/api/research":
                     if parsed.query:
                         raise _DashboardRequestError(
                             400,
@@ -1051,6 +1535,87 @@ def _research_dashboard_handler(repo_root: Path) -> type[BaseHTTPRequestHandler]
                     "INTERNAL_ERROR",
                     "The request could not be completed.",
                 )
+
+        def do_POST(self) -> None:
+            if len(self.path.encode("utf-8", "replace")) > _REQUEST_TARGET_MAX_LENGTH:
+                _send_json_error(self, 414, "REQUEST_TOO_LARGE", "The request target is too large.")
+                return
+            try:
+                if not self.path.startswith("/") or self.path.startswith("//"):
+                    raise _DashboardRequestError(400, "INVALID_REQUEST_TARGET", "Evaluation submissions require an origin-form request target.")
+                parsed = urlsplit(self.path)
+                if parsed.path not in {
+                    "/api/evaluation/candidate",
+                    "/api/evaluation/validate-claims",
+                    "/api/evaluation/submit",
+                    "/api/evaluation/save",
+                }:
+                    self._method_not_allowed()
+                    return
+                if parsed.query or parsed.fragment:
+                    raise _DashboardRequestError(400, "UNEXPECTED_QUERY_PARAMETERS", "Evaluation submissions do not accept query parameters.")
+                payload = _read_local_json_post(self)
+                service = _offline_evaluation_service(repo_root)
+                if parsed.path == "/api/evaluation/candidate":
+                    if not isinstance(payload, dict) or set(payload) != {"candidate_profile"} or not isinstance(payload["candidate_profile"], dict):
+                        raise _DashboardRequestError(400, "INVALID_CANDIDATE_UPLOAD", "Upload one structured candidate profile JSON object.")
+                    uploaded_profile = payload["candidate_profile"]
+                    candidate_id = uploaded_profile.get("candidate_id")
+                    extracted = _candidate_extraction(repo_root, candidate_id) if isinstance(candidate_id, str) else None
+                    source_doc = json.loads((repo_root / "data/candidates/pm_master_profiles_v1.json").read_text(encoding="utf-8"))
+                    expected_profile = next(
+                        (item for item in source_doc["profiles"] if item.get("candidate_id") == candidate_id),
+                        None,
+                    )
+                    if expected_profile is None or uploaded_profile != expected_profile:
+                        raise _DashboardRequestError(422, "CANDIDATE_SOURCE_MISMATCH", "Uploaded profile must exactly match one existing synthetic benchmark profile.")
+                    response = {"candidate": extracted, "execution_authorized": False, "candidate_created": False}
+                    status = 200
+                elif parsed.path == "/api/evaluation/validate-claims":
+                    candidate_id, claims = _evaluation_payload(payload, require_claim=True)
+                    result = service.validate_claims(candidate_id, claims)
+                    response = result
+                    status = 422 if result.get("status") == "VALIDATION_FAILED" else 200
+                elif parsed.path == "/api/evaluation/submit":
+                    candidate_id, claims, scores, rationales, _evaluation_id = _parse_evaluation_submission(payload)
+                    result = service.evaluate_candidate(
+                        candidate_id,
+                        claims,
+                        scores,
+                        criterion_rationales=rationales,
+                    )
+                    response = result
+                    status = 422 if result.get("status") == "VALIDATION_FAILED" else 200
+                else:
+                    candidate_id, claims, scores, rationales, evaluation_id = _parse_evaluation_submission(
+                        payload,
+                        require_evaluation_id=True,
+                    )
+                    result = service.evaluate_candidate(
+                        candidate_id,
+                        claims,
+                        scores,
+                        criterion_rationales=rationales,
+                    )
+                    if result.get("status") == "VALIDATION_FAILED":
+                        response = result
+                        status = 422
+                    else:
+                        response = LocalEvaluationStore(repo_root).save(evaluation_id, result)
+                        status = 201
+                _send_response(self, status, json.dumps(response, ensure_ascii=False), "application/json; charset=utf-8")
+            except DuplicateEvaluationError:
+                _send_json_error(self, 409, "DUPLICATE_EVALUATION", "This evaluation ID was already saved; saved records cannot be overwritten.")
+            except EvaluationStoreError:
+                _send_json_error(self, 409, "EVALUATION_STORE_REJECTED", "The local evaluation record could not be safely saved or verified.")
+            except _DashboardRequestError as exc:
+                _send_json_error(self, exc.status, exc.code, exc.message)
+            except ValueError:
+                _send_json_error(self, 400, "INVALID_EVALUATION_INPUT", "The evaluation request could not be validated.")
+            except _DashboardDataError:
+                _send_json_error(self, 500, "RESEARCH_DATA_INVALID", "Synthetic evaluation inputs could not be loaded or validated.")
+            except Exception:
+                _send_json_error(self, 500, "INTERNAL_ERROR", "The request could not be completed.")
 
     return Handler
 
