@@ -1,0 +1,12 @@
+﻿decision_id,topic,decision_or_rule,status,scope_or_limitation,evidence_or_note
+P6-APP-001,Reviewer arrangement,"Research Lead completes both reviewer working files",APPROVED_PROTOTYPE_ONLY,"Same person; two self-assessment passes, not independent reviews","Decision record dated 2026-12-30"
+P6-APP-002,Identity metadata,"Hide education and employer metadata during scoring",APPROVED,"Bias-reduction measure","Decision record dated 2026-12-30"
+P6-APP-003,Scoring bands,"0; 1-4; 5-8; 9-12; 13-16; 17-19; 20; NULL means insufficient evidence",APPROVED_BANDS,"Overall aggregation formula remains pending; equal criterion weights 12.5%","Decision record dated 2026-12-30"
+P6-APP-004,Baseline versus clarification evidence,"Keep baseline and PM-C4/PM-C8 clarification evidence separate",APPROVED,"Report clarification effects separately","Decision record dated 2026-12-30"
+P6-APP-005,Prototype adjudication,"Research Lead adjudicates score gaps greater than 3 or any status disagreement",APPROVED_PROTOTYPE_ONLY,"Same-person prototype adjudication; unresolved cases stay unresolved; not independent adjudication","Decision record dated 2026-12-30"
+P6-APP-006,Audit and preservation,"Preserve originals; corrections require reason and timestamp; flag incomplete submissions",APPROVED,"Do not silently overwrite submitted files","Decision record dated 2026-12-30"
+P6-APP-007,Prototype acceptance,"48 cells per pass; evidence and justification required; trigger rules applied; same-person limitation disclosed",APPROVED_PROTOTYPE_ONLY,"Does not satisfy independent reviewer requirement or formal research acceptance","Decision record dated 2026-12-30"
+PENDING-AGGREGATION,Overall aggregation,Define and approve how non-triggered cells form a final reference value,PENDING,"Do not calculate final overall scores or rankings until approved","Open gate"
+PENDING-PHASE5,Phase 5 closure,Complete outstanding Phase 5 human dispositions and closure,PENDING,"Phase 5 remains open and blocks formal progression","Open gate"
+PENDING-INDEPENDENCE,Independent review,Independent reviewer requirement,PENDING,"Not met by two passes from one person","Open gate"
+PENDING-EXECUTION,Execution authorization,Any live experiment or Phase 7 activity,NOT_AUTHORIZED,"Execution remains fail-closed; Phase 7 locked","Open gate"
