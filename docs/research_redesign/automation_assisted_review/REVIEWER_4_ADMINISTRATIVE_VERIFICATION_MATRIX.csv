@@ -1,0 +1,6 @@
+check_id,requirement,evidence_found,status,missing_item,authority
+R4-01,Substantive 200-row review,Present in phase_5/independent_reviewer_4/,COMPLETE,None (preserve; do not repeat),Reviewer 4
+R4-02,Reviewer identity & qualifications,REVIEWER_4_IDENTITY_QUALIFICATIONS,PENDING_ADMIN_SIGN_OFF,Research-lead verification,Research Lead
+R4-03,Independence & conflict-of-interest declaration,REVIEWER_4_INDEPENDENCE_AND_ELIGIBILITY,PENDING_ADMIN_SIGN_OFF,Signed/verified declaration,Reviewer 4 / Research Lead
+R4-04,SHA-256 manifest,INDEPENDENT_REVIEWER_4_SHA256_MANIFEST.json (uncommitted),PENDING_CUSTODIAN,Custodian/Lead acceptance,Research Lead
+R4-05,Formal Research-Lead acceptance,None,PENDING,Signed acceptance record,Research Lead

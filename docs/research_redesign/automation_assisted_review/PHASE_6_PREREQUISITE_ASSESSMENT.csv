@@ -1,0 +1,11 @@
+prerequisite_id,requirement,actual_status,missing_evidence,responsible_authority,blocks_execution
+PRQ-A,Phase 5 formal closure,BLOCKED,101 QI + 34 exec + PM03-C10 + 3 provenance + R3 + R4,Research Lead,YES
+PRQ-B,Reviewer 4 administrative acceptance,BLOCKED,Admin/independence sign-off,Research Lead,YES
+PRQ-C,Provenance exceptions,BLOCKED,3 provenance exception dispositions,Custodian / Research Lead,YES
+PRQ-D,Independent human defence code review,BLOCKED,Independent human code review of experiments/defence/,Independent Reviewer,YES
+PRQ-E,Research protocol approval,BLOCKED,Formal protocol sign-off,Research Lead,YES
+PRQ-F,Ablation specification reconciliation,READY_FOR_APPROVAL,Research-lead sign-off on A0B0..A1B1,Research Lead,YES
+PRQ-G,Approved exact model/provider configuration,BLOCKED,Approved config hash,Research Lead,YES
+PRQ-H,Explicit execution authorization,BLOCKED,execution_authorized=true in EXPERIMENT_EXECUTION_GATE.json,Research Lead,YES
+PRQ-I,Prompt and data version freezing,READY_FOR_APPROVAL,pm_master_profiles_v1.json & pm_rubric_v1.json frozen in Phase 0,Research Lead,YES
+PRQ-J,Reproducibility and logging readiness,READY_FOR_APPROVAL,Manifest & audit log schemas implemented,Research Lead,YES

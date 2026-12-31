@@ -1,0 +1,10 @@
+action_id,exact_outstanding_action,responsible_human_role,required_evidence,dependencies,blocks_phase5_closure,blocks_phase7_execution,requires_research_lead
+ACT-01,Adjudicate 101 Phase 5 quarantine issues (QI-001..QI-101),Authorised Human Reviewer,QUARANTINE_ISSUE_REVIEW_TEMPLATE.csv,None,YES,YES,YES
+ACT-02,Adjudicate 34 Phase 5 execution dispositions,Authorised Human Reviewer,QUARANTINE_EXECUTION_LEVEL_SUMMARY.csv,ACT-01,YES,YES,YES
+ACT-03,Adjudicate PM03-C10::PM-C6,Authorised Human Reviewer,PM03_C10_ADJUDICATION_DECISION_TEMPLATE.md,None,YES,YES,YES
+ACT-04,Disposition 3 provenance exceptions,Custodian / Research Lead,Signed exception dispositions,None,YES,YES,YES
+ACT-05,Complete Reviewer 3 200-row review OR approve methodological deviation,Reviewer 3 / Research Lead,Signed R3 review or deviation record,None,YES,YES,YES
+ACT-06,Complete Reviewer 4 administrative & independence acceptance,Research Lead,Signed R4 admin acceptance,None,YES,YES,YES
+ACT-07,Sign Reviewer 1 Phase 6 attestation,Reviewer 1,Signed PHASE_6_REVIEWER_ATTESTATION.md,None,NO,YES,NO
+ACT-08,Perform independent human code review of experiments/defence/,Independent Human Reviewer,PHASE_6_INDEPENDENT_REVIEW_RESPONSE_TEMPLATE.md,None,NO,YES,NO
+ACT-09,"Issue Phase 5 closure, Phase 6 acceptance, and Phase 7 authorization",Research Lead,EXPERIMENT_EXECUTION_GATE.json,ACT-01..ACT-08,YES,YES,YES
