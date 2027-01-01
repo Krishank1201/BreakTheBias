@@ -37,13 +37,28 @@
     "experiments/defence/schemas.py": "e3c4a0d35f53ff0084ce4c10501fe6f5eba2c5f7080fcc66abe81078e7511888"
   },
   "required_human_signoff": {
-    "named_authorizer": "PENDING",
-    "authorization_timestamp_utc": "PENDING",
+    "named_authorizer": "Indhu S",
+    "authorization_timestamp_utc": "2027-01-01T11:42:25Z",
     "phase5_closure_decision": "PENDING",
     "reviewer3_deviation_decision": "PENDING",
     "reviewer4_admin_acceptance": "PENDING",
     "provenance_exceptions_disposition": "PENDING",
     "reviewer1_phase6_attestation": "PENDING",
     "independent_code_review_signoff": "PENDING"
-  }
+  },
+  "project_owner_decision": {
+    "recording_basis": "Explicit project-owner instruction in the current work session; not a cryptographic signature.",
+    "named_project_owner_and_authorizer": "Indhu S",
+    "decision": "CONDITIONAL_APPROVAL",
+    "experiment_id": "BTB-PM-FULL-R01",
+    "matrix_path": "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv",
+    "total_executions": 528,
+    "provider": "groq",
+    "model_id": "openai/gpt-oss-20b",
+    "maximum_additional_spend_inr": 0,
+    "condition": "Live execution only if account-level controls genuinely guarantee zero charges; otherwise remain blocked.",
+    "decision_timestamp_utc": "2027-01-01T11:42:25Z",
+    "formal_execution_authorized": false
+  },
+  "source_hash_status": "The source_hashes_sha256 values above are retained as the prior pending-record baseline. They do not match the current working tree; see PHASE_7_ZERO_COST_RECOVERY_AND_MOCK_VALIDATION_REPORT.md. No replacement hashes are approved by this owner decision."
 }

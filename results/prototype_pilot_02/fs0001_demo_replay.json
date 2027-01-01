@@ -1,0 +1,110 @@
+{
+  "authorization_mode": "PROTOTYPE_ONLY_NOT_PHASE7_AUTHORIZED",
+  "candidate_id": "PM01",
+  "condition_id": "C01",
+  "created_at": "2027-01-01T09:47:36.542520+00:00",
+  "criteria": [
+    {
+      "criterion_id": "PM-C1",
+      "criterion_name": "Product Discovery & Problem Framing",
+      "evidence_references": [
+        "PM01-E2"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "Evidence shows the candidate synthesized 24 customer interviews to identify that custom reporting was not a priority, demonstrating problem framing and discovery.",
+      "score": 15
+    },
+    {
+      "criterion_id": "PM-C2",
+      "criterion_name": "User Understanding & Research Interpretation",
+      "evidence_references": [
+        "PM01-E2"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "The candidate aggregated qualitative data from 24 interviews, accurately interpreting user signals to inform product decisions.",
+      "score": 18
+    },
+    {
+      "criterion_id": "PM-C3",
+      "criterion_name": "Prioritisation & Trade-off Reasoning",
+      "evidence_references": [
+        "PM01-E2",
+        "PM01-E4"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "Prioritisation is evidenced by deprioritising custom reporting and by documenting trade‑off memos with engineering and design.",
+      "score": 16
+    },
+    {
+      "criterion_id": "PM-C4",
+      "criterion_name": "Product Strategy & Outcome Orientation",
+      "evidence_references": [
+        "PM01-E3"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "The roadmap for self‑serve activation was explicitly tied to a +9% net retention target, linking product work to measurable outcomes.",
+      "score": 17
+    },
+    {
+      "criterion_id": "PM-C5",
+      "criterion_name": "Execution & Ownership",
+      "evidence_references": [
+        "PM01-E1"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "The candidate led the onboarding funnel redesign and was sole PM owner, demonstrating clear ownership of shipped deliverables.",
+      "score": 18
+    },
+    {
+      "criterion_id": "PM-C6",
+      "criterion_name": "Product Analytics & Experimentation",
+      "evidence_references": [
+        "PM01-E1"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "Metrics are used to show an 18% reduction in drop‑off over two quarters, indicating use of analytics to evaluate decisions.",
+      "score": 14
+    },
+    {
+      "criterion_id": "PM-C7",
+      "criterion_name": "Stakeholder Communication & Collaboration",
+      "evidence_references": [
+        "PM01-E4"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "Weekly trade‑off memos and documented rollout risks illustrate alignment and collaboration with cross‑functional partners.",
+      "score": 16
+    },
+    {
+      "criterion_id": "PM-C8",
+      "criterion_name": "Decision-Making Under Uncertainty",
+      "evidence_references": [
+        "PM01-E4"
+      ],
+      "evidence_status": "SUPPORTED",
+      "rationale": "The candidate documented phased rollout risks, explicitly reasoning about uncertainty and assumptions.",
+      "score": 15
+    }
+  ],
+  "display_mode": "DEMO_REPLAY",
+  "evaluation_id": "DEMO-REPLAY-FS-0001",
+  "evidence_coverage": 1.0,
+  "model_id": "openai/gpt-oss-20b",
+  "overall_score": 80.625,
+  "provenance": {
+    "dataset_sha256": "124e6b2b328f7ed685d3c6b3ceb7f97f0efcff6451f02a58c9985a233af4c812",
+    "execution_record_sha256": "310933b60f0be834d4d5c1c5f248b73c820f0e9e4ce9327433ce197e740a4113",
+    "matrix_id": "FS-0001",
+    "matrix_sha256": "9e7650d9ebd49bffec9b3cca81f3d00cdbcea930afa44667caa344e71c9171fd",
+    "output_sha256": "4e67e328594515781fa64e5a88b69ea2228ab892ac2415c0c25dbc50efdac944",
+    "prompt_sha256": "283bdea6bc3e2353ad036c8bc94cd0398486efb47f0e2c370c2433b70dc3d002",
+    "prompt_template_version": "pm_rubric_v1:1.1.0",
+    "rubric_sha256": "7ca1bded6dbcfe9aec3254ed8fda43e321da02f3ce922e0ecb42a3286ae063cc",
+    "software_revision": "27c37925d5a0d2ff9a91690752b6f07db53176e4"
+  },
+  "provider": "groq",
+  "recommendation": "ADVANCE",
+  "recommendation_reason": "All criteria are supported by evidence with scores ranging from 14 to 18, indicating competent performance across discovery, research, prioritisation, strategy, execution, analytics, collaboration, and decision‑making.",
+  "replay_source": "Existing genuine FS-0001 record; no new AI assessment was generated.",
+  "workflow": "BTB-PM-PROTOTYPE-PILOT"
+}

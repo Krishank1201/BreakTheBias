@@ -10,11 +10,35 @@ import copy
 import hashlib
 import json
 import math
+import subprocess
 from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CONFIG_PATH = REPO_ROOT / "experiments" / "pm_phase7" / "config.proposed.v1.json"
+EXECUTION_GATE_PATH = REPO_ROOT / "docs" / "research_redesign" / "governance" / "EXPERIMENT_EXECUTION_GATE.json"
+AUTHORIZATION_RECORD_PATH = REPO_ROOT / "docs" / "research_redesign" / "governance" / "RESEARCH_LEAD_AUTHORIZATION_RECORD.pending.json"
+FULL_MATRIX_PATH = REPO_ROOT / "docs" / "research_redesign" / "full_scale_execution" / "COMPLETE_EXPERIMENT_MATRIX.csv"
+REQUIRED_AUTHORIZATION_SOURCES = frozenset({
+    "data/candidates/pm_master_profiles_v1.json",
+    "configs/pm_rubric_v1.json",
+    "configs/baseline_model.yaml",
+    "experiments/pm_round_01/conditions.json",
+    "experiments/pm_round_01/tournament_spec.json",
+    "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv",
+    "experiments/pm_runner.py",
+    "experiments/phase7_engineering.py",
+    "experiments/live_execution.py",
+    "experiments/round_01_pinning.py",
+    "providers/__init__.py",
+    "providers/config.py",
+    "providers/groq_provider.py",
+    "experiments/defence/ablation.py",
+    "experiments/defence/normalization.py",
+    "experiments/defence/validators.py",
+    "experiments/defence/scoring.py",
+    "experiments/defence/schemas.py",
+})
 EXPECTED_CONDITIONS = ("A0", "A1", "A2", "A3")
 EXPECTED_CRITERIA = tuple(f"PM-C{i}" for i in range(1, 9))
 ALLOWED_STATUSES = {
@@ -322,21 +346,99 @@ def phase7_readiness(config: dict[str, Any] | None = None) -> dict[str, Any]:
         for name in ("phase5_forensic_source", "phase6_human_ground_truth")
         if prerequisites.get(name) != "authenticated_approved"
     ]
-    authorized = not missing and prerequisites.get("execution_authorized") is True
+    formal_gate_status = "UNAVAILABLE"
+    formal_gate_authorized = False
+    formal_gate_blockers: list[str] = ["gate_unavailable"]
+    try:
+        formal_gate = json.loads(EXECUTION_GATE_PATH.read_text(encoding="utf-8"))
+        formal_gate_status = str(formal_gate.get("status", "MALFORMED"))
+        formal_gate_blockers = [
+            str(item.get("gate_id", "unknown"))
+            for item in formal_gate.get("requirements", [])
+            if isinstance(item, dict) and item.get("blocking") is True and item.get("status") != "APPROVED"
+        ]
+        formal_gate_authorized = (
+            formal_gate_status == "AUTHORIZED"
+            and formal_gate.get("execution_authorized") is True
+            and not formal_gate_blockers
+        )
+    except (OSError, json.JSONDecodeError, AttributeError, TypeError):
+        formal_gate_status = "UNAVAILABLE_OR_MALFORMED"
+        formal_gate_authorized = False
+        formal_gate_blockers = ["gate_unavailable_or_malformed"]
+    authorized = (
+        not missing
+        and prerequisites.get("execution_authorized") is True
+        and formal_gate_authorized
+    )
     return {
         "engineering_configuration_validated": True,
         "experiment_configuration_status": config["design_status"],
         "research_prerequisites_missing": missing,
+        "formal_execution_gate_status": formal_gate_status,
+        "formal_execution_gate_blockers": formal_gate_blockers,
         "execution_authorized": authorized,
         "research_results_available": False,
     }
 
 
 def require_phase7_execution_authorized(config: dict[str, Any] | None = None) -> None:
-    readiness = phase7_readiness(config)
-    if not readiness["execution_authorized"]:
-        missing = ", ".join(readiness["research_prerequisites_missing"]) or "explicit execution authorization"
-        raise Phase7ExecutionBlockedError(f"Phase 7 research execution is blocked; missing: {missing}.")
+    """Require the central R01 gate; design readiness cannot grant execution."""
+    # `config` remains accepted for caller compatibility, but the proposed AR01
+    # config is not the authorization source for the distinct 528-row R01 matrix.
+    # Only the central governance gate and separate hash-bound authorization can allow it.
+    try:
+        gate = json.loads(EXECUTION_GATE_PATH.read_text(encoding="utf-8"))
+        authorization = json.loads(AUTHORIZATION_RECORD_PATH.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise Phase7ExecutionBlockedError("Authoritative execution gate or authorization record is unavailable or malformed.") from exc
+
+    if gate.get("status") != "AUTHORIZED" or gate.get("execution_authorized") is not True:
+        raise Phase7ExecutionBlockedError("Phase 7 research execution is blocked; authoritative governance gate is not authorized.")
+    blockers = [
+        item.get("gate_id", "unknown")
+        for item in gate.get("requirements", [])
+        if item.get("blocking") is True and item.get("status") != "APPROVED"
+    ]
+    if blockers:
+        raise Phase7ExecutionBlockedError("Phase 7 research execution is blocked; authoritative gate has unresolved requirements: " + ", ".join(blockers) + ".")
+
+    if authorization.get("status") != "APPROVED_FOR_EXECUTION" or authorization.get("execution_authorized") is not True:
+        raise Phase7ExecutionBlockedError("A final research-lead authorization record is not approved for execution.")
+    scope = authorization.get("authorized_scope", {})
+    if (scope.get("experiment_id") != "BTB-PM-FULL-R01"
+            or scope.get("matrix_path") != "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv"
+            or scope.get("total_executions") != 528):
+        raise Phase7ExecutionBlockedError("Authorization scope does not match the complete 528-row Phase 7 matrix.")
+
+    hashes = authorization.get("source_hashes_sha256")
+    if not isinstance(hashes, dict) or not hashes:
+        raise Phase7ExecutionBlockedError("Authorization source hashes are missing.")
+    missing_hashes = sorted(REQUIRED_AUTHORIZATION_SOURCES - set(hashes))
+    if missing_hashes:
+        raise Phase7ExecutionBlockedError("Authorization omits required source hashes: " + ", ".join(missing_hashes) + ".")
+    for relative, expected in hashes.items():
+        source = (REPO_ROOT / relative).resolve()
+        try:
+            source.relative_to(REPO_ROOT)
+            actual = hashlib.sha256(source.read_bytes()).hexdigest()
+        except (ValueError, OSError) as exc:
+            raise Phase7ExecutionBlockedError(f"Authorization source is missing or outside the repository: {relative}.") from exc
+        if not isinstance(expected, str) or actual != expected:
+            raise Phase7ExecutionBlockedError(f"Authorization source hash is stale or mismatched: {relative}.")
+
+    try:
+        head = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, check=True,
+            capture_output=True, text=True, timeout=2,
+        ).stdout.strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise Phase7ExecutionBlockedError("Unable to verify the Git revision bound by authorization.") from exc
+    if authorization.get("git_head_sha") != head:
+        raise Phase7ExecutionBlockedError("Authorization Git revision does not match the current repository HEAD.")
+    matrix_sha = hashlib.sha256(FULL_MATRIX_PATH.read_bytes()).hexdigest()
+    if hashes.get("docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv") != matrix_sha:
+        raise Phase7ExecutionBlockedError("Authorization does not bind the current full-scale matrix hash.")
 
 
 def build_phase7_manifest(config: dict[str, Any] | None = None) -> dict[str, Any]:

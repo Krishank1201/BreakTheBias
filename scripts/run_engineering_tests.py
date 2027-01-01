@@ -47,6 +47,7 @@ ENGINEERING_REGRESSION_TESTS = [
     "tests/test_defence_independent_audit.py",
     "tests/test_final_validation_pipeline.py",
     "tests/test_offline_candidate_evaluation_service.py",
+    "tests/test_judge_demo.py",
     "tests/test_research_intelligence.py",
 ]
 

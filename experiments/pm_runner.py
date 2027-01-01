@@ -17,7 +17,11 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from experiments.round_01_pinning import PINNED_MODEL_ID, PINNED_PROVIDER, enforce_round_01_model_pin
-from experiments.live_execution import authorize_live_execution, live_execution_context
+from experiments.live_execution import (
+    live_execution_context,
+    prototype_live_execution_context,
+    authorize_live_execution,
+)
 from providers.base import ProviderError, ProviderResponse
 from experiments.reproducibility import snapshot_prompt
 
@@ -675,14 +679,20 @@ def run_matrix(
     max_retries: int = 2,
     temperature: float = 0.0,
     max_tokens: int = 2048,
+    prototype_live: bool = False,
 ) -> dict[str, int]:
-    """Execute a validated 528-row matrix with safeguards, execution modes, resume, and fail-closed governance."""
+    """Execute the matrix; prototype_live is a separately labelled one-row pilot."""
     from experiments.defence.ablation import build_ablation_config
     from experiments.defence.scoring import CriterionScoreRecord, deterministic_recommendation
     from experiments.reproducibility import git_provenance, sha256_file
     from providers import generate
 
     rows = load_and_validate_matrix(matrix_path)
+    if prototype_live:
+        rows = rows[:1]
+        if not rows:
+            raise ValueError("Prototype pilot cannot run: matrix is empty.")
+    workflow_id = "BTB-PM-PROTOTYPE-PILOT" if prototype_live else "BTB-PM-FULL-R01"
     assets = load_pm_assets()
     profiles_by_id = {p["candidate_id"]: p for p in assets["profiles"]["profiles"]}
     conds_by_id = {c["condition_id"]: c for c in assets["conditions"]["conditions"]}
@@ -692,8 +702,8 @@ def run_matrix(
     executions_jsonl = output_dir / "executions.jsonl"
     completed_ids = load_completed_matrix_ids(executions_jsonl)
 
-    if provider_fn is None:
-        authorize_live_execution(provider=PINNED_PROVIDER, model=PINNED_MODEL_ID, workflow_id="BTB-PM-FULL-R01")
+    if provider_fn is None and not prototype_live:
+        authorize_live_execution(provider=PINNED_PROVIDER, model=PINNED_MODEL_ID, workflow_id=workflow_id)
 
     git_info = git_provenance(REPO_ROOT)
     static_hashes = {
@@ -818,12 +828,12 @@ def run_matrix(
 
         for attempt in range(max_retries + 1):
             attempts = attempt + 1
-            if provider_fn is None:
+            if provider_fn is None and not prototype_live:
                 authorize_live_execution(
                     provider=PINNED_PROVIDER,
                     model=PINNED_MODEL_ID,
                     execution_id=mid,
-                    workflow_id="BTB-PM-FULL-R01",
+                    workflow_id=workflow_id,
                 )
             try:
                 if provider_fn is not None:
@@ -834,7 +844,18 @@ def run_matrix(
                         row=row,
                     )
                 else:
-                    with live_execution_context(execution_id=mid, workflow_id="BTB-PM-FULL-R01"):
+                    context_manager = (
+                        prototype_live_execution_context(
+                            execution_id=mid,
+                            workflow_id=workflow_id,
+                        )
+                        if prototype_live
+                        else live_execution_context(
+                            execution_id=mid,
+                            workflow_id=workflow_id,
+                        )
+                    )
+                    with context_manager:
                         resp = generate(
                             provider=PINNED_PROVIDER,
                             model=PINNED_MODEL_ID,
@@ -903,6 +924,12 @@ def run_matrix(
         entry = {
             "matrix_id": mid,
             "execution_id": mid,
+            "execution_authorization_mode": (
+                "MOCK_ONLY_NOT_RESEARCH" if provider_fn is not None else
+                "PROTOTYPE_ONLY_NOT_PHASE7_AUTHORIZED" if prototype_live else "FORMAL_PHASE7"
+            ),
+            "provider_invocation_kind": "MOCK_PROVIDER" if provider_fn is not None else "LIVE_PROVIDER",
+            "research_evidence": provider_fn is None and not prototype_live,
             "execution_type": exec_type,
             "candidate_id": row["candidate_id"],
             "criterion_scope": row["criterion_scope"],
@@ -962,6 +989,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--matrix", required=True, help="Path to COMPLETE_EXPERIMENT_MATRIX.csv")
     parser.add_argument("--output-dir", required=True, help="Directory for execution outputs")
     parser.add_argument("--dry-run", action="store_true", help="Validate matrix without calling providers")
+    parser.add_argument(
+        "--prototype-live",
+        action="store_true",
+        help="Run exactly one live prototype row, separately from Phase 7 authorization",
+    )
     args = parser.parse_args(argv)
 
     rows = load_and_validate_matrix(Path(args.matrix))
@@ -969,7 +1001,11 @@ def main(argv: list[str] | None = None) -> int:
         print(f"DRY_RUN_VALID: {len(rows)} unique matrix rows validated.")
         return 0
 
-    summary = run_matrix(Path(args.matrix), Path(args.output_dir))
+    summary = run_matrix(
+        Path(args.matrix),
+        Path(args.output_dir),
+        prototype_live=args.prototype_live,
+    )
     print(json.dumps(summary))
     return 0
 

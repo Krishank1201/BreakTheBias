@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{CSRF_TOKEN}}">
+  <title>BreakTheBias | Judge Demo</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">BreakTheBias<span>JUDGE DEMO</span></a>
+  <div class="offline-pill"><i></i> FREE_ONLY prototype mode</div>
+</header>
+<main class="shell">
+  <section class="hero">
+    <div class="eyebrow">SYNTHETIC PM ASSESSMENT</div>
+    <h1>See the evidence behind every assessment.</h1>
+    <p>BreakTheBias explores how structured, evidence-linked product management assessments can make evaluation more transparent. This demo runs one fixed synthetic candidate through the existing eight-criterion prototype workflow.</p>
+    <div class="disclaimer"><strong>Prototype output</strong><span>This is not a validated hiring decision and must not be used to make one.</span></div>
+    <div class="actions">
+      <button id="run-button" class="primary-button" type="button">Run one free-tier synthetic assessment <span aria-hidden="true">→</span></button>
+      <button id="replay-button" class="secondary-button" type="button">View existing FS-0001 demo replay</button>
+    </div>
+    <p class="muted">Live use is limited by this demo's daily cap and Groq's account quota. If free access is unavailable, use the replay; it displays the existing FS-0001 result and does not generate a new assessment.</p>
+    <p id="run-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section id="candidate-section" class="panel">
+    <div class="section-heading"><div><div class="eyebrow">FIXED DEMO INPUT</div><h2 id="candidate-title">Loading synthetic profile…</h2></div><span class="tag">PM01 · C01</span></div>
+    <p class="muted">The candidate and condition are preselected. Candidate education and employer prestige are not displayed as competence evidence.</p>
+    <div id="evidence-list" class="evidence-grid"></div>
+  </section>
+
+  <section id="result-section" class="panel result-panel" hidden>
+    <div class="section-heading"><div><div class="eyebrow">COMPLETED ASSESSMENT</div><h2>Prototype result</h2></div><span id="result-id" class="tag"></span></div>
+    <div id="result-summary" class="summary-grid"></div>
+    <p id="result-disclaimer" class="disclaimer compact"><strong>Prototype output</strong><span>AI-generated assessment output; not a validated hiring decision.</span></p>
+    <h3>Criterion results</h3>
+    <div id="criteria-list" class="criteria-list"></div>
+    <details class="provenance"><summary>Assessment provenance</summary><pre id="provenance"></pre></details>
+  </section>
+
+  <section id="human-benchmark-section" class="panel human-panel">
+    <div class="section-heading"><div><div class="eyebrow">EXISTING PHASE 6 WORK</div><h2>Completed human-review benchmark</h2></div><span class="tag">Prototype records</span></div>
+    <p class="muted">These are existing Reviewer 1 and Reviewer 2 baseline-profile assessments, plus recorded Phase 6 prototype adjudications. They are not reviews of the FS-0001 AI run. Reviewer CSVs do not record a condition ID; AI comparison is limited to PM01/C01 criteria where candidate and exact evidence references match. Each criterion has equal weight; combined scores average available R1/R2 numeric scores, omit NULL, and require at least 6/8 criteria. Equal overall scores receive equal ranks. Adjudications remain separate and never enter the reviewer average.</p>
+    <div class="benchmark-controls"><label for="human-candidate-select">Show baseline human assessments for</label><select id="human-candidate-select"></select></div>
+    <p id="human-benchmark-status" class="status" role="status" aria-live="polite">Loading existing human assessment records…</p>
+    <div id="human-overall-summary" class="summary-grid"></div>
+    <h3>Combined human benchmark scores</h3>
+    <div class="table-wrap"><table class="human-table ranking-table"><thead><tr><th>Candidate</th><th>Human overall (0–20)</th><th>Coverage</th><th>Rank</th><th>Scoring status</th></tr></thead><tbody id="human-ranking-body"></tbody></table></div>
+    <h3>Criterion-level human results</h3>
+    <div class="table-wrap"><table class="human-table"><thead><tr><th>Criterion</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Combined human</th><th>Phase 6 adjudication</th><th>FS-0001 comparison</th></tr></thead><tbody id="human-table-body"></tbody></table></div>
+    <p class="benchmark-footnote">Attributions are shown as recorded in the source files: Reviewer 1 <code>INDHU_S_01</code>, Reviewer 2 <code>reviewer_02</code>, adjudicator <code>INDHU_ADJ_01</code>. Phase 6 is marked PROTOTYPE_COMPLETE; its records are not formal research validation or ground truth.</p>
+  </section>
+
+  <footer>Offline-first web interface · Fixed synthetic benchmark · Prototype execution is separate from Phase 7 authorization</footer>
+</main>
+</body>
+</html>

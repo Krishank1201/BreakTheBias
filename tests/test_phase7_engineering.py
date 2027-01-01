@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 from pathlib import Path
+import subprocess
 import subprocess
 import sys
 
@@ -55,6 +57,8 @@ def test_phase7_proposed_config_is_valid_and_explicitly_blocked():
     readiness = phase7_readiness(config)
     assert readiness["engineering_configuration_validated"] is True
     assert readiness["execution_authorized"] is False
+    assert readiness["formal_execution_gate_status"] == "FAIL_CLOSED"
+    assert len(readiness["formal_execution_gate_blockers"]) == 14
     assert readiness["research_results_available"] is False
     assert set(readiness["research_prerequisites_missing"]) == {
         "phase5_forensic_source",
@@ -78,6 +82,53 @@ def test_readiness_cli_reports_blocked_without_execution():
     assert payload["engineering_configuration_validated"] is True
     assert payload["execution_authorized"] is False
     assert payload["research_results_available"] is False
+
+
+def test_formal_authorization_cannot_be_granted_by_engineering_config_alone(monkeypatch):
+    # Even a synthetic in-memory config saying ready cannot override the
+    # authoritative governance gate or pending authorization record.
+    config = load_phase7_config()
+    config["research_prerequisites"]["phase5_forensic_source"] = "authenticated_approved"
+    config["research_prerequisites"]["phase6_human_ground_truth"] = "authenticated_approved"
+    config["research_prerequisites"]["execution_authorized"] = True
+    monkeypatch.setattr(
+        "experiments.phase7_engineering.EXECUTION_GATE_PATH",
+        Path(__file__).resolve().parents[1] / "docs/research_redesign/governance/EXPERIMENT_EXECUTION_GATE.json",
+    )
+    with pytest.raises(Phase7ExecutionBlockedError, match="authoritative governance gate is not authorized"):
+        require_phase7_execution_authorized(config)
+
+
+def test_formal_gate_still_rejects_stale_hashes_in_authorized_test_fixture(tmp_path, monkeypatch):
+    import experiments.phase7_engineering as phase7
+
+    root = Path(__file__).resolve().parents[1]
+    gate = json.loads((root / "docs/research_redesign/governance/EXPERIMENT_EXECUTION_GATE.json").read_text())
+    gate["status"] = "AUTHORIZED"
+    gate["execution_authorized"] = True
+    for requirement in gate["requirements"]:
+        requirement["status"] = "APPROVED"
+    gate_path = tmp_path / "gate.json"
+    gate_path.write_text(json.dumps(gate), encoding="utf-8")
+
+    authorization = json.loads((root / "docs/research_redesign/governance/RESEARCH_LEAD_AUTHORIZATION_RECORD.pending.json").read_text())
+    authorization["status"] = "APPROVED_FOR_EXECUTION"
+    authorization["execution_authorized"] = True
+    authorization["git_head_sha"] = subprocess.run(
+        ["git", "rev-parse", "HEAD"], cwd=root, check=True, capture_output=True, text=True
+    ).stdout.strip()
+    authorization["source_hashes_sha256"] = {
+        relative: hashlib.sha256((root / relative).read_bytes()).hexdigest()
+        for relative in phase7.REQUIRED_AUTHORIZATION_SOURCES
+    }
+    authorization["source_hashes_sha256"]["docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv"] = "0" * 64
+    authorization_path = tmp_path / "authorization.json"
+    authorization_path.write_text(json.dumps(authorization), encoding="utf-8")
+    monkeypatch.setattr(phase7, "EXECUTION_GATE_PATH", gate_path)
+    monkeypatch.setattr(phase7, "AUTHORIZATION_RECORD_PATH", authorization_path)
+
+    with pytest.raises(Phase7ExecutionBlockedError, match="source hash is stale or mismatched"):
+        phase7.require_phase7_execution_authorized()
 
 
 @pytest.mark.parametrize(

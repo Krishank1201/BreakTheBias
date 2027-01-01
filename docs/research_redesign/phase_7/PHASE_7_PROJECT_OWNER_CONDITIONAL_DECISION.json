@@ -1,0 +1,23 @@
+{
+  "record_id": "BTB-PM-FULL-R01-OWNER-DECISION-20270101",
+  "recording_basis": "Explicit project-owner instruction in the current BreakTheBias work session; this JSON is a faithful administrative record and not a cryptographic signature.",
+  "project_owner_decision": {
+    "named_project_owner_and_authorizer": "Indhu S",
+    "experiment_id": "BTB-PM-FULL-R01",
+    "matrix_path": "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv",
+    "intended_row_count": 528,
+    "provider": "groq",
+    "model_id": "openai/gpt-oss-20b",
+    "maximum_additional_spend_inr": 0,
+    "decision": "CONDITIONAL_APPROVAL",
+    "condition": "Live execution may occur only after account-level controls genuinely guarantee that Groq access cannot incur any charge. If zero-cost use cannot be verified, execution must remain blocked.",
+    "decision_timestamp_utc": "2027-01-01T11:37:16Z"
+  },
+  "authorization_effect": {
+    "execution_authorized": false,
+    "formal_phase7_gate_satisfied": false,
+    "live_provider_calls_performed": false,
+    "reason": "This owner decision does not satisfy independent approvals, phase prerequisites, hash-bound formal authorization, or the zero-charge account-level requirement."
+  },
+  "other_required_signoffs": "Remain pending in docs/research_redesign/governance/RESEARCH_LEAD_AUTHORIZATION_RECORD.pending.json; none are represented as approved by this record."
+}

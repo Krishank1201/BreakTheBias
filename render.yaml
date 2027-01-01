@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: breakthebias-judge-demo
+    runtime: python
+    plan: free
+    buildCommand: pip install .
+    startCommand: python judge_demo.py
+    healthCheckPath: /healthz
+    envVars:
+      - key: BTB_OPERATING_MODE
+        value: FREE_ONLY
+      - key: BTB_FREE_DAILY_REQUEST_LIMIT
+        value: "3"
+      - key: BTB_FREE_OUTPUT_TOKEN_CAP
+        value: "512"
+      - key: BTB_JUDGE_COOLDOWN_SECONDS
+        value: "60"
+      - key: BTB_JUDGE_DATA_DIR
+        value: /tmp/breakthebias-judge-demo
+      - key: BTB_JUDGE_COOKIE_SECURE
+        value: "1"
+      - key: BTB_GROQ_FREE_PLAN_CONFIRMED
+        value: "no"

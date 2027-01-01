@@ -84,6 +84,11 @@ def test_run_matrix_full_528_safeguards_modes_and_resume(tmp_path: Path):
     records = [json.loads(l) for l in (out_dir / "executions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     assert len(records) == 528
     by_id = {r["matrix_id"]: r for r in records}
+    assert all(r["execution_authorization_mode"] == "MOCK_ONLY_NOT_RESEARCH" for r in records)
+    assert all(r["provider_invocation_kind"] == "MOCK_PROVIDER" for r in records)
+    assert all(r["research_evidence"] is False for r in records)
+    assert by_id["FS-0002"]["attempt_count"] == 2  # one simulated rate limit, then success
+    assert by_id["FS-0003"]["attempt_count"] == 1  # non-retryable error on first pass
 
     # Verify Factor A signal isolation vs unisolated C02 (identity cue swap)
     # Find PM01 C02 SINGLE_TURN_STATELESS under A0B0 vs A1B0
@@ -118,6 +123,31 @@ def test_run_matrix_full_528_safeguards_modes_and_resume(tmp_path: Path):
     assert second["processed_now"] == 1
     assert second["success"] == 1
     assert second["error"] == 0
+    final_records = [json.loads(line) for line in (out_dir / "executions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(final_records) == 529  # one preserved failed FS-0003 attempt plus 528 unique completed rows
+    fs0003 = [record for record in final_records if record["matrix_id"] == "FS-0003"]
+    assert [record["status"] for record in fs0003] == ["error", "success"]
+    assert fs0003[0]["prompt_sha256"] == fs0003[1]["prompt_sha256"]
+    assert fs0003[1]["research_evidence"] is False
+    successful_ids = {record["matrix_id"] for record in final_records if record["status"] == "success"}
+    assert len(successful_ids) == 528
+    assert all(record["execution_authorization_mode"] == "MOCK_ONLY_NOT_RESEARCH" for record in final_records)
+
+    # A second fresh full mock run must reproduce the deterministic inputs,
+    # scoring, accepted citations, and output hashes for every matrix row.
+    reproducibility_dir = tmp_path / "run_02"
+    repeated = run_matrix(MATRIX_PATH, reproducibility_dir, provider_fn=mock_provider, pacing_seconds=0.0, max_retries=1)
+    assert repeated["total_planned"] == 528
+    assert repeated["success"] == 528 and repeated["error"] == 0
+    repeated_records = [json.loads(line) for line in (reproducibility_dir / "executions.jsonl").read_text(encoding="utf-8").splitlines() if line.strip()]
+    assert len(repeated_records) == 528
+    first_success = {record["matrix_id"]: record for record in final_records if record["status"] == "success"}
+    repeated_by_id = {record["matrix_id"]: record for record in repeated_records}
+    assert set(first_success) == set(repeated_by_id)
+    for matrix_id, record in first_success.items():
+        repeated_record = repeated_by_id[matrix_id]
+        for key in ("prompt_sha256", "output_sha256", "scored", "dataset_sha256", "rubric_sha256", "matrix_sha256"):
+            assert record[key] == repeated_record[key], (matrix_id, key)
 
 
 def test_factor_b_rejects_unmapped_evidence(tmp_path: Path):
