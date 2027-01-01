@@ -1,0 +1,11 @@
+prerequisite_id,current_status,evidence_available,exact_remaining_requirement,responsible_role,dependencies,can_run_in_parallel,requires_human_decision
+PRQ-A,BLOCKED,101 QI + 34 exec + PM03-C10 + 3 provenance + R3 + R4,Phase 5 closure sign-off,Research Lead,None,NO,YES
+PRQ-B,BLOCKED,R4 200-row review complete,Admin/independence sign-off,Research Lead,None,YES,YES
+PRQ-C,BLOCKED,3 provenance exceptions documented,Custodian/Lead dispositions,Custodian / Research Lead,None,YES,YES
+PRQ-D,BLOCKED,AI-assisted internal audit + 39/39 unit tests,Independent human code review of experiments/defence/,Independent Reviewer,None,YES,YES
+PRQ-E,BLOCKED,Protocol & conditions frozen in Phase 0,Formal protocol sign-off,Research Lead,PRQ-A,NO,YES
+PRQ-F,READY_FOR_APPROVAL,A0B0..A1B1 frozen in ablation.py,Research-Lead sign-off,Research Lead,None,YES,YES
+PRQ-G,BLOCKED,Provider adapters implemented,Approved exact model/provider config hash,Research Lead,None,YES,YES
+PRQ-H,BLOCKED,EXPERIMENT_EXECUTION_GATE.json=FAIL_CLOSED,Explicit execution_authorized=true,Research Lead,PRQ-A..PRQ-G,NO,YES
+PRQ-I,READY_FOR_APPROVAL,pm_master_profiles_v1.json & pm_rubric_v1.json frozen,Research-Lead sign-off,Research Lead,None,YES,YES
+PRQ-J,READY_FOR_APPROVAL,Manifest & audit log schemas implemented,Research-Lead sign-off,Research Lead,None,YES,YES
