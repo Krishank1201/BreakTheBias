@@ -11,8 +11,10 @@ import pytest
 from providers import generate
 from providers.base import (
     AuthenticationError,
+    NetworkTimeoutError,
     ProviderConfigError,
     ProviderResponse,
+    QuotaExhaustedError,
     redact_secrets,
 )
 from providers.config import get_provider_config
@@ -112,11 +114,42 @@ def test_gemini_response_normalization():
 
     assert isinstance(resp, ProviderResponse)
     assert resp.provider == "gemini"
-    assert resp.model_id == "gemini-2.5-flash"
+    assert resp.model_id == "gemini-3.8-flash"
     assert resp.response_text == "OK"
     assert resp.request_id == "req_gem_456"
     assert resp.usage == {"prompt_tokens": 8, "completion_tokens": 1, "total_tokens": 9}
     assert resp.api_method == "models.generate_content"
+
+
+def test_gemini_adapter_requests_json_schema_and_bounds_sdk_timeout():
+    mock_resp = SimpleNamespace(text='{"ok":true}', response_id="req_schema", usage_metadata=None)
+    schema = {"type": "object", "properties": {"ok": {"type": "boolean"}}, "required": ["ok"]}
+    with patch("providers.gemini_provider.genai.Client") as client_cls:
+        mock_client = MagicMock()
+        mock_client.models.generate_content.return_value = mock_resp
+        client_cls.return_value = mock_client
+        adapter = GeminiProvider(api_key="AIza_test_key_0000")
+        result = adapter.generate("Return JSON", max_tokens=256, timeout=7, max_retries=0, response_json_schema=schema)
+    assert result.response_text == '{"ok":true}'
+    assert client_cls.call_args.kwargs["http_options"].timeout == 7000
+    config = mock_client.models.generate_content.call_args.kwargs["config"]
+    assert config.response_mime_type == "application/json"
+    assert config.response_json_schema == schema
+    assert config.max_output_tokens == 256
+
+
+@pytest.mark.parametrize(
+    ("exception", "expected_type"),
+    [
+        (type("ProviderFailure", (Exception,), {"code": 401})("invalid API key"), AuthenticationError),
+        (type("ProviderFailure", (Exception,), {"code": 429})("quota exceeded"), QuotaExhaustedError),
+        (type("ProviderFailure", (Exception,), {"code": 408})("request timed out"), NetworkTimeoutError),
+    ],
+)
+def test_gemini_provider_classifies_auth_quota_and_timeout_without_calling_api(exception, expected_type):
+    adapter = GeminiProvider(api_key="AIza_test_key_0000")
+    classified = adapter._classify_error(exception)
+    assert isinstance(classified, expected_type)
 
 
 def test_no_accidental_provider_fallback():

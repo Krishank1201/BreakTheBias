@@ -41,7 +41,7 @@ class GeminiProvider(BaseProvider):
     provider_name = "gemini"
     api_method = "models.generate_content"
 
-    def __init__(self, api_key: str, default_model: str = "gemini-2.5-flash") -> None:
+    def __init__(self, api_key: str, default_model: str = "gemini-3.8-flash") -> None:
         authorize_live_execution(provider=self.provider_name, model=default_model)
         if genai is None or types is None:
             raise ProviderError(
@@ -80,15 +80,21 @@ class GeminiProvider(BaseProvider):
         max_tokens: int = 1024,
         timeout: float = 30.0,
         max_retries: int = 2,
+        response_json_schema: dict | None = None,
     ) -> ProviderResponse:
         target_model = model or self.default_model
         authorize_live_execution(provider=self.provider_name, model=target_model)
-        client = genai.Client(api_key=self._api_key)
+        client = genai.Client(
+            api_key=self._api_key,
+            http_options=types.HttpOptions(timeout=max(1, int(timeout * 1000))),
+        )
         sdk_version = _get_genai_version()
 
         config = types.GenerateContentConfig(
             temperature=temperature,
             max_output_tokens=max_tokens,
+            response_mime_type="application/json" if response_json_schema is not None else None,
+            response_json_schema=response_json_schema,
         )
 
         last_err: Optional[ProviderError] = None

@@ -59,7 +59,7 @@ def get_provider_config(provider: str, env_path: Path | None = None) -> Provider
     model_env = p_cfg.get("model_env", f"{normalized.upper()}_MODEL")
     default_model = p_cfg.get(
         "default_model",
-        "llama-3.1-8b-instant" if normalized == "groq" else "gemini-2.5-flash",
+        "llama-3.1-8b-instant" if normalized == "groq" else "gemini-3.8-flash",
     )
 
     api_key = os.getenv(api_key_env, "").strip()

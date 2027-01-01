@@ -3,14 +3,18 @@ services:
     name: breakthebias-judge-demo
     runtime: python
     plan: free
-    buildCommand: pip install --no-deps .
+    buildCommand: pip install .
     startCommand: python judge_demo.py
     healthCheckPath: /healthz
     envVars:
       - key: BTB_OPERATING_MODE
-        value: OFFLINE_ONLY
-      - key: BTB_OFFLINE_DAILY_REQUEST_LIMIT
+        value: GEMINI_PRIMARY_WITH_OFFLINE_FALLBACK
+      - key: BTB_GEMINI_DAILY_REQUEST_LIMIT
         value: "3"
+      - key: BTB_GEMINI_MAX_OUTPUT_TOKENS
+        value: "2048"
+      - key: BTB_GEMINI_TIMEOUT_SECONDS
+        value: "25"
       - key: BTB_JUDGE_COOLDOWN_SECONDS
         value: "60"
       - key: BTB_JUDGE_DATA_DIR

@@ -1,40 +1,43 @@
-# BreakTheBias judge demo — offline Render Free deployment
+# BreakTheBias judge demo deployment
 
-The public judge demo evaluates the fixed PM01 synthetic profile using a deterministic Python rule engine. It reads the repository's candidate evidence and eight-criterion PM rubric, validates evidence ownership and relevance with the existing offline defence validators, and submits criterion records to the project's existing scorer. The scoring rules are explicit prototype cues, not validated research findings. New runs are not AI-generated.
-
-## What the service does
-
-- `POST /api/run` computes a new result locally without Groq, another provider, an API key, or an internet request. Each successful run receives a new UUID and UTC timestamp and is saved to the existing local SQLite result store.
-- Results show all eight criteria, rubric anchor, evidence references, status, rationale, equal-weight overall score, coverage, recommendation, and hashes/version provenance. Unsupported criteria abstain as `INSUFFICIENT_EVIDENCE`; missing evidence is never changed to zero.
-- `GET /api/demo-replay` remains a separate read-only display of the genuine FS-0001 result. Its pinned artifact integrity check remains in place; the historical result is not used as a new assessment.
-- Existing Phase 6 human reviewer assessments, combined scores, attributions, adjudications, and evidence-matched comparisons remain separate and unchanged. The benchmark does not represent reviews of newly generated assessments.
-- Phase 7 authorization remains false. The prototype does not execute the research matrix.
+The judge demo uses Gemini as its primary assessment provider only when the server process has `GEMINI_API_KEY`. Without that variable, it uses the deterministic offline rule-based prototype. A Gemini authentication, quota, network, or output-validation failure produces an explicitly labelled offline fallback result with only the error category recorded. The browser never receives the key. Both methods assess the fixed PM01 synthetic candidate against the repository's existing eight-criterion PM rubric; Gemini results are validated by the existing PM runner and defence evidence checks.
 
 ## Deploy on Render Free
 
-1. Create a Render Web Service from the repository and select the Free instance type. Do not attach a paid disk or database.
-2. Use the repository `render.yaml` Blueprint. It sets `plan: free`, installs the project without optional provider dependencies (`pip install --no-deps .`), runs `python judge_demo.py`, and checks `/healthz`. Render supplies `PORT`; the app binds to it.
-3. Do not add API keys or provider variables. `BTB_OPERATING_MODE` is fixed to `OFFLINE_ONLY`.
-4. After deploy, check `/healthz`, the candidate evidence panel, the human benchmark panel, run a synthetic assessment, open its result, and separately open the FS-0001 replay.
+1. Create a Render Web Service for this repository and select the Free plan. Keep the checked-in `render.yaml` Blueprint.
+2. In Render's service environment settings, add `GEMINI_API_KEY` as a secret. Do not put the key in `render.yaml`, source files, browser storage, build arguments, or logs. If no key is configured, the app remains usable with the offline rule engine.
+3. Keep `BTB_OPERATING_MODE=GEMINI_PRIMARY_WITH_OFFLINE_FALLBACK`. Render supplies `PORT`; the configured start command is `python judge_demo.py` and the health check is `/healthz`.
+4. No Groq key, database, paid Render disk, or other provider is required. The SQLite result and usage stores are local and ephemeral on Render Free; newly generated evaluations, throttling counts, and usage rows can be lost after restart, spin-down, or redeploy. FS-0001 and the Phase 6 benchmark remain read-only repository inputs.
 
-## Environment variables
+## Server environment variables
 
-| Variable | Blueprint value/default | Purpose |
+| Name | Blueprint/default | Purpose |
 |---|---:|---|
-| `BTB_OPERATING_MODE` | `OFFLINE_ONLY` | The app rejects other modes. |
-| `BTB_OFFLINE_DAILY_REQUEST_LIMIT` | `3` | Per-instance UTC-day request cap, 1–100. |
-| `BTB_JUDGE_COOLDOWN_SECONDS` | `60` | Minimum delay between assessment attempts. |
-| `BTB_JUDGE_DATA_DIR` | `/tmp/breakthebias-judge-demo` | Local SQLite result store and throttle state. |
+| `GEMINI_API_KEY` | unset | Optional server-side credential. If present, Gemini is primary. If absent, the offline fallback runs. Configure it as a secret only. |
+| `BTB_OPERATING_MODE` | `GEMINI_PRIMARY_WITH_OFFLINE_FALLBACK` | Fixed app mode; Phase 7 authorization remains false. |
+| `BTB_GEMINI_DAILY_REQUEST_LIMIT` | `3` | Per-instance daily attempt limit, accepted range 1–100. |
+| `BTB_GEMINI_MAX_OUTPUT_TOKENS` | `2048` | Output token cap, accepted range 256–4096. |
+| `BTB_GEMINI_TIMEOUT_SECONDS` | `25` | Provider request timeout, accepted range 1–60. |
+| `BTB_JUDGE_COOLDOWN_SECONDS` | `60` | Minimum delay between requests. |
+| `BTB_JUDGE_DATA_DIR` | `/tmp/breakthebias-judge-demo` | Local SQLite results, throttle state, and sanitized provider usage metadata. |
 | `BTB_JUDGE_COOKIE_SECURE` | `1` | Secure CSRF cookie behind HTTPS. |
-| `BTB_JUDGE_SESSION_SECRET` | optional | Stable CSRF signing secret; if omitted, generated on startup and sessions reset on restart. |
+| `BTB_JUDGE_SESSION_SECRET` | optional | Stable CSRF signing secret; if omitted, sessions reset on restart. |
 | `PORT` | supplied by Render | HTTP port. |
 
-No Groq environment variable is read by the judge app. The Render build does not install provider extras. No hosted database, paid service, or external inference API is used.
+The backend fixes the model to `gemini-3.8-flash`, requests JSON Schema output, sets temperature to zero, and performs no retry. It logs only provider/model, success or a classified error type, token usage when returned, and the timestamp. It does not store API keys, prompts, raw responses, or expose provider usage records through an HTTP route.
 
-## Persistence and limits
+## Cost and data terms
 
-Render Free has ephemeral local storage. Newly generated results and the daily request counter may be lost on restart, spin-down, or redeploy. The counter is a convenience throttle, not a durable global quota. The checked-in synthetic profile, rubric, human benchmark source files, and genuine replay are read-only inputs. Do not rely on fresh results being durable.
+Google's current model list marks `gemini-3.8-flash` as stable. The Gemini pricing page currently lists free-tier input and output as free of charge and paid-tier rates of $1.50 per million input tokens and $7.50 per million output tokens starting January 1, 2027. Free-tier requests may be used to improve Google products. Verify the actual project tier and terms in Google AI Studio before configuring a key. This code does not enable billing or create a Google project; application-side caps cannot guarantee zero cost if an operator supplies a key whose project has paid billing enabled. Do not configure a paid-billing key if the project must remain at zero cost.
 
-## Honest scope
+If Google rejects the key, reports quota/rate limits, times out, or returns schema-invalid output, the interface reports the category and displays a new `OFFLINE_RULE_BASED_FALLBACK` result computed by the existing offline engine. It is not presented as Gemini output. No automatic retries occur. Removing the server key selects the offline rule engine directly without an attempted provider call.
 
-`OFFLINE_RULE_BASED_PROTOTYPE` is a deterministic cue-to-rubric-anchor mapping using representative values from the project's prototype score bands. The source rubric is provisional and qualitative, so these numerical mappings are transparent engineering choices, not an approved or validated scoring model. Results do not constitute hiring decisions, formal research results, reviewer agreement, or Phase 7 execution.
+## Prototype boundaries
+
+- Gemini output is labelled `GEMINI_STRUCTURED_PROTOTYPE`, not a validated hiring decision or formal research result.
+- The existing PM scoring validator, candidate evidence allowlist, attribution checks, and evidence-to-criterion map are applied before saving.
+- `execution_authorized` remains false. The provider call is scoped to the existing `BTB-PM-PROTOTYPE-PILOT` prototype context and does not authorize Phase 7 or its matrix.
+- The genuine FS-0001 replay remains a separate integrity-checked read-only display. Existing Reviewer 1/2 records, combined scores, adjudications, and compatibility-limited comparison remain separate.
+- Render Free storage is ephemeral. Do not rely on newly created result records surviving service restarts.
+
+Model references: [Google Gemini models](https://ai.google.dev/gemini-api/docs/models), [structured output](https://ai.google.dev/gemini-api/docs/structured-output), and [pricing](https://ai.google.dev/gemini-api/docs/pricing).

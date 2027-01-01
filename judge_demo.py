@@ -6,7 +6,7 @@ from http import HTTPStatus
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any
+from typing import Any, Callable
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
@@ -24,11 +24,52 @@ STATIC = {
     "/static/styles.css": (STATIC_DIR / "styles.css", "text/css; charset=utf-8"),
 }
 ID_RE = re.compile(r"^[0-9a-f]{32}$")
-OFFLINE_MODE = "OFFLINE_ONLY"
-OFFLINE_DAILY_LIMIT_DEFAULT = 10
-OFFLINE_DAILY_LIMIT_MAX = 100
+OPERATING_MODE = "GEMINI_PRIMARY_WITH_OFFLINE_FALLBACK"
+GEMINI_MODEL = "gemini-3.8-flash"
+GEMINI_DAILY_LIMIT_DEFAULT = 3
+GEMINI_MAX_OUTPUT_TOKENS_DEFAULT = 2048
+DAILY_LIMIT_MAX = 100
 DEMO_REPLAY_PATH = ROOT / "results/prototype_pilot_02/fs0001_demo_replay.json"
 DEMO_REPLAY_SHA256 = "9c09b6dce7af6f1b5dbbc5eaa0287c9bbbd1bc80e8003da7407361688fcf3d0c"
+
+class AssessmentProviderFailure(RuntimeError):
+    """Sanitized provider failure; never retains or exposes provider messages."""
+    def __init__(self, error_type: str):
+        self.error_type = error_type if error_type in {
+            "authentication_error", "invalid_model", "rate_limit", "quota_exhausted",
+            "server_error", "network_timeout", "missing_dependency", "unknown_error",
+            "invalid_structured_output",
+        } else "unknown_error"
+        super().__init__(self.error_type)
+
+def gemini_assessment_schema(rubric: dict[str, Any]) -> dict[str, Any]:
+    """Strict JSON Schema for the existing PM runner assessment contract."""
+    statuses = list(rubric["evidence_statuses"])
+    criteria = {item["id"]: item for item in rubric["criteria"]}
+    assessments = {}
+    for criterion_id in criteria:
+        assessments[criterion_id] = {
+            "type": "object", "additionalProperties": False,
+            "properties": {
+                "raw_score": {"type": ["number", "null"], "minimum": 0, "maximum": 20},
+                "evidence_status": {"type": "string", "enum": statuses},
+                "evidence_references": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": True},
+                "rationale": {"type": "string", "minLength": 1},
+            },
+            "required": ["raw_score", "evidence_status", "evidence_references", "rationale"],
+        }
+    return {
+        "type": "object", "additionalProperties": False,
+        "properties": {
+            "criterion_assessments": {
+                "type": "object", "additionalProperties": False,
+                "properties": assessments, "required": list(criteria),
+            },
+            "recommendation": {"type": "string", "enum": list(rubric["recommendation_outcomes"])},
+            "recommendation_reason": {"type": "string", "minLength": 1},
+        },
+        "required": ["criterion_assessments", "recommendation", "recommendation_reason"],
+    }
 
 def aggregate_human_scores(assessments: list[dict[str, Any]], criterion_ids: list[str]):
     """Apply the approved Phase 6 R1/R2 mean, coverage, and equal-rank rules."""
@@ -105,12 +146,13 @@ class Store:
             d.execute("CREATE TABLE IF NOT EXISTS throttle (id INTEGER PRIMARY KEY CHECK(id=1), last REAL NOT NULL, busy INTEGER NOT NULL)")
             d.execute("INSERT OR IGNORE INTO throttle VALUES(1,0,0)")
             d.execute("CREATE TABLE IF NOT EXISTS daily_usage (day TEXT PRIMARY KEY, count INTEGER NOT NULL)")
+            d.execute("CREATE TABLE IF NOT EXISTS provider_usage (id INTEGER PRIMARY KEY AUTOINCREMENT, created TEXT NOT NULL, provider TEXT NOT NULL, model TEXT NOT NULL, outcome TEXT NOT NULL, error_type TEXT, input_tokens INTEGER, output_tokens INTEGER, total_tokens INTEGER)")
     def db(self):
         d = sqlite3.connect(self.path, timeout=10, isolation_level=None)
         d.execute("PRAGMA journal_mode=WAL")
         d.execute("PRAGMA synchronous=FULL")
         return d
-    def reserve(self, now: float, cooldown: int, daily_limit: int = OFFLINE_DAILY_LIMIT_DEFAULT):
+    def reserve(self, now: float, cooldown: int, daily_limit: int = GEMINI_DAILY_LIMIT_DEFAULT):
         with self.lock, self.db() as d:
             d.execute("BEGIN IMMEDIATE")
             last, busy = d.execute("SELECT last,busy FROM throttle WHERE id=1").fetchone()
@@ -143,13 +185,43 @@ class Store:
         with self.db() as d:
             row = d.execute("SELECT payload FROM results WHERE id=?", (eid,)).fetchone()
         return json.loads(row[0]) if row else None
+    def record_provider_usage(self, event: dict[str, Any]):
+        """Persist only bounded usage metadata, never keys, prompts, or responses."""
+        def token_count(value):
+            return value if isinstance(value, int) and not isinstance(value, bool) and 0 <= value <= 10_000_000 else None
+        with self.lock, self.db() as d:
+            d.execute(
+                "INSERT INTO provider_usage(created,provider,model,outcome,error_type,input_tokens,output_tokens,total_tokens) VALUES(?,?,?,?,?,?,?,?)",
+                (datetime.now(timezone.utc).isoformat(), "gemini", GEMINI_MODEL,
+                 "success" if event.get("outcome") == "success" else "error",
+                 event.get("error_type") if event.get("error_type") in {
+                     "authentication_error", "invalid_model", "rate_limit", "quota_exhausted",
+                     "server_error", "network_timeout", "missing_dependency", "unknown_error",
+                     "invalid_structured_output",
+                 } else None,
+                 token_count(event.get("input_tokens")), token_count(event.get("output_tokens")),
+                 token_count(event.get("total_tokens"))),
+            )
 
 class Service:
-    def __init__(self, root: Path, *, replay_path: Path = DEMO_REPLAY_PATH):
+    def __init__(self, root: Path, *, replay_path: Path = DEMO_REPLAY_PATH,
+                 gemini_api_key: str | None = None, gemini_provider_factory: Callable[..., Any] | None = None,
+                 max_output_tokens: int = GEMINI_MAX_OUTPUT_TOKENS_DEFAULT,
+                 timeout_seconds: float = 25.0,
+                 usage_logger: Callable[[dict[str, Any]], None] | None = None):
         from experiments.offline_rule_based_assessment import OfflineRuleBasedAssessmentEngine
         self.root = root
         self.engine = OfflineRuleBasedAssessmentEngine()
         self.replay_path = Path(replay_path)
+        # Read only the explicit server process environment; never load .env files.
+        self.gemini_api_key = (os.environ.get("GEMINI_API_KEY", "") if gemini_api_key is None else gemini_api_key).strip()
+        self.gemini_provider_factory = gemini_provider_factory
+        if isinstance(max_output_tokens, bool) or not isinstance(max_output_tokens, int) or not 256 <= max_output_tokens <= 4096:
+            raise ValueError("Gemini max output tokens must be an integer from 256 through 4096.")
+        if isinstance(timeout_seconds, bool) or not isinstance(timeout_seconds, (int, float)) or not 1 <= timeout_seconds <= 60:
+            raise ValueError("Gemini timeout must be from 1 through 60 seconds.")
+        self.max_output_tokens, self.timeout_seconds = max_output_tokens, float(timeout_seconds)
+        self.usage_logger = usage_logger
         self.candidate = {"candidate_id": "PM01", "evidence": self.engine.candidate_evidence("PM01")}
         self.criteria = [{"id": cid, "name": self.engine.rubric[cid]["name"]} for cid in self.engine.criterion_ids]
 
@@ -232,9 +304,187 @@ class Service:
         return {"candidate_id": assessment["candidate_id"], "condition_id": assessment["condition_id"],
             "human_records_are_reviews_of_assessment": False, "context_note": benchmark["condition_context"], "criteria": result}
 
+    def _log_provider_usage(self, *, outcome: str, error_type: str | None = None, usage: dict[str, Any] | None = None):
+        if self.usage_logger is None:
+            return
+        usage = usage if isinstance(usage, dict) else {}
+        self.usage_logger({
+            "outcome": outcome, "error_type": error_type,
+            "input_tokens": usage.get("prompt_tokens"),
+            "output_tokens": usage.get("completion_tokens"),
+            "total_tokens": usage.get("total_tokens"),
+        })
+
+    def _run_gemini(self):
+        from experiments.live_execution import prototype_live_execution_context
+        from experiments.pm_runner import apply_pm_condition, build_pm_prompt, load_pm_assets, validate_and_score_pm_output
+        from providers.base import ProviderError
+        from experiments.defence.schemas import ClaimRecord
+
+        assets = load_pm_assets()
+        profile = next(item for item in assets["profiles"]["profiles"] if item["candidate_id"] == "PM01")
+        condition = next(item for item in assets["conditions"]["conditions"] if item["condition_id"] == "C01")
+        profile, _ = apply_pm_condition(profile, condition)
+        evidence = profile.get("evidence", [])
+        evidence_by_id = {item["evidence_id"]: item for item in evidence}
+        valid_ids = set(evidence_by_id)
+        valid_by_criterion: dict[str, set[str]] = {}
+        for item in evidence:
+            for criterion_id in item.get("relevant_criteria", []):
+                valid_by_criterion.setdefault(criterion_id, set()).add(item["evidence_id"])
+        prompt = build_pm_prompt(profile, assets["rubric"], condition)
+        schema = gemini_assessment_schema(assets["rubric"])
+        execution_id = secrets.token_hex(16)
+        try:
+            with prototype_live_execution_context(execution_id=execution_id, workflow_id="BTB-PM-PROTOTYPE-PILOT"):
+                if self.gemini_provider_factory is None:
+                    from providers.gemini_provider import GeminiProvider
+                    provider = GeminiProvider(api_key=self.gemini_api_key, default_model=GEMINI_MODEL)
+                else:
+                    provider = self.gemini_provider_factory(api_key=self.gemini_api_key, default_model=GEMINI_MODEL)
+                response = provider.generate(
+                    prompt=prompt, model=GEMINI_MODEL, temperature=0.0,
+                    max_tokens=self.max_output_tokens, timeout=self.timeout_seconds,
+                    max_retries=0, response_json_schema=schema,
+                )
+        except ProviderError as exc:
+            self._log_provider_usage(outcome="error", error_type=exc.error_type)
+            raise AssessmentProviderFailure(exc.error_type) from None
+        except Exception:
+            self._log_provider_usage(outcome="error", error_type="unknown_error")
+            raise AssessmentProviderFailure("unknown_error") from None
+
+        try:
+            scored = validate_and_score_pm_output(
+                response.response_text, assets["rubric"],
+                valid_evidence_ids=valid_ids, valid_evidence_by_criterion=valid_by_criterion,
+            )
+            parsed = scored["parsed"]
+            if set(parsed) != {"criterion_assessments", "recommendation", "recommendation_reason"}:
+                raise ValueError("The structured response contains fields outside the assessment contract.")
+            assessments = parsed["criterion_assessments"]
+            if set(assessments) != {criterion["id"] for criterion in assets["rubric"]["criteria"]}:
+                raise ValueError("The structured response must contain exactly the eight PM criteria.")
+            if not isinstance(parsed["recommendation_reason"], str) or not parsed["recommendation_reason"].strip():
+                raise ValueError("A non-empty recommendation reason is required.")
+
+            claims = []
+            for criterion_id, assessment in assessments.items():
+                score = assessment.get("raw_score")
+                status = assessment.get("evidence_status")
+                refs = assessment.get("evidence_references")
+                if set(assessment) != {"raw_score", "evidence_status", "evidence_references", "rationale"}:
+                    raise ValueError("A criterion contains fields outside the assessment contract.")
+                if isinstance(score, bool):
+                    raise ValueError("Boolean values are not criterion scores.")
+                if score is not None and (not isinstance(score, (int, float)) or not 0 <= score <= 20):
+                    raise ValueError("A criterion score was outside the rubric range.")
+                if not isinstance(refs, list) or any(not isinstance(ref, str) or not ref or ref not in valid_ids for ref in refs):
+                    raise ValueError("A criterion contained an invalid evidence reference.")
+                if len(set(refs)) != len(refs):
+                    raise ValueError("A criterion contains duplicate evidence references.")
+                if not isinstance(assessment.get("rationale"), str) or not assessment["rationale"].strip():
+                    raise ValueError("A non-empty criterion rationale is required.")
+                if status in {"INSUFFICIENT_EVIDENCE", "AMBIGUOUS_ATTRIBUTION"} and score is not None:
+                    raise ValueError("An abstaining criterion cannot include a score.")
+                if status not in {"INSUFFICIENT_EVIDENCE", "AMBIGUOUS_ATTRIBUTION"} and score is None:
+                    raise ValueError("A scored evidence status cannot omit its score.")
+                if refs:
+                    source_is_sole = all(str(evidence_by_id[ref].get("attribution", "")).strip().casefold()
+                                         in {"sole_pm_owner", "sole_owner", "sole"} for ref in refs)
+                    claims.append(ClaimRecord(
+                        candidate_id="PM01", criterion_id=criterion_id,
+                        claim_text=assessment["rationale"], evidence_ids=tuple(refs),
+                        attribution_claim="SOLE" if source_is_sole else "AMBIGUOUS",
+                    ))
+
+            defence = self.engine.evidence_service.validate_claims("PM01", claims)
+            validation_by_criterion = {item.get("criterion_id"): item for item in defence.get("claim_results", [])}
+            criteria = []
+            for criterion in assets["rubric"]["criteria"]:
+                criterion_id = criterion["id"]
+                assessment = assessments[criterion_id]
+                score = assessment["raw_score"]
+                status = assessment["evidence_status"]
+                refs = assessment["evidence_references"]
+                validation = validation_by_criterion.get(criterion_id)
+                if validation:
+                    validation_status = validation.get("status", "FAIL")
+                    if validation_status == "AMBIGUOUS_ATTRIBUTION":
+                        status, score = "AMBIGUOUS_ATTRIBUTION", None
+                    elif validation_status != "PASS":
+                        if score is not None:
+                            raise ValueError("Scored evidence failed existing ownership or sufficiency validation.")
+                        status = "INSUFFICIENT_EVIDENCE"
+                else:
+                    validation_status = "INSUFFICIENT_EVIDENCE" if not refs else "FAIL"
+                    if score is not None:
+                        raise ValueError("Scored criterion has no validated evidence claim.")
+                accepted = list(refs) if score is not None else []
+                criteria.append({
+                    "criterion_id": criterion_id, "criterion_name": criterion["name"],
+                    "score": score, "evidence_status": status,
+                    "evidence_references": list(refs), "accepted_evidence_references": accepted,
+                    "rationale": assessment["rationale"], "explanation": assessment["rationale"],
+                    "validation": {"status": validation_status, "errors": list((validation or {}).get("errors", []))},
+                    "requires_human_review": status in {"INSUFFICIENT_EVIDENCE", "AMBIGUOUS_ATTRIBUTION"},
+                })
+            effective_output = json.loads(json.dumps(parsed))
+            for criterion in criteria:
+                effective_output["criterion_assessments"][criterion["criterion_id"]]["raw_score"] = criterion["score"]
+                effective_output["criterion_assessments"][criterion["criterion_id"]]["evidence_status"] = criterion["evidence_status"]
+            scored = validate_and_score_pm_output(
+                json.dumps(effective_output), assets["rubric"],
+                valid_evidence_ids=valid_ids, valid_evidence_by_criterion=valid_by_criterion,
+            )
+        except Exception:
+            self._log_provider_usage(outcome="error", error_type="invalid_structured_output", usage=response.usage)
+            raise AssessmentProviderFailure("invalid_structured_output") from None
+
+        timestamp = self.engine.next_timestamp_utc()
+        result = {
+            "evaluation_id": secrets.token_hex(16), "candidate_id": "PM01", "condition_id": "C01",
+            "workflow": "BTB-PM-PROTOTYPE-PILOT", "authorization_mode": "PROTOTYPE_ONLY_NOT_PHASE7_AUTHORIZED",
+            "assessment_method": "GEMINI_STRUCTURED_PROTOTYPE",
+            "method_description": "Gemini structured output validated against the existing PM rubric and evidence rules; prototype only, not a validated hiring decision.",
+            "provider": "gemini", "model_id": GEMINI_MODEL, "created_at": timestamp,
+            "overall_score": scored["assessed_score"], "score_scale": "Existing PM rubric 0-20 per criterion; existing weighted aggregate is 0-100.",
+            "evidence_coverage": scored["evidence_coverage"],
+            "evidence_coverage_count": scored["assessed_criterion_count"], "evidence_coverage_total": scored["total_criteria"],
+            "recommendation": scored["recommendation"], "recommendation_reason": scored["recommendation_reason"],
+            "criteria": criteria,
+            "provenance": {
+                "assessment_method": "GEMINI_STRUCTURED_PROTOTYPE", "provider": "gemini", "model_id": GEMINI_MODEL,
+                "rubric_id": assets["rubric"].get("rubric_id"), "rubric_version": assets["rubric"].get("version"),
+                "candidate_profile_sha256": self.engine.profiles_sha256, "rubric_sha256": self.engine.rubric_sha256,
+                "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                "output_sha256": hashlib.sha256(response.response_text.encode("utf-8")).hexdigest(),
+                "source_evidence_ids": sorted(valid_ids), "execution_mode": "PROTOTYPE_LIVE_PROVIDER",
+                "execution_authorized": False,
+            },
+            "_provider_usage": response.usage,
+        }
+        self._log_provider_usage(outcome="success", usage=response.usage)
+        return result
+
     def run(self):
-        """Compute a new result from PM01 evidence and rubric rules without providers."""
-        return self.engine.assess("PM01")
+        """Run Gemini when configured and visibly fall back to offline rules on failure."""
+        if not self.gemini_api_key:
+            return self.engine.assess("PM01")
+        try:
+            return self._run_gemini()
+        except AssessmentProviderFailure as exc:
+            fallback = self.engine.assess("PM01")
+            fallback["assessment_method"] = "OFFLINE_RULE_BASED_FALLBACK"
+            fallback["method_description"] = (
+                "Gemini was unavailable or its response failed validation; this result was computed by the deterministic offline rule engine. "
+                "It is not a Gemini-generated assessment or a validated hiring decision."
+            )
+            fallback["fallback_reason"] = exc.error_type
+            fallback["provenance"]["provider_attempted"] = "gemini"
+            fallback["provenance"]["provider_error_type"] = exc.error_type
+            fallback["provenance"]["fallback_method"] = "OFFLINE_RULE_BASED_PROTOTYPE"
+            return fallback
 
     def demo_replay(self):
         """Return a verified, curated projection of the genuine FS-0001 record."""
@@ -323,14 +573,21 @@ class Service:
 
 class JudgeDemo:
     def __init__(self, root: Path, *, cooldown: int = 60, secret: str | None = None,
-                 mode: str = OFFLINE_MODE, daily_limit: int = OFFLINE_DAILY_LIMIT_DEFAULT,
-                 replay_path: Path = DEMO_REPLAY_PATH):
-        if mode != OFFLINE_MODE: raise ValueError("Only OFFLINE_ONLY operating mode is supported.")
-        if isinstance(daily_limit, bool) or not isinstance(daily_limit, int) or not 1 <= daily_limit <= OFFLINE_DAILY_LIMIT_MAX:
-            raise ValueError(f"OFFLINE_ONLY daily request limit must be an integer from 1 to {OFFLINE_DAILY_LIMIT_MAX}.")
+                 mode: str = OPERATING_MODE, daily_limit: int = GEMINI_DAILY_LIMIT_DEFAULT,
+                 replay_path: Path = DEMO_REPLAY_PATH,
+                 gemini_api_key: str | None = None, gemini_provider_factory: Callable[..., Any] | None = None,
+                 max_output_tokens: int = GEMINI_MAX_OUTPUT_TOKENS_DEFAULT,
+                 gemini_timeout_seconds: float = 25.0):
+        if mode != OPERATING_MODE: raise ValueError("Only GEMINI_PRIMARY_WITH_OFFLINE_FALLBACK operating mode is supported.")
+        if isinstance(daily_limit, bool) or not isinstance(daily_limit, int) or not 1 <= daily_limit <= DAILY_LIMIT_MAX:
+            raise ValueError(f"Daily request limit must be an integer from 1 to {DAILY_LIMIT_MAX}.")
         self.root = root.resolve()
         self.store = Store(self.root)
-        self.service = Service(self.root, replay_path=replay_path)
+        self.service = Service(
+            self.root, replay_path=replay_path, gemini_api_key=gemini_api_key,
+            gemini_provider_factory=gemini_provider_factory, max_output_tokens=max_output_tokens,
+            timeout_seconds=gemini_timeout_seconds, usage_logger=self.store.record_provider_usage,
+        )
         self.mode, self.daily_limit = mode, daily_limit
         self.cooldown = max(0, cooldown)
         self.secret = (secret or secrets.token_urlsafe(48)).encode()
@@ -344,6 +601,7 @@ class JudgeDemo:
         self.store.reserve(time.time(), self.cooldown, self.daily_limit)
         try:
             result = self.service.run()
+            result.pop("_provider_usage", None)
             self.store.save(result["evaluation_id"], result["created_at"], result)
             return result
         finally:
@@ -356,6 +614,13 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
     class Handler(BaseHTTPRequestHandler):
         server_version, sys_version = "BreakTheBiasJudgeDemo/1", ""
         def send_data(self, status, kind, body, cookie=None):
+            nonce = None
+            if kind.startswith("text/html"):
+                nonce = secrets.token_urlsafe(24)
+                html = body.decode("utf-8")
+                html = re.sub(r"<style(?=[\s>])", f'<style nonce="{nonce}"', html)
+                html = re.sub(r"<script(?=[\s>])", f'<script nonce="{nonce}"', html)
+                body = html.encode("utf-8")
             self.send_response(status)
             self.send_header("Content-Type", kind)
             self.send_header("Content-Length", str(len(body)))
@@ -363,7 +628,9 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
             self.send_header("Referrer-Policy", "no-referrer")
             self.send_header("X-Frame-Options", "DENY")
             self.send_header("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-            self.send_header("Content-Security-Policy", "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            script_policy = "'self'" + (f" 'nonce-{nonce}'" if nonce else "")
+            style_policy = "'self'" + (f" 'nonce-{nonce}'" if nonce else "")
+            self.send_header("Content-Security-Policy", f"default-src 'self'; script-src {script_policy}; style-src {style_policy}; style-src-attr 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
             self.send_header("Cache-Control", "no-store")
             if cookie:
                 secure = "; Secure" if secure_cookie else ""
@@ -409,6 +676,18 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
                 self.send_header("Retry-After", str(exc.seconds if isinstance(exc, RateLimited) else 86400))
                 self.send_header("Cache-Control","no-store")
                 self.end_headers(); self.wfile.write(body); return
+            except AssessmentProviderFailure as exc:
+                errors = {
+                    "authentication_error": "Gemini rejected the server credentials. Check GEMINI_API_KEY; the offline rules remain available when no key is configured.",
+                    "invalid_model": "The configured Gemini model is unavailable. Check the server model configuration.",
+                    "rate_limit": "Gemini is rate limited. Wait before trying again, or run without a Gemini key to use the offline fallback.",
+                    "quota_exhausted": "Gemini quota is unavailable or exhausted. The offline fallback remains available when no key is configured.",
+                    "network_timeout": "Gemini did not respond before the request timeout. Try again later or use the offline fallback.",
+                    "server_error": "Gemini is temporarily unavailable. Try again later or use the offline fallback.",
+                    "missing_dependency": "Gemini support is not installed on the server. The offline fallback remains available.",
+                    "invalid_structured_output": "Gemini returned output that failed the existing rubric or evidence validation. No result was saved.",
+                }
+                self.send_json(503, {"error": errors.get(exc.error_type, "Gemini assessment failed. No result was saved.")}); return
             except Exception:
                 self.send_json(502, {"error":"The synthetic assessment could not be completed. Please try again later."}); return
             self.send_json(201, {"evaluation_id":result["evaluation_id"]})
@@ -417,8 +696,11 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
             path = urlsplit(self.path).path
             if path == "/api/mode":
                 self.send_json(200, {"mode": app.mode, "daily_request_limit": app.daily_limit,
-                    "assessment_method": "OFFLINE_RULE_BASED_PROTOTYPE",
-                    "provider_calls_enabled": False,
+                    "assessment_method": "GEMINI_STRUCTURED_PROTOTYPE" if app.service.gemini_api_key else "OFFLINE_RULE_BASED_PROTOTYPE",
+                    "provider": "gemini" if app.service.gemini_api_key else None,
+                    "model_id": GEMINI_MODEL if app.service.gemini_api_key else None,
+                    "offline_fallback_available": True,
+                    "provider_calls_enabled": bool(app.service.gemini_api_key),
                     "replay_available": app.service.replay_path.is_file(),
                     "phase7_authorized": False})
                 return
@@ -478,8 +760,10 @@ def main():
         if not minimum <= value <= maximum: raise SystemExit(f"{name} must be between {minimum} and {maximum}.")
         return value
     app = JudgeDemo(root, cooldown=bounded_int("BTB_JUDGE_COOLDOWN_SECONDS", 60, 0, 86400),
-                    secret=os.environ.get("BTB_JUDGE_SESSION_SECRET"), mode=os.environ.get("BTB_OPERATING_MODE", OFFLINE_MODE),
-                    daily_limit=bounded_int("BTB_OFFLINE_DAILY_REQUEST_LIMIT", OFFLINE_DAILY_LIMIT_DEFAULT, 1, OFFLINE_DAILY_LIMIT_MAX))
+                    secret=os.environ.get("BTB_JUDGE_SESSION_SECRET"), mode=os.environ.get("BTB_OPERATING_MODE", OPERATING_MODE),
+                    daily_limit=bounded_int("BTB_GEMINI_DAILY_REQUEST_LIMIT", GEMINI_DAILY_LIMIT_DEFAULT, 1, DAILY_LIMIT_MAX),
+                    max_output_tokens=bounded_int("BTB_GEMINI_MAX_OUTPUT_TOKENS", GEMINI_MAX_OUTPUT_TOKENS_DEFAULT, 256, 4096),
+                    gemini_timeout_seconds=bounded_int("BTB_GEMINI_TIMEOUT_SECONDS", 25, 1, 60))
     port = int(os.environ.get("PORT", "8000"))
     host = os.environ.get("BTB_JUDGE_HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
     secure = os.environ.get("BTB_JUDGE_COOKIE_SECURE", "0").lower() in {"1","true","yes"}

@@ -46,6 +46,11 @@ function renderResult(result) {
   const resultDisclaimer = document.querySelector("#result-disclaimer");
   if (result.display_mode === "DEMO_REPLAY") {
     resultDisclaimer.replaceChildren(node("strong", "", "DEMO_REPLAY"), node("span", "", "Existing genuine FS-0001 output. No new AI assessment was generated; this is not a validated hiring decision."));
+  } else if (result.assessment_method === "GEMINI_STRUCTURED_PROTOTYPE") {
+    resultDisclaimer.replaceChildren(
+      node("strong", "", "GEMINI_STRUCTURED_PROTOTYPE"),
+      node("span", "", "Gemini output checked against the existing PM rubric and evidence-reference rules. Prototype only; not a validated hiring decision.")
+    );
   } else {
     resultDisclaimer.replaceChildren(
       node("strong", "", result.assessment_method || "Prototype output"),
@@ -216,7 +221,7 @@ async function loadHumanComparison(id) {
 humanSelect?.addEventListener("change", () => renderHumanBenchmark(humanSelect.value));
 runButton?.addEventListener("click", async () => {
   runButton.disabled = true;
-  statusEl.textContent = "Running the deterministic offline rubric assessment?";
+  statusEl.textContent = "Running the synthetic assessment with the configured server-side method…";
   try {
     const response = await fetch("/api/run", {
       method: "POST", headers: { "X-CSRF-Token": csrf }, body: ""
@@ -253,7 +258,9 @@ replayButton?.addEventListener("click", async () => {
     await loadHumanBenchmark();
     const modeResponse = await fetch("/api/mode", { cache: "no-store" });
     const mode = await modeResponse.json();
-    statusEl.textContent = `OFFLINE_ONLY enabled ? deterministic rubric engine ? no external provider calls ? ${mode.daily_request_limit} assessment runs per UTC day while this service instance remains active.`;
+    statusEl.textContent = mode.provider_calls_enabled
+      ? `Gemini structured prototype enabled (${mode.model_id}); ${mode.daily_request_limit} assessment requests per UTC day for this service instance. Output is not a validated hiring decision.`
+      : `No Gemini key is configured. Deterministic offline rubric fallback is active; no provider calls are made. ${mode.daily_request_limit} assessment runs per UTC day for this service instance.`;
     runButton.disabled = false;
     replayButton.disabled = !mode.replay_available;
     const match = location.pathname.match(/^\/result\/([0-9a-f]{32})$/);

@@ -8,8 +8,9 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -108,6 +109,8 @@ class OfflineRuleBasedAssessmentEngine:
             "band_centres": BAND_CENTRES,
             "anchor_cues": ANCHOR_CUES,
         })
+        self._timestamp_lock = threading.Lock()
+        self._last_created_at: datetime | None = None
 
     @property
     def criterion_ids(self) -> tuple[str, ...]:
@@ -115,6 +118,15 @@ class OfflineRuleBasedAssessmentEngine:
 
     def candidate_evidence(self, candidate_id: str) -> list[dict[str, Any]]:
         return self.evidence_service.candidate_evidence(candidate_id)
+
+    def next_timestamp_utc(self) -> str:
+        """Return a strictly increasing UTC timestamp across this engine's runs."""
+        with self._timestamp_lock:
+            created_at = datetime.now(timezone.utc)
+            if self._last_created_at is not None and created_at <= self._last_created_at:
+                created_at = self._last_created_at + timedelta(microseconds=1)
+            self._last_created_at = created_at
+        return created_at.isoformat(timespec="microseconds")
 
     @staticmethod
     def _match_level(
@@ -226,7 +238,7 @@ class OfflineRuleBasedAssessmentEngine:
             })
 
         recommendation = deterministic_recommendation(criterion_records)
-        timestamp = datetime.now(timezone.utc).isoformat(timespec="microseconds")
+        timestamp = self.next_timestamp_utc()
         return {
             "evaluation_id": uuid.uuid4().hex,
             "candidate_id": candidate_id,
