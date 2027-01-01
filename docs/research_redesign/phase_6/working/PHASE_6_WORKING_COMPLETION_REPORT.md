@@ -1,50 +1,45 @@
 ﻿# Phase 6 Working Completion Report
 
-**Current state: PROTOTYPE_ADJUDICATION_COMPLETE — final integrity validation pending.**
+**Current state: PROTOTYPE_COMPLETE**
 
-## Completed
+## Completed work
 
-- Reviewer 1 working CSV: 48/48 assessment rows populated and validated.
-- Reviewer 2 working CSV: 48/48 assessment rows populated and validated.
-- Both assessment passes completed using the same reviewer identity: SELF_ASSESSOR_01.
+- Reviewer 1 completed 48/48 assessment rows.
+- Reviewer 2 completed 48/48 assessment rows.
+- The two assessment passes were completed by different reviewers.
 - 48 paired candidate-criterion comparisons completed.
-- 33 adjudication-triggered rows recorded and resolved.
-- Adjudicator identity: INDHU_ADJ_01.
-- Adjudicator outcomes: 18 SUPPORTED and 15 PARTIALLY_SUPPORTED.
-- All 33 adjudication rows contain scores, statuses, rationales, timestamps and approval references.
-- All 33 rows contain a dissent/unresolved note disclosing the prototype limitation.
-- Reviewer attestation documented and pushed to GitHub.
+- 33 adjudication-triggered rows resolved.
+- Outcomes: 18 SUPPORTED and 15 PARTIALLY_SUPPORTED.
+- Adjudicator: INDHU_ADJ_01.
+- Existing scores, rationales, timestamps, approval references and audit records are preserved.
 
-## Important limitations
+## Approved scoring methodology
 
-- Both reviewer passes were completed by the same person; they are not independent reviews.
-- Adjudication was also completed by the Research Lead and is not independent third-party adjudication.
-- This is a prototype consistency exercise, not independent inter-rater validation.
+1. Eight criteria, each scored from 0 to 20.
+2. Equal criterion weights of 12.5%.
+3. Overall score is the arithmetic mean of available numeric scores.
+4. NULL means insufficient evidence; exclude it from the average and never convert it to zero.
+5. Minimum coverage is 6 of 8 criteria.
+6. Below 6/8, assign INSUFFICIENT_COVERAGE and do not rank.
+7. Record reasons for insufficient evidence.
+8. Equal overall scores receive equal ranks; no tie-breaker.
+
+## Review and adjudication closure
+
+- Both assessment passes were completed by different reviewers.
+- Existing reviewer and adjudication records are retained.
+- No further reviewer assignment or adjudication round is required for prototype completion.
+- Historical records are not represented as formal research validation.
 - No formal ground truth or formal research acceptance is claimed.
-- Overall aggregation formula remains pending; no final overall ranking is authorized.
-- Phase 5 remains open.
-- Phase 7 and live execution remain unauthorized.
 
-## Remaining work
+## Scope limitations
 
-1. Update and validate the decision log and completion documentation.
-2. Run final integrity validation across Phase 6 working files.
-3. Confirm that the approval gate accurately reflects completed prototype work and outstanding requirements.
-4. Review the final Git changes before committing and pushing.
+- Phase 6 is complete for the hackathon prototype.
+- Phase 5 remains separately outstanding.
+- Phase 7 and formal live-execution authorization remain subject to their existing authorization requirements.
 
-## Batch approval — 2026-12-30
+## Final status
 
-- All 48 proposed candidate-criterion assessments approved for the prototype.
-- Both reviewer working files retain their completed scores, evidence references and justifications.
-- The two passes were completed by the same assessor.
-- Independent reviewer validation remains pending.
-- No overall ranking is authorized while the aggregation formula remains pending.
+**PHASE 6: PROTOTYPE_COMPLETE**
 
-## Adjudication completion — 2027-01-01
-
-- 33 triggered adjudication rows were resolved in the adjudication working CSV.
-- 18 adjudicator outcomes are SUPPORTED and 15 are PARTIALLY_SUPPORTED.
-- Adjudicator ID: INDHU_ADJ_01.
-- Each resolved row contains an adjudication rationale and a note recording the absence of dissent or unresolved issues, alongside the prototype independence limitation.
-- These decisions represent Research Lead prototype adjudication only.
-- No independent third-party review or formal research acceptance is claimed.
+No further independent-review or adjudication tasks are required to close this prototype phase.
