@@ -1,8 +1,24 @@
 ﻿# Phase 6 Working Files — Hackathon Prototype
 
-**State: WORKING_DATA_ENTRY. These files contain blank entry fields, not completed reviews.**
+**State: PROTOTYPE_ADJUDICATION_COMPLETE — final integrity validation pending.**
 
 The source templates in `../preparation/` are unchanged. Fill only the files in this `working/` folder.
+
+## Current completion status — 2027-01-01
+
+- Reviewer 1 and Reviewer 2 working files each contain 48 completed assessment rows.
+- Both passes were completed by the same assessor, SELF_ASSESSOR_01. They are not independent reviews.
+- All 48 candidate-criterion comparisons were completed.
+- All 33 triggered adjudication rows were resolved by Research Lead adjudicator INDHU_ADJ_01.
+- Adjudication outcomes: 18 SUPPORTED and 15 PARTIALLY_SUPPORTED.
+- The decision log and completion report record the prototype decisions and limitations.
+- Independent third-party validation and formal research acceptance have not been established.
+- The overall aggregation formula remains pending; no final candidate ranking is authorized.
+- Phase 5 remains open. Phase 7 and live execution remain unauthorized.
+- Source templates in ../preparation/ remain unchanged. Formal approval gates remain separate from prototype working decisions.
+
+The procedure below is retained as a reference for how the completed working files were populated.
+
 
 ## Files
 - `PHASE_6_REVIEWER_1_WORKING.csv` — first 48-cell scoring pass.
