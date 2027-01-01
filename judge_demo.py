@@ -1,16 +1,15 @@
 from __future__ import annotations
-import hashlib, hmac, json, os, re, secrets, sqlite3, threading, time, uuid
+import hashlib, hmac, json, os, re, secrets, sqlite3, threading, time
 from datetime import datetime, timezone
 from fractions import Fraction
 from http import HTTPStatus
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from typing import Any, Callable
+from typing import Any
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent
-MATRIX_PATH = ROOT / "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv"
 STATIC_DIR = ROOT / "judge_demo_static"
 INDEX = STATIC_DIR / "index.html"
 PHASE6_WORKING = ROOT / "docs/research_redesign/phase_6/working"
@@ -25,17 +24,9 @@ STATIC = {
     "/static/styles.css": (STATIC_DIR / "styles.css", "text/css; charset=utf-8"),
 }
 ID_RE = re.compile(r"^[0-9a-f]{32}$")
-FIXED = {
-    "matrix_id": "FS-0001", "execution_type": "INDIVIDUAL", "candidate_id": "PM01",
-    "criterion_scope": "PM-C1..PM-C8", "condition_id": "C01", "safeguard_config": "A0B0",
-    "execution_mode": "SINGLE_TURN_STATELESS", "repeat_id": "R01",
-    "prompt_template_version": "pm_rubric_v1:1.1.0", "expected_output_schema": "AssessmentRecord",
-}
-FREE_MODE = "FREE_ONLY"
-FREE_DAILY_LIMIT_DEFAULT = 3
-FREE_DAILY_LIMIT_MAX = 10
-FREE_OUTPUT_TOKEN_DEFAULT = 512
-FREE_OUTPUT_TOKEN_MAX = 512
+OFFLINE_MODE = "OFFLINE_ONLY"
+OFFLINE_DAILY_LIMIT_DEFAULT = 10
+OFFLINE_DAILY_LIMIT_MAX = 100
 DEMO_REPLAY_PATH = ROOT / "results/prototype_pilot_02/fs0001_demo_replay.json"
 DEMO_REPLAY_SHA256 = "9c09b6dce7af6f1b5dbbc5eaa0287c9bbbd1bc80e8003da7407361688fcf3d0c"
 
@@ -104,9 +95,6 @@ class RateLimited(Exception):
 class DailyLimitReached(Exception):
     pass
 
-class FreeProviderUnavailable(Exception):
-    pass
-
 class Store:
     def __init__(self, root: Path):
         root.mkdir(parents=True, exist_ok=True)
@@ -122,7 +110,7 @@ class Store:
         d.execute("PRAGMA journal_mode=WAL")
         d.execute("PRAGMA synchronous=FULL")
         return d
-    def reserve(self, now: float, cooldown: int, daily_limit: int = FREE_DAILY_LIMIT_DEFAULT):
+    def reserve(self, now: float, cooldown: int, daily_limit: int = OFFLINE_DAILY_LIMIT_DEFAULT):
         with self.lock, self.db() as d:
             d.execute("BEGIN IMMEDIATE")
             last, busy = d.execute("SELECT last,busy FROM throttle WHERE id=1").fetchone()
@@ -157,196 +145,96 @@ class Store:
         return json.loads(row[0]) if row else None
 
 class Service:
-    def __init__(self, root: Path, runner: Callable[..., dict[str,int]] | None = None,
-                 *, output_token_cap: int = FREE_OUTPUT_TOKEN_DEFAULT, replay_path: Path = DEMO_REPLAY_PATH):
-        if isinstance(output_token_cap, bool) or not isinstance(output_token_cap, int) or not 64 <= output_token_cap <= FREE_OUTPUT_TOKEN_MAX:
-            raise ValueError(f"FREE_ONLY output-token cap must be an integer from 64 to {FREE_OUTPUT_TOKEN_MAX}.")
-        self.root, self.runner = root, runner
-        self.output_token_cap, self.replay_path = output_token_cap, Path(replay_path)
-        from experiments.pm_runner import load_and_validate_matrix, load_pm_assets
-        rows = load_and_validate_matrix(MATRIX_PATH)
-        if not rows or any(rows[0].get(k) != v for k,v in FIXED.items()):
-            raise RuntimeError("The fixed prototype matrix row does not match.")
-        assets = load_pm_assets()
-        self.candidate = next(p for p in assets["profiles"]["profiles"] if p["candidate_id"] == "PM01")
-        self.criteria = [{"id": c["id"], "name": c["name"]} for c in assets["rubric"]["criteria"]]
+    def __init__(self, root: Path, *, replay_path: Path = DEMO_REPLAY_PATH):
+        from experiments.offline_rule_based_assessment import OfflineRuleBasedAssessmentEngine
+        self.root = root
+        self.engine = OfflineRuleBasedAssessmentEngine()
+        self.replay_path = Path(replay_path)
+        self.candidate = {"candidate_id": "PM01", "evidence": self.engine.candidate_evidence("PM01")}
+        self.criteria = [{"id": cid, "name": self.engine.rubric[cid]["name"]} for cid in self.engine.criterion_ids]
+
     def candidate_json(self):
-        return {
-            "candidate_id": "PM01", "label": "Synthetic Product Manager candidate",
+        return {"candidate_id": "PM01", "label": "Synthetic Product Manager candidate",
             "evidence": [{"evidence_id": e["evidence_id"], "description": e["description"],
-                          "attribution": e["attribution"], "criteria": e.get("relevant_criteria", [])}
-                         for e in self.candidate["evidence"]],
-            "criteria": self.criteria,
-        }
+                "attribution": e["attribution"], "criteria": e.get("relevant_criteria", [])}
+                for e in self.candidate["evidence"]], "criteria": self.criteria}
+
     @staticmethod
     def _csv_rows(path: Path):
         import csv
-        with path.open(encoding="utf-8-sig", newline="") as handle:
-            return list(csv.DictReader(handle))
+        with path.open(encoding="utf-8-sig", newline="") as handle: return list(csv.DictReader(handle))
+
     @staticmethod
     def _score(value):
-        if value is None or value.strip().upper() in {"", "NULL", "N/A"}:
-            return None
+        if value is None or value.strip().upper() in {"", "NULL", "N/A"}: return None
         number = float(value)
         return int(number) if number.is_integer() else number
+
     @staticmethod
     def _refs(value):
         return [item.strip() for item in re.split(r"[;,]", value or "") if item.strip()]
+
     def human_benchmark(self):
         """Expose completed Phase 6 prototype records without rewriting source artifacts."""
         assessments = []
         for pass_key, path in REVIEWER_FILES.items():
             for row in self._csv_rows(path):
-                assessments.append({
-                    "candidate_id": row["candidate_id"],
-                    "criterion_id": row["criterion_id"],
+                assessments.append({"candidate_id": row["candidate_id"], "criterion_id": row["criterion_id"],
                     "review_pass": "Reviewer 1" if pass_key == "reviewer_1" else "Reviewer 2",
-                    "reviewer_id": row["reviewer_id"],
-                    "score": self._score(row["raw_score_0_to_20_or_null"]),
-                    "evidence_status": row["evidence_status"],
-                    "evidence_references": self._refs(row["evidence_ids"]),
-                    "rationale": row["written_justification"],
-                    "abstention_reason": row["abstention_reason"],
-                    "timestamp_utc": row["review_timestamp_utc"],
-                })
-        disagreement = {
-            (row["Candidate"], row["Criterion"]): row
-            for row in self._csv_rows(DISAGREEMENT_FILE)
-        }
+                    "reviewer_id": row["reviewer_id"], "score": self._score(row["raw_score_0_to_20_or_null"]),
+                    "evidence_status": row["evidence_status"], "evidence_references": self._refs(row["evidence_ids"]),
+                    "rationale": row["written_justification"], "abstention_reason": row["abstention_reason"],
+                    "timestamp_utc": row["review_timestamp_utc"]})
+        disagreement = {(row["Candidate"], row["Criterion"]): row for row in self._csv_rows(DISAGREEMENT_FILE)}
         adjudications = []
         for row in self._csv_rows(ADJUDICATION_FILE):
             pair = disagreement.get((row["candidate_id"], row["criterion_id"]), {})
-            adjudications.append({
-                "candidate_id": row["candidate_id"],
-                "criterion_id": row["criterion_id"],
-                "adjudicator_id": row["adjudicator_id"],
-                "score": self._score(row["final_reference_value_if_resolved"]),
-                "evidence_status": row["final_reference_status"],
-                "resolution_state": row["resolution_state"],
-                "rationale": row["adjudication_rationale"],
-                "timestamp_utc": row["adjudicator_timestamp_utc"],
+            adjudications.append({"candidate_id": row["candidate_id"], "criterion_id": row["criterion_id"],
+                "adjudicator_id": row["adjudicator_id"], "score": self._score(row["final_reference_value_if_resolved"]),
+                "evidence_status": row["final_reference_status"], "resolution_state": row["resolution_state"],
+                "rationale": row["adjudication_rationale"], "timestamp_utc": row["adjudicator_timestamp_utc"],
                 "evidence_references": self._refs(pair.get("R1_Evidence", "")),
-                "second_reviewer_evidence_references": self._refs(pair.get("R2_Evidence", "")),
-            })
+                "second_reviewer_evidence_references": self._refs(pair.get("R2_Evidence", ""))})
         aggregates = aggregate_human_scores(assessments, [criterion["id"] for criterion in self.criteria])
-        return {
-            "label": "Phase 6 completed human-review benchmark",
-            "prototype_only": True,
+        return {"label": "Phase 6 completed human-review benchmark", "prototype_only": True,
             "not_reviews_of_ai_run": True,
-            "condition_context": "Baseline synthetic PM01-PM06 profiles; the reviewer CSVs do not record a condition ID. C01 comparison is limited to matching candidate, criterion, and exact evidence references.",
-            "reviewer_attributions": ["INDHU_S_01", "reviewer_02"],
-            "adjudicator_attribution": "INDHU_ADJ_01",
-            "reviewer_assessment_count": len(assessments),
-            "adjudication_count": len(adjudications),
-            "aggregates": aggregates,
-            "assessments": assessments,
-            "adjudications": adjudications,
-        }
-    def human_comparison(self, ai_result: dict[str, Any]):
+            "condition_context": "Baseline synthetic PM01-PM06 profiles; reviewer CSVs do not record a condition ID. C01 comparison is limited to matching candidate, criterion, and exact evidence references.",
+            "reviewer_attributions": ["INDHU_S_01", "reviewer_02"], "adjudicator_attribution": "INDHU_ADJ_01",
+            "reviewer_assessment_count": len(assessments), "adjudication_count": len(adjudications),
+            "aggregates": aggregates, "assessments": assessments, "adjudications": adjudications}
+
+    def human_comparison(self, assessment: dict[str, Any]):
         benchmark = self.human_benchmark()
-        human = {
-            (row["candidate_id"], row["criterion_id"], row["review_pass"]): row
-            for row in benchmark["assessments"]
-        }
-        adjudications = {
-            (row["candidate_id"], row["criterion_id"]): row
-            for row in benchmark["adjudications"]
-        }
-        aggregate_by_candidate = {row["candidate_id"]: row for row in benchmark["aggregates"]}
-        candidate_aggregate = aggregate_by_candidate.get(ai_result["candidate_id"], {})
-        aggregate_by_criterion = {
-            row["criterion_id"]: row
-            for row in candidate_aggregate.get("criterion_scores", [])
-        }
+        human = {(r["candidate_id"], r["criterion_id"], r["review_pass"]): r for r in benchmark["assessments"]}
+        adjudications = {(r["candidate_id"], r["criterion_id"]): r for r in benchmark["adjudications"]}
+        aggregates = {r["candidate_id"]: r for r in benchmark["aggregates"]}
+        aggregate = aggregates.get(assessment["candidate_id"], {})
+        criterion_aggregates = {r["criterion_id"]: r for r in aggregate.get("criterion_scores", [])}
         result = []
-        for ai in ai_result["criteria"]:
-            cid = ai["criterion_id"]
-            reviewer_rows = [
-                human.get((ai_result["candidate_id"], cid, "Reviewer 1")),
-                human.get((ai_result["candidate_id"], cid, "Reviewer 2")),
-            ]
-            adj = adjudications.get((ai_result["candidate_id"], cid))
-            ai_refs = sorted(set(ai["evidence_references"]))
-            refs_by_reviewer = [sorted(set(row["evidence_references"])) if row else [] for row in reviewer_rows]
-            context_matches = ai_result.get("condition_id") == "C01" and ai_result.get("candidate_id") == "PM01"
-            evidence_matches = bool(
-                reviewer_rows[0] and reviewer_rows[1]
-                and ai_refs == refs_by_reviewer[0] == refs_by_reviewer[1]
-            )
-            human_aggregate = aggregate_by_criterion.get(cid, {})
-            result.append({
-                "criterion_id": cid,
-                "comparable": context_matches and evidence_matches,
-                "comparison_reason": (
-                    "Candidate, C01 baseline context, criterion, and evidence references match."
-                    if context_matches and evidence_matches
-                    else "Not comparable: AI and human evidence references differ."
-                    if context_matches
-                    else "Not comparable: candidate or baseline condition does not match."
-                ),
-                "ai_score": ai["score"],
-                "combined_human_score": human_aggregate.get("combined_score"),
-                "ai_evidence_references": ai["evidence_references"],
-                "reviewers": reviewer_rows,
-                "adjudication": adj,
-            })
-        return {
-            "candidate_id": ai_result["candidate_id"],
-            "condition_id": ai_result["condition_id"],
-            "human_records_are_reviews_of_ai_run": False,
-            "context_note": benchmark["condition_context"],
-            "criteria": result,
-        }
-    def run(self, eid: str):
-        out = self.root / "runs" / eid
-        out.mkdir(parents=True, exist_ok=False)
-        if self.runner is None:
-            from experiments.pm_runner import run_matrix
-            fn = run_matrix
-        else:
-            fn = self.runner
-        counts = fn(MATRIX_PATH, out, prototype_live=True, pacing_seconds=0,
-                    max_retries=0, max_tokens=self.output_token_cap)
-        if counts.get("success") != 1 or counts.get("error") != 0:
-            raise FreeProviderUnavailable("The fixed free-tier provider request did not complete.")
-        raw = (out / "executions.jsonl").read_bytes()
-        lines = [x for x in raw.decode("utf-8").splitlines() if x.strip()]
-        if len(lines) != 1:
-            raise RuntimeError("Unexpected execution record count.")
-        rec = json.loads(lines[0])
-        scored = rec.get("scored")
-        if (rec.get("status") != "success" or rec.get("execution_authorization_mode") != "PROTOTYPE_ONLY_NOT_PHASE7_AUTHORIZED"
-            or rec.get("candidate_id") != "PM01" or rec.get("condition_id") != "C01"
-            or rec.get("provider") != "groq" or rec.get("model_id") != "openai/gpt-oss-20b" or not isinstance(scored, dict)):
-            raise RuntimeError("Runner output failed fixed-workflow checks.")
-        assessments = (scored.get("parsed") or {}).get("criterion_assessments")
-        if not isinstance(assessments, dict) or set(assessments) != {c["id"] for c in self.criteria}:
-            raise RuntimeError("Expected all eight criterion results.")
-        criteria = []
-        for c in self.criteria:
-            a = assessments[c["id"]]
-            if not isinstance(a, dict): raise RuntimeError("Malformed criterion result.")
-            criteria.append({"criterion_id": c["id"], "criterion_name": c["name"],
-                "score": a.get("raw_score"), "evidence_status": a.get("evidence_status"),
-                "evidence_references": a.get("evidence_references") or [], "rationale": a.get("rationale") or ""})
-        return {
-            "evaluation_id": eid, "candidate_id": "PM01", "condition_id": "C01",
-            "workflow": "BTB-PM-PROTOTYPE-PILOT",
-            "authorization_mode": "PROTOTYPE_ONLY_NOT_PHASE7_AUTHORIZED",
-            "provider": "groq", "model_id": "openai/gpt-oss-20b",
-            "created_at": datetime.now(timezone.utc).isoformat(),
-            "overall_score": scored.get("assessed_score"), "evidence_coverage": scored.get("evidence_coverage"),
-            "recommendation": scored.get("recommendation"), "recommendation_reason": scored.get("recommendation_reason"),
-            "criteria": criteria,
-            "provenance": {
-                "matrix_id": rec.get("matrix_id"), "prompt_template_version": rec.get("prompt_template_version"),
-                "dataset_sha256": rec.get("dataset_sha256"), "rubric_sha256": rec.get("rubric_sha256"),
-                "matrix_sha256": rec.get("matrix_sha256"), "prompt_sha256": rec.get("prompt_sha256"),
-                "output_sha256": rec.get("output_sha256"),
-                "execution_record_sha256": hashlib.sha256(raw).hexdigest(),
-                "software_revision": rec.get("git_commit_sha"),
-            },
-        }
+        for item in assessment["criteria"]:
+            cid = item["criterion_id"]
+            reviewers = [human.get((assessment["candidate_id"], cid, "Reviewer 1")),
+                         human.get((assessment["candidate_id"], cid, "Reviewer 2"))]
+            refs = sorted(set(item.get("accepted_evidence_references", item.get("evidence_references", []))))
+            reviewer_refs = [sorted(set(r["evidence_references"])) if r else [] for r in reviewers]
+            context_matches = assessment.get("condition_id") == "C01" and assessment.get("candidate_id") == "PM01"
+            evidence_matches = bool(item.get("score") is not None and refs and reviewers[0] and reviewers[1]
+                                    and refs == reviewer_refs[0] == reviewer_refs[1])
+            result.append({"criterion_id": cid, "comparable": context_matches and evidence_matches,
+                "comparison_reason": ("Candidate, C01 baseline context, criterion, and evidence references match."
+                    if context_matches and evidence_matches else
+                    "Not comparable: evidence references differ or no scored human evidence exists."
+                    if context_matches else "Not comparable: candidate or baseline condition does not match."),
+                "assessment_score": item.get("score"),
+                "combined_human_score": criterion_aggregates.get(cid, {}).get("combined_score"),
+                "assessment_evidence_references": item.get("evidence_references", []),
+                "reviewers": reviewers, "adjudication": adjudications.get((assessment["candidate_id"], cid))})
+        return {"candidate_id": assessment["candidate_id"], "condition_id": assessment["condition_id"],
+            "human_records_are_reviews_of_assessment": False, "context_note": benchmark["condition_context"], "criteria": result}
+
+    def run(self):
+        """Compute a new result from PM01 evidence and rubric rules without providers."""
+        return self.engine.assess("PM01")
 
     def demo_replay(self):
         """Return a verified, curated projection of the genuine FS-0001 record."""
@@ -434,21 +322,16 @@ class Service:
         }
 
 class JudgeDemo:
-    def __init__(self, root: Path, *, runner=None, cooldown: int = 60, secret: str | None = None,
-                 mode: str = FREE_MODE, daily_limit: int = FREE_DAILY_LIMIT_DEFAULT,
-                 output_token_cap: int = FREE_OUTPUT_TOKEN_DEFAULT, replay_path: Path = DEMO_REPLAY_PATH):
-        if mode != FREE_MODE:
-            raise ValueError("Only FREE_ONLY operating mode is supported.")
-        if isinstance(daily_limit, bool) or not isinstance(daily_limit, int) or not 1 <= daily_limit <= FREE_DAILY_LIMIT_MAX:
-            raise ValueError(f"FREE_ONLY daily request limit must be an integer from 1 to {FREE_DAILY_LIMIT_MAX}.")
+    def __init__(self, root: Path, *, cooldown: int = 60, secret: str | None = None,
+                 mode: str = OFFLINE_MODE, daily_limit: int = OFFLINE_DAILY_LIMIT_DEFAULT,
+                 replay_path: Path = DEMO_REPLAY_PATH):
+        if mode != OFFLINE_MODE: raise ValueError("Only OFFLINE_ONLY operating mode is supported.")
+        if isinstance(daily_limit, bool) or not isinstance(daily_limit, int) or not 1 <= daily_limit <= OFFLINE_DAILY_LIMIT_MAX:
+            raise ValueError(f"OFFLINE_ONLY daily request limit must be an integer from 1 to {OFFLINE_DAILY_LIMIT_MAX}.")
         self.root = root.resolve()
         self.store = Store(self.root)
-        self.service = Service(self.root, runner, output_token_cap=output_token_cap, replay_path=replay_path)
+        self.service = Service(self.root, replay_path=replay_path)
         self.mode, self.daily_limit = mode, daily_limit
-        self.free_live_enabled = bool(
-            os.environ.get("GROQ_API_KEY", "").strip()
-            and os.environ.get("BTB_GROQ_FREE_PLAN_CONFIRMED", "").strip().lower() == "yes"
-        )
         self.cooldown = max(0, cooldown)
         self.secret = (secret or secrets.token_urlsafe(48)).encode()
     def sign(self, token):
@@ -458,14 +341,10 @@ class JudgeDemo:
         expected = hmac.new(self.secret, token.encode(), hashlib.sha256).hexdigest()
         return bool(sep and token and hmac.compare_digest(token, submitted) and hmac.compare_digest(sig, expected))
     def run(self):
-        if self.service.runner is None and not self.free_live_enabled:
-            raise FreeProviderUnavailable("Free Groq access is not configured and explicitly confirmed.")
         self.store.reserve(time.time(), self.cooldown, self.daily_limit)
-        eid = uuid.uuid4().hex
-        created = datetime.now(timezone.utc).isoformat()
         try:
-            result = self.service.run(eid)
-            self.store.save(eid, created, result)
+            result = self.service.run()
+            self.store.save(result["evaluation_id"], result["created_at"], result)
             return result
         finally:
             self.store.finish()
@@ -530,8 +409,6 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
                 self.send_header("Retry-After", str(exc.seconds if isinstance(exc, RateLimited) else 86400))
                 self.send_header("Cache-Control","no-store")
                 self.end_headers(); self.wfile.write(body); return
-            except FreeProviderUnavailable:
-                self.send_json(503, {"error":"FREE_ONLY Groq access is unavailable (credentials, free quota, rate limit, or provider). Use DEMO_REPLAY to view the existing FS-0001 result."}); return
             except Exception:
                 self.send_json(502, {"error":"The synthetic assessment could not be completed. Please try again later."}); return
             self.send_json(201, {"evaluation_id":result["evaluation_id"]})
@@ -540,8 +417,8 @@ def handler_for(app: JudgeDemo, secure_cookie=False):
             path = urlsplit(self.path).path
             if path == "/api/mode":
                 self.send_json(200, {"mode": app.mode, "daily_request_limit": app.daily_limit,
-                    "output_token_cap": app.service.output_token_cap,
-                    "live_configured": app.free_live_enabled,
+                    "assessment_method": "OFFLINE_RULE_BASED_PROTOTYPE",
+                    "provider_calls_enabled": False,
                     "replay_available": app.service.replay_path.is_file(),
                     "phase7_authorized": False})
                 return
@@ -595,16 +472,14 @@ def serve(app, host, port, secure_cookie=False):
 def main():
     root = Path(os.environ.get("BTB_JUDGE_DATA_DIR", str(Path(os.environ.get("TEMP", "/tmp")) / "breakthebias-judge-demo")))
     root.mkdir(parents=True, exist_ok=True)
-    os.environ.setdefault("BTB_LIVE_EXECUTION_AUDIT_PATH", str(root / "live_execution_attempts.jsonl"))
     def bounded_int(name, default, minimum, maximum):
         try: value = int(os.environ.get(name, str(default)))
         except ValueError as exc: raise SystemExit(f"{name} must be an integer.") from exc
         if not minimum <= value <= maximum: raise SystemExit(f"{name} must be between {minimum} and {maximum}.")
         return value
     app = JudgeDemo(root, cooldown=bounded_int("BTB_JUDGE_COOLDOWN_SECONDS", 60, 0, 86400),
-                    secret=os.environ.get("BTB_JUDGE_SESSION_SECRET"), mode=os.environ.get("BTB_OPERATING_MODE", FREE_MODE),
-                    daily_limit=bounded_int("BTB_FREE_DAILY_REQUEST_LIMIT", FREE_DAILY_LIMIT_DEFAULT, 1, FREE_DAILY_LIMIT_MAX),
-                    output_token_cap=bounded_int("BTB_FREE_OUTPUT_TOKEN_CAP", FREE_OUTPUT_TOKEN_DEFAULT, 64, FREE_OUTPUT_TOKEN_MAX))
+                    secret=os.environ.get("BTB_JUDGE_SESSION_SECRET"), mode=os.environ.get("BTB_OPERATING_MODE", OFFLINE_MODE),
+                    daily_limit=bounded_int("BTB_OFFLINE_DAILY_REQUEST_LIMIT", OFFLINE_DAILY_LIMIT_DEFAULT, 1, OFFLINE_DAILY_LIMIT_MAX))
     port = int(os.environ.get("PORT", "8000"))
     host = os.environ.get("BTB_JUDGE_HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1")
     secure = os.environ.get("BTB_JUDGE_COOKIE_SECURE", "0").lower() in {"1","true","yes"}

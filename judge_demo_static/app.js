@@ -47,20 +47,28 @@ function renderResult(result) {
   if (result.display_mode === "DEMO_REPLAY") {
     resultDisclaimer.replaceChildren(node("strong", "", "DEMO_REPLAY"), node("span", "", "Existing genuine FS-0001 output. No new AI assessment was generated; this is not a validated hiring decision."));
   } else {
-    resultDisclaimer.replaceChildren(node("strong", "", "Prototype output"), node("span", "", "AI-generated assessment output; not a validated hiring decision."));
+    resultDisclaimer.replaceChildren(
+      node("strong", "", result.assessment_method || "Prototype output"),
+      node("span", "", "Deterministic offline rubric output; not AI-generated or a validated hiring decision.")
+    );
   }
   const summary = document.querySelector("#result-summary");
   summary.replaceChildren();
   for (const [label, value] of [
     ["Overall score", display(result.overall_score, " / 100")],
-    ["Evidence coverage", display(result.evidence_coverage === null ? null : Math.round(result.evidence_coverage * 100), "%")],
+    ["Evidence coverage", result.evidence_coverage_count !== undefined
+      ? `${result.evidence_coverage_count}/${result.evidence_coverage_total} criteria`
+      : display(result.evidence_coverage === null ? null : Math.round(result.evidence_coverage * 100), "%")],
     ["Recommendation", result.recommendation || "Not available"],
     ["Candidate / condition", result.candidate_id + " / " + result.condition_id],
+    ["Assessment method", result.assessment_method || result.display_mode || "Historical replay"],
   ]) {
     const item = node("div", "summary-item");
     item.append(node("span", "summary-label", label), node("strong", "summary-value", value));
     summary.append(item);
   }
+  document.querySelector("#recommendation-reason").textContent = result.recommendation_reason
+    ? "Recommendation basis: " + result.recommendation_reason : "";
   const list = document.querySelector("#criteria-list");
   list.replaceChildren();
   for (const criterion of result.criteria) {
@@ -163,19 +171,19 @@ function renderHumanBenchmark(candidateId) {
       compareCell.append(node("span", "comparison-muted", "Comparison unavailable"));
     } else if (comparison.comparable) {
       compareCell.append(node("span", "comparison-valid", "Comparable"));
-      compareCell.append(node("span", "comparison-reason", "AI " + humanScore(comparison.ai_score) + " / 20 · human " + humanScore(comparison.combined_human_score) + " / 20"));
-      compareCell.append(node("span", "comparison-reason", "Evidence: " + comparison.ai_evidence_references.join(", ")));
+      compareCell.append(node("span", "comparison-reason", "Assessment " + humanScore(comparison.assessment_score) + " / 20 · human " + humanScore(comparison.combined_human_score) + " / 20"));
+      compareCell.append(node("span", "comparison-reason", "Evidence: " + comparison.assessment_evidence_references.join(", ")));
     } else {
       compareCell.append(node("span", "comparison-invalid", "Not comparable"));
       compareCell.append(node("span", "comparison-reason", comparison.comparison_reason));
-      compareCell.append(node("span", "comparison-reason", "AI refs: " + comparison.ai_evidence_references.join(", ")));
+      compareCell.append(node("span", "comparison-reason", "Assessment refs: " + comparison.assessment_evidence_references.join(", ")));
     }
     row.append(compareCell);
     tbody.append(row);
   }
   if (candidateId === "PM01" && currentResult && humanComparison) {
     const valid = humanComparison.criteria.filter(item => item.comparable).length;
-    humanStatus.textContent = "PM01 baseline benchmark: " + valid + " of 8 criteria have matching AI and human evidence references. Human records remain separate from the FS-0001 run.";
+    humanStatus.textContent = "PM01 baseline benchmark: " + valid + " of 8 criteria have matching assessment and human evidence references. Human records remain separate from the FS-0001 run.";
   } else {
     humanStatus.textContent = assessments.length + " existing reviewer assessments shown for " + candidateId + "; these are a separate Phase 6 baseline benchmark. " + (aggregate?.sufficient_coverage ? "Overall human score uses the approved arithmetic-mean method." : "Coverage is below 6/8; the candidate is not ranked.");
   }
@@ -208,7 +216,7 @@ async function loadHumanComparison(id) {
 humanSelect?.addEventListener("change", () => renderHumanBenchmark(humanSelect.value));
 runButton?.addEventListener("click", async () => {
   runButton.disabled = true;
-  statusEl.textContent = "Running the fixed synthetic assessment. This can take a little while…";
+  statusEl.textContent = "Running the deterministic offline rubric assessment?";
   try {
     const response = await fetch("/api/run", {
       method: "POST", headers: { "X-CSRF-Token": csrf }, body: ""
@@ -226,7 +234,7 @@ runButton?.addEventListener("click", async () => {
 });
 replayButton?.addEventListener("click", async () => {
   replayButton.disabled = true;
-  statusEl.textContent = "Loading the existing FS-0001 result; no provider request will be made…";
+  statusEl.textContent = "Loading the existing FS-0001 historical replay?";
   try {
     const response = await fetch("/api/demo-replay", { cache: "no-store" });
     const result = await response.json();
@@ -245,10 +253,8 @@ replayButton?.addEventListener("click", async () => {
     await loadHumanBenchmark();
     const modeResponse = await fetch("/api/mode", { cache: "no-store" });
     const mode = await modeResponse.json();
-    statusEl.textContent = mode.live_configured
-      ? `FREE_ONLY enabled · up to ${mode.daily_request_limit} live requests per UTC day · ${mode.output_token_cap} output tokens per request. Counters reset after ephemeral service restarts.`
-      : "FREE_ONLY enabled · Groq key is not configured. Use DEMO_REPLAY; no live provider request is available.";
-    runButton.disabled = !mode.live_configured;
+    statusEl.textContent = `OFFLINE_ONLY enabled ? deterministic rubric engine ? no external provider calls ? ${mode.daily_request_limit} assessment runs per UTC day while this service instance remains active.`;
+    runButton.disabled = false;
     replayButton.disabled = !mode.replay_available;
     const match = location.pathname.match(/^\/result\/([0-9a-f]{32})$/);
     if (match) await loadResult(match[1]);

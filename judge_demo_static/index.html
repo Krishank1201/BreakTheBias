@@ -11,19 +11,19 @@
 <body>
 <header class="topbar">
   <a class="brand" href="/">BreakTheBias<span>JUDGE DEMO</span></a>
-  <div class="offline-pill"><i></i> FREE_ONLY prototype mode</div>
+  <div class="offline-pill"><i></i> OFFLINE_ONLY prototype mode</div>
 </header>
 <main class="shell">
   <section class="hero">
     <div class="eyebrow">SYNTHETIC PM ASSESSMENT</div>
     <h1>See the evidence behind every assessment.</h1>
-    <p>BreakTheBias explores how structured, evidence-linked product management assessments can make evaluation more transparent. This demo runs one fixed synthetic candidate through the existing eight-criterion prototype workflow.</p>
+    <p>BreakTheBias explores how structured, evidence-linked product management assessments can make evaluation more transparent. This demo runs the fixed PM01 synthetic candidate through a deterministic, local eight-criterion rubric engine.</p>
     <div class="disclaimer"><strong>Prototype output</strong><span>This is not a validated hiring decision and must not be used to make one.</span></div>
     <div class="actions">
-      <button id="run-button" class="primary-button" type="button">Run one free-tier synthetic assessment <span aria-hidden="true">→</span></button>
+      <button id="run-button" class="primary-button" type="button">Run synthetic assessment <span aria-hidden="true">→</span></button>
       <button id="replay-button" class="secondary-button" type="button">View existing FS-0001 demo replay</button>
     </div>
-    <p class="muted">Live use is limited by this demo's daily cap and Groq's account quota. If free access is unavailable, use the replay; it displays the existing FS-0001 result and does not generate a new assessment.</p>
+    <p class="muted">New assessments use a deterministic offline rubric engine. No API key, provider, internet connection, or paid service is used. The separate replay displays the genuine historical FS-0001 output.</p>
     <p id="run-status" class="status" role="status" aria-live="polite"></p>
   </section>
 
@@ -36,7 +36,8 @@
   <section id="result-section" class="panel result-panel" hidden>
     <div class="section-heading"><div><div class="eyebrow">COMPLETED ASSESSMENT</div><h2>Prototype result</h2></div><span id="result-id" class="tag"></span></div>
     <div id="result-summary" class="summary-grid"></div>
-    <p id="result-disclaimer" class="disclaimer compact"><strong>Prototype output</strong><span>AI-generated assessment output; not a validated hiring decision.</span></p>
+    <p id="result-disclaimer" class="disclaimer compact"><strong>Prototype output</strong><span>Deterministic offline rubric output; not AI-generated or a validated hiring decision.</span></p>
+    <p id="recommendation-reason" class="muted"></p>
     <h3>Criterion results</h3>
     <div id="criteria-list" class="criteria-list"></div>
     <details class="provenance"><summary>Assessment provenance</summary><pre id="provenance"></pre></details>
@@ -51,7 +52,7 @@
     <h3>Combined human benchmark scores</h3>
     <div class="table-wrap"><table class="human-table ranking-table"><thead><tr><th>Candidate</th><th>Human overall (0–20)</th><th>Coverage</th><th>Rank</th><th>Scoring status</th></tr></thead><tbody id="human-ranking-body"></tbody></table></div>
     <h3>Criterion-level human results</h3>
-    <div class="table-wrap"><table class="human-table"><thead><tr><th>Criterion</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Combined human</th><th>Phase 6 adjudication</th><th>FS-0001 comparison</th></tr></thead><tbody id="human-table-body"></tbody></table></div>
+    <div class="table-wrap"><table class="human-table"><thead><tr><th>Criterion</th><th>Reviewer 1</th><th>Reviewer 2</th><th>Combined human</th><th>Phase 6 adjudication</th><th>Selected result comparison</th></tr></thead><tbody id="human-table-body"></tbody></table></div>
     <p class="benchmark-footnote">Attributions are shown as recorded in the source files: Reviewer 1 <code>INDHU_S_01</code>, Reviewer 2 <code>reviewer_02</code>, adjudicator <code>INDHU_ADJ_01</code>. Phase 6 is marked PROTOTYPE_COMPLETE; its records are not formal research validation or ground truth.</p>
   </section>
 
