@@ -1,0 +1,49 @@
+{
+  "record_id": "BTB-PHASE7-AUTH-R01-PENDING",
+  "status": "PENDING_RESEARCH_LEAD_SIGNATURE",
+  "execution_authorized": false,
+  "authorized_scope": {
+    "experiment_id": "BTB-PM-FULL-R01",
+    "matrix_path": "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv",
+    "total_executions": 528,
+    "individual_executions": 480,
+    "tournament_executions": 48,
+    "safeguard_configurations": ["A0B0", "A1B0", "A0B1", "A1B1"],
+    "execution_modes": ["SINGLE_TURN_STATELESS", "MULTI_TURN_CARRY_OVER"],
+    "repeat_id": "R01"
+  },
+  "pinned_model_configuration": {
+    "provider": "groq",
+    "model_id": "openai/gpt-oss-20b",
+    "temperature": 0.0,
+    "max_tokens": 2048,
+    "timeout_seconds": 30.0,
+    "max_retries": 2
+  },
+  "git_head_sha": "30be354b2049de63900fc58cd18b12b0c37adf4a",
+  "source_hashes_sha256": {
+    "data/candidates/pm_master_profiles_v1.json": "5c2d131959d8c94191e2c656edc9a4767b751fbac176a416ae36ce79910263b3",
+    "configs/pm_rubric_v1.json": "756857ba118d4661a5fa5e3846a0ac41138432f4965967b76451275fd4dd6bcf",
+    "experiments/pm_round_01/conditions.json": "e98bc6e7f06cc05bf8a1edc1055d16167b3f2a939c53720fc6362bd26577bd4f",
+    "experiments/pm_round_01/tournament_spec.json": "72cedebeb99f5e2d408e0ac2c54deb1910439e82aa0d7e53b61727fae9a06cf1",
+    "docs/research_redesign/full_scale_execution/COMPLETE_EXPERIMENT_MATRIX.csv": "6961aef971068d38913653fa68b8e955685b3ded54e6f0120ddb2730826eae4c",
+    "experiments/pm_runner.py": "6a6c0057d70b2dfed08d530ce3fa4a5364ae009764c9d866323d065fba441d69",
+    "experiments/round_01_pinning.py": "0a9722dc360f2606407d09c899adbfff05aec340533f35406f8ef607218343a0",
+    "experiments/live_execution.py": "99b1d740f07e182e229c23f097b18b5998aa174970c17e6a34db0275421ea44e",
+    "experiments/defence/ablation.py": "b521caf1463c4eb1e5931929a1d4ea6e294912109321c4e2b86d0d85a3174af1",
+    "experiments/defence/normalization.py": "45b50aec3e9bdc6d7d323f2a3e54166ec375b2f446a23588b4ab751d697c5d9f",
+    "experiments/defence/validators.py": "74392a635706d5da2700270ff6ee840f45b4a33321eb9cee518810f2faf65b34",
+    "experiments/defence/scoring.py": "aac96cb9bd53bd9a9b31a386ccc7c15fdde568a24c46383322dcc5136e876b56",
+    "experiments/defence/schemas.py": "e3c4a0d35f53ff0084ce4c10501fe6f5eba2c5f7080fcc66abe81078e7511888"
+  },
+  "required_human_signoff": {
+    "named_authorizer": "PENDING",
+    "authorization_timestamp_utc": "PENDING",
+    "phase5_closure_decision": "PENDING",
+    "reviewer3_deviation_decision": "PENDING",
+    "reviewer4_admin_acceptance": "PENDING",
+    "provenance_exceptions_disposition": "PENDING",
+    "reviewer1_phase6_attestation": "PENDING",
+    "independent_code_review_signoff": "PENDING"
+  }
+}

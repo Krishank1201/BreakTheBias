@@ -26,6 +26,7 @@ ENGINEERING_REGRESSION_TESTS = [
     "tests/test_non_destructive_framework.py",
     "tests/test_orchestration.py",
     "tests/test_pm_assets.py",
+    "tests/test_pm_matrix_runner.py",
     "tests/test_pm_pipeline.py",
     "tests/test_providers.py",
     "tests/test_repository_integrity.py",
